@@ -1,16 +1,35 @@
 ---
+import Layout from '../layouts/Layout.astro'
+import './styles.scss'
 ---
 
 <html lang="en">
 	<head>
 		<meta charset="utf-8" />
+		<link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
+		<link rel="shortcut icon" href="/favicon.ico" />
+		<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+		<meta name="apple-mobile-web-app-title" content="Pseudo-Sophical Reviews" />
+		<link rel="manifest" href="/site.webmanifest" />
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
+		<title>Pseudo-Sophical Reviews</title>
 	</head>
 	<body>
-		<h1>Astro</h1>
+		<Layout>
+			<div class="home">
+				<h1>Pseudo-Sophical Reviews Hub</h1>
+				<h2>About the Website</h2>
+				<p>Pseudo-Sophical Reviews is a website for me to share my reviews for all of the books, visual novels, short stories, and any other sort of works that I read! Each review will typically contain a 3-part breakdown of the Story, Characters, and a mysterious third category that changes depending on the medium and genre, and they are rated from a scale of 1-11 (see my <a href="/scale">Review Scale</a> for more detail!). I try and strive for my reviews to be pseudobjective, though this is a pipe-dream; please feel free to disagree with anything I write here! I welcome feedback and discussion—for me, a good review should be an argument that makes logical sense regardless of whether you agree with it or not.</p>
+				<h2>Index</h2>
+				<ul>
+					<li><a href="/library">Library</a> - Here's my library, where you can see all of the reviews I've written sorted by date, author, rating, title, or however else you'd like!</li>
+					<li><a href="/series">Series</a> - For specific series, you can see the hubs here.</li>
+					<li><a href="/scale">Review Scale</a> - If you want to see the review scale I use, check it out here!</li>
+					<li><a href="/contact">Contact Me</a> - Please feel free to reach out if you want to talk about any of the things I have read! Or, feel free to send me things you wish for me to read, and I'll typically get there eventually.</li>
+				</ul>
+			</div>
+		</Layout>
 	</body>
 </html>

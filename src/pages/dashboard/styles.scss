@@ -1,0 +1,196 @@
+.upload {
+	width: 100%;
+	height: 100dvh;
+	display: flex;
+	align-items: center;
+	padding-block: 5em;
+	flex-direction: column;
+	gap: 2em;
+
+	.loading {
+		position: fixed;
+		width: 100%;
+		height: 100dvh;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		background-color: color-mix(in srgb, var(--nord0) 85%, transparent);
+		z-index: 5;
+		top: 0;
+		left: 0;
+
+		.loader {
+			width: 5em;
+			height: 5em;
+			border: calc(5 * 1.5px) solid var(--nord4);
+			border-bottom-color: transparent;
+			border-radius: 50%;
+			display: inline-block;
+			box-sizing: border-box;
+			animation: rotation 1s linear infinite;
+		}
+
+		@keyframes rotation {
+			0% {
+			    transform: rotate(0deg);
+			}
+			
+			100% {
+				transform: rotate(360deg);
+			}
+		}
+	}
+
+	.dropArea {
+		width: 80%;
+		height: 50vh;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		flex-direction: column;
+		gap: 0.5em;
+		cursor: pointer;
+		border: 3px solid var(--nord1);
+
+		&.active {
+			border: 3px dashed var(--nord1);
+		}
+
+		span {
+			font-size: 1.2em;
+
+			&:first-child {
+				font-size: 2em;
+			}
+		}
+	}
+
+	.fileList {
+		width: 80%;
+		display: grid;
+		max-height: 25vh;
+		overflow-y: auto;
+		gap: 1.5em;
+		grid-template-columns: repeat(auto-fill, minmax(10em, 1fr));
+
+		@media (width >= 750px) {
+			grid-template-columns: repeat(auto-fill, minmax(20em, 1fr));
+
+			.file {
+				flex-direction: row !important;
+
+				.cover {
+					height: 12em !important;
+					width: auto !important;
+					flex-shrink: 0;
+
+					&:has(.uploadImage) {
+						height: auto !important;
+					}
+				}
+			}
+		}
+
+		.file {
+			width: 100%;
+			background-color: var(--nord1);
+			display: flex;
+			flex-direction: column;
+			gap: 1.5em;
+			align-items: center;
+			padding: 1em;
+
+			.cover {
+				width: 100%;
+				height: auto;
+
+				img {
+					width: 100%;
+					height: 100%;
+					object-fit: cover;
+				}
+			}
+
+			.uploadImage {
+				width: 100%;
+				aspect-ratio: 1 / 1;
+				background-color: var(--nord0);
+				display: flex;
+				flex-direction: column;
+				gap: 1em;
+				align-items: center;
+				justify-content: center;
+				cursor: pointer;
+				text-align: center;
+
+				span {
+					max-width: 80%;
+				}
+
+				.lucide {
+					font-size: 3em;
+				}
+			}
+
+			.info {
+				display: flex;
+				flex-direction: column;
+				gap: 1em;
+			}
+
+			.buttons {
+				width: 100%;
+				display: flex;
+				gap: 1em;
+				flex-wrap: wrap;
+
+				.remove {
+					padding: 0.5em;
+					height: max-content;
+					display: flex;
+					padding: 1em;
+					align-items: center;
+					justify-content: center;
+					border: none;
+					outline: none;
+					background-color: var(--nord7);
+					color: var(--nord0);
+					cursor: pointer;
+					flex: 1;
+					text-wrap: nowrap;
+				}
+			}
+		}
+	}
+
+	.actions {
+		width: 80%;
+		display: flex;
+		gap: 1em;
+
+		input {
+			flex: 1;
+			border: 3px solid var(--nord1);
+			outline: none;
+			background-color: var(--nord0);
+			padding: 1em 1.2em;
+			color: var(--nord4);
+		}
+
+		button {
+			cursor: pointer;
+			border: 3px solid var(--nord0);
+			outline: none;
+			width: max-content;
+			height: 100%;
+			padding-inline: 1em;
+			background-color: var(--nord7);
+			color: var(--nord0);
+
+			&:disabled {
+				cursor: not-allowed;
+				opacity: 0.2;
+			}
+		}
+	}
+}

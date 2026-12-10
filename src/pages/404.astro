@@ -1,0 +1,34 @@
+---
+import Layout from '../layouts/Layout.astro'
+import './404.scss'
+import { Picture } from 'astro:assets'
+import NotFoundDark from '../assets/404_dark.png'
+---
+
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="shortcut icon" href="/favicon.ico" />
+		<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+		<meta name="apple-mobile-web-app-title" content="Pseudo-Sophical Reviews" />
+		<link rel="manifest" href="/site.webmanifest" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		<title>Not Found</title>
+	</head>
+	<body>
+		<Layout>
+			<div class="notFound">
+				<div class="image">
+					<Picture src={NotFoundDark} formats={['avif', 'webp', 'png']} alt='Not Found Image' />
+				</div>
+				<div class="text">
+					<h1>This is not for you</h1>
+					<p>Return to normalcy or persist in the doomed world you have created.</p>
+				</div>
+			</div>
+		</Layout>
+	</body>
+</html>

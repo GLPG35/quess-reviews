@@ -1,0 +1,14 @@
+.home {
+	padding: 1.5em 2.5em;
+	display: flex;
+	flex-direction: column;
+	gap: 1em;
+
+	h2 {
+		margin-top: 1em;
+	}
+
+	li {
+		padding-block: 0.5em;
+	}
+}

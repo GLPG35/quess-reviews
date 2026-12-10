@@ -1,0 +1,144 @@
+.library {
+	padding: 1.5em 2.5em;
+	display: flex;
+	flex-direction: column;
+	gap: 2em;
+
+	@media (width < 750px) {
+		padding: 1em 0;
+	}
+}
+
+.title {
+	display: flex;
+	justify-content: space-between;
+
+	.sortContainer {
+		position: relative;
+		
+		button {
+			display: flex;
+			align-items: center;
+			gap: 0.5em;
+			padding: 0.5em 0.7em;
+			font-size: 0.8em;
+			border: none;
+			outline: none;
+			background-color: var(--nord7);
+			color: var(--nord0);
+			cursor: pointer;
+			anchor-name: --sort;
+		}
+
+		.sortList {
+			position: absolute;
+			position-anchor: --sort;
+			top: calc(anchor(bottom) + 1em);
+			right: anchor(right);
+			width: max-content;
+			background-color: var(--nord3);
+			padding: 0.5em;
+			
+			ul {
+				list-style: none;
+				font-size: 1em;
+				padding: initial;
+				display: flex;
+				flex-direction: column;
+				gap: 0.2em;
+
+				li {
+					display: flex;
+				}
+
+				a {
+					color: var(--nord4);
+					text-decoration: none;
+					padding: 0.5em 1em;
+					padding-right: 1.5em;
+					width: 100%;
+					transition: 0.2s ease-out;
+
+					&.active {
+						background-color: var(--nord7);
+						color: var(--nord0);
+					}
+					
+					&:hover {
+						background-color: var(--nord7);
+						color: var(--nord0);
+					}
+				}
+			}
+		}
+	}
+}
+
+.reviews {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(12em, 1fr));
+	gap: 2em;
+
+	@media (width < 950px) {
+		grid-template-columns: repeat(auto-fill, minmax(17em, 1fr));
+	}
+
+	.review {
+		width: 100%;
+		height: 100%;
+		display: flex;
+		flex-direction: column;
+		gap: 1.5em;
+		padding: 1em;
+		background-color: var(--nord1);
+		color: var(--nord4);
+		text-decoration: none;
+
+		@media (width < 950px) {
+			display: grid;
+			grid-template-columns: 1fr 2fr;
+		}
+
+		.cover {
+			width: 100%;
+			height: auto;
+			aspect-ratio: 3 / 4;
+
+			@media (width < 950px) {
+				height: auto;
+				width: 100%;
+			}
+
+			img {
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+			}
+		}
+
+		.info {
+			padding-bottom: 0.5em;
+			display: flex;
+			flex-direction: column;
+			gap: 0.5em;
+
+			.title {
+				text-wrap: pretty;
+				font-size: 1.2em;
+			}
+
+			.date {
+				font-size: 0.8em;
+			}
+
+			.rating {
+				font-size: 0.8em;
+			}
+
+			.comment {
+				margin-top: 0.5em;
+				line-height: 1.3em;
+			}
+		}
+	}
+}

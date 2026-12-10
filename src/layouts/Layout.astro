@@ -1,0 +1,57 @@
+---
+import { ClientRouter } from 'astro:transitions'
+import '../global.scss'
+import './styles.scss'
+import { getCollection } from 'astro:content'
+
+const reviews = await getCollection('reviews')
+const selectReviews = Object.fromEntries(
+	Object.entries(
+		Object.groupBy(
+			reviews.sort((a, b) => b.data.date_finished.valueOf() - a.data.date_finished.valueOf()).filter((_, i) => i <= 20),
+			({ data: { date_finished } }) => Intl.DateTimeFormat('en-US', { year: 'numeric' }).format(date_finished)
+		)
+	).map(([month, nestReviews]) => [
+		month,
+		Object.groupBy(nestReviews!, ({ data: { date_finished } }) => Intl.DateTimeFormat('en-US', { month: 'long' }).format(date_finished))
+	])
+)
+---
+
+<div class="overlay"></div>
+<header>
+	<a href="/">Home</a>
+	<a href="/library">Library</a>
+	<a href="/series">Series</a>
+	<a href="/scale">Review Scale</a>
+	<a href="/contact">Contact Me</a>
+</header>
+<div class="main">
+	<main>
+		<slot />
+	</main>
+	<div class="sidebar">
+		<h3>Reviews by date</h3>
+		<div class="list">
+			{Object.entries(selectReviews).map(([year, months]) => {
+			 	return <>
+					<div class="year">{year}</div>
+					{Object.entries(months).map(([month, mReviews]) => {
+					 	return (
+							<div class="month">{month}</div>
+							<div class="mReviews">
+								{mReviews!.map(review => (
+									<a class="review" href={`/reviews/${review.id}`}>
+										{review.filePath?.split('/').pop()?.replace(/\.md$/i, '') ?? review.id}
+									</a>
+								))}
+							</div>
+						)
+					})}
+				</>
+			})}
+		</div>
+	</div>
+</div>
+
+<ClientRouter />

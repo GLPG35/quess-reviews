@@ -5,10 +5,16 @@
 	"name": "quess-reviews",
 	"main": "@astrojs/cloudflare/entrypoints/server",
 	"assets": {
-		"directory": "./dist",
+		"directory": "./dist/client",
 		"binding": "ASSETS"
 	},
 	"observability": {
 		"enabled": true
-	}
+	},
+	"send_email": [
+		{
+			"name": "SUGGESTION_EMAIL",
+			"remote": true
+		}
+	]
 }

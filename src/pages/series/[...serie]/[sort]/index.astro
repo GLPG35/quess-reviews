@@ -1,0 +1,134 @@
+---
+import { getCollection } from 'astro:content'
+import Layout from '../../../../layouts/Layout.astro'
+import './styles.scss'
+import { User, Star, Calendar } from '@lucide/astro'
+import { Picture } from 'astro:assets'
+import series from '../../../../content/series.json'
+import type { GetStaticPaths } from 'astro'
+import Sort from '../../../../components/Sort'
+import type { CollectionEntry } from 'astro:content'
+
+type SortFunction = (a: CollectionEntry<'reviews'>, b: CollectionEntry<'reviews'>) => number
+
+export const getStaticPaths = (async () => {
+	const reviews = await getCollection('reviews')
+
+	const sortOptions: Record<string, SortFunction> = {
+		'date-desc': (a, b) => b.data.date_finished.valueOf() - a.data.date_finished.valueOf(),
+		'date-asc': (a, b) => a.data.date_finished.valueOf() - b.data.date_finished.valueOf(),
+		'rating-desc': (a, b) => b.data.rating - a.data.rating,
+		'rating-asc': (a, b) => a.data.rating - b.data.rating,
+		'name-desc': (a, b) => b.id.localeCompare(a.id),
+		'name-asc': (a, b) => a.id.localeCompare(b.id),
+		'author-desc': (a, b) => b.data.author.raw.localeCompare(a.data.author.raw) || b.id.localeCompare(a.id),
+		'author-asc': (a, b) => a.data.author.raw.localeCompare(b.data.author.raw) || a.id.localeCompare(b.id),
+	}
+
+	const sortEntries = Object.entries(sortOptions)
+
+	return series.flatMap(serie => {
+		const serieReviews = reviews.filter(review => review.data.series === serie.id)
+		
+		return sortEntries.map(([key, value]) => ({
+			params: { serie: serie.cleanId, sort: key },
+			props: { serie, sort: key, reviews: [...serieReviews].sort(value) }
+		}))
+	})
+}) satisfies GetStaticPaths
+
+const { serie, reviews, sort } = Astro.props
+
+const sortValues = [
+	{
+		link: 'date-desc',
+		text: 'Date (desc)'
+	},
+	{
+		link: 'date-asc',
+		text: 'Date (asc)'
+	},
+	{
+		link: 'rating-desc',
+		text: 'Rating (desc)'
+	},
+	{
+		link: 'rating-asc',
+		text: 'Rating (asc)'
+	},
+	{
+		link: 'name-asc',
+		text: 'Name (A-Z)'
+	},
+	{
+		link: 'name-desc',
+		text: 'Name (Z-A)'
+	},
+	{
+		link: 'author-asc',
+		text: 'Author (A-Z)'
+	},
+	{
+		link: 'author-desc',
+		text: 'Author (Z-A)'
+	}
+]
+---
+
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="shortcut icon" href="/favicon.ico" />
+		<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+		<meta name="apple-mobile-web-app-title" content="Pseudo-Sophical Reviews" />
+		<link rel="manifest" href="/site.webmanifest" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		<title>Library</title>
+	</head>
+	<body>
+		<Layout>
+			<div class="library">
+				<div class="title">
+					<h1>{serie.name}</h1>
+					<Sort client:idle>
+						<ul>
+							{sortValues.map(({ link, text }) => <li>
+								<a class={sort === link ? 'active' : ''} href={`/series/${serie.cleanId}/${link}`}>{text}</a>
+							</li>)}
+						</ul>
+					</Sort>
+				</div>
+				<p>{serie.description}</p>
+				<div class="reviews">
+					{reviews.map(review => {
+						const dFormat = Intl.DateTimeFormat('en-US', { dateStyle: 'medium' })
+					
+						return <a class="review" href={`/reviews/${review.id}`}>
+							<div class="cover">
+								<Picture src={review.data.cover} formats={['avif', 'webp', 'jpg']} alt='' />
+							</div>
+							<div class="info">
+								<div class="title">{review.filePath?.split('/').pop()?.replace(/\.md$/i, '') ?? review.id}</div>
+								<div class="date">
+									<Calendar /> {dFormat.format(review.data.date_finished)}
+								</div>
+								<div class="rating">
+									<Star /> {review.data.rating} / 11
+								</div>
+								<div class="comment">
+									“{review.data.comment}”
+								</div>
+								<div class="author">
+									<User /> {review.data.author.list.join(', ')}
+								</div>
+							</div>
+						</a>
+					})}
+				</div>
+			</div>
+		</Layout>
+	</body>
+</html>

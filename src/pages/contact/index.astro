@@ -1,0 +1,54 @@
+---
+export const prerender = false
+
+import Layout from '../../layouts/Layout.astro'
+import { actions, isInputError } from 'astro:actions'
+import './styles.scss'
+
+const result = Astro.getActionResult(actions.sendSuggestion)
+const fieldErrors = isInputError(result?.error) ? result.error.fields : {}
+---
+
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="shortcut icon" href="/favicon.ico" />
+		<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+		<meta name="apple-mobile-web-app-title" content="Pseudo-Sophical Reviews" />
+		<link rel="manifest" href="/site.webmanifest" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		<title>Contact Me</title>
+	</head>
+	<body>
+		<Layout>
+			<div class="contact">
+				<h1>Contact Me</h1>
+				<p>If you have any comments, concerns, or questions about the reviews, please reach out! Let me know a good email if you want a response, or just scream into the void if you prefer. Thank you for taking the time to check out my review page!</p>
+				<form method="POST" action={actions.sendSuggestion}>
+					<fieldset class="horizontal">
+						<fieldset class="vertical">
+							<label for="name">Name (optional)</label>
+							<input type="text" id="name" name="name" placeholder="Anon" />
+						</fieldset>
+						<fieldset class="vertical">
+							<label for="email">Email (optional)</label>
+							<input type="email" id="email" name="email" placeholder="someone@somewhere.com" />
+						</fieldset>
+					</fieldset>
+					<fieldset class="vertical">
+						<label for="message">Message</label>
+						<textarea name="message" id="message" placeholder="Write here!" minlength="40" required></textarea>
+					</fieldset>
+					<button>
+						Send!
+					</button>
+				</form>
+				{result?.data?.sent && <p>Thanks! Your suggestion has been sent!</p>}
+				{result?.error && <p>Error: {result.error.message}</p>}
+			</div>
+		</Layout>
+	</body>
+</html>

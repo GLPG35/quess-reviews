@@ -1,0 +1,86 @@
+---
+import { getCollection } from 'astro:content'
+import Layout from '../../layouts/Layout.astro'
+import './styles.scss'
+import { Picture } from 'astro:assets'
+import { User, BookOpenTextIcon } from '@lucide/astro'
+import series from '../../content/series.json'
+import Sort from 'src/components/Sort'
+
+const reviews = await getCollection('reviews')
+const coverImages = import.meta.glob<{ default: ImageMetadata }>('../../assets/covers/series/*.{jpg,jpeg,png,avif,webp}', { eager: true })
+const sortedSeries = series.sort((a, b) => a.name.localeCompare(b.name))
+
+const sortValues = [
+	{
+		link: 'name-asc',
+		text: 'Name (A-Z)'
+	},
+	{
+		link: 'name-desc',
+		text: 'Name (Z-A)'
+	},
+	{
+		link: 'author-asc',
+		text: 'Author (A-Z)'
+	},
+	{
+		link: 'author-desc',
+		text: 'Author (Z-A)'
+	}
+]
+---
+
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="shortcut icon" href="/favicon.ico" />
+		<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+		<meta name="apple-mobile-web-app-title" content="Pseudo-Sophical Reviews" />
+		<link rel="manifest" href="/site.webmanifest" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		<title>Series</title>
+	</head>
+	<body>
+		<Layout>
+			<div class="library">
+				<div class="title">
+					<h1>Series</h1>
+					<Sort client:idle>
+						<ul>
+							{sortValues.map(({ link, text }) => <li>
+								<a class={link === 'name-asc' ? 'active' : ''} href={`/series/${link}`}>{text}</a>
+							</li>)}
+						</ul>
+					</Sort>
+				</div>
+				<div class="series">
+					{sortedSeries.map(serie => {
+						const matchReviews = reviews.filter(review => review.data.series === serie.id)
+						const fileName = serie.cover.split('/').pop()
+						const matchCover = Object.entries(coverImages).find(([path]) => path.endsWith(`${fileName}`)) as [string, { default: ImageMetadata }]
+						const cover = matchCover[1].default
+					
+						return <a class="serie" href={`/series/${serie.cleanId}`}>
+							<div class="cover">
+								<Picture src={cover} formats={['avif', 'webp', 'jpg']} alt='' />
+							</div>
+							<div class="info">
+								<div class="title">{serie.name}</div>
+								<div class="count">
+									<BookOpenTextIcon /> {matchReviews.length} review{matchReviews.length > 1 ? 's' : ''}
+								</div>
+								<div class="author">
+									<User /> {serie.author.join(' ⸱ ')}
+								</div>
+							</div>
+						</a>
+					})}
+				</div>
+			</div>
+		</Layout>
+	</body>
+</html>

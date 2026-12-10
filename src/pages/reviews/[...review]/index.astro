@@ -1,0 +1,101 @@
+---
+import type { GetStaticPaths } from "astro";
+import { getCollection, render } from "astro:content"
+import Layout from '../../../layouts/Layout.astro'
+import './styles.scss'
+import { User, Languages, Tag } from "@lucide/astro"
+import seriesList from '../../../content/series.json'
+
+export const getStaticPaths = (async () => {
+	const reviews = await getCollection('reviews')
+
+	return reviews.map(review => ({
+		params: { review: review.id },
+		props: { review }
+	})
+)}) satisfies GetStaticPaths
+
+const { review } = Astro.props
+const { Content } = await render(review)
+const { author, translator, rating, cover, date_started, date_finished, series, series_n, length_p, length_w, length_c, comment, tags, olid, isbn, origin } = review.data
+const table = Object.entries({ origin, rating, date_started, date_finished, series_n, length_p, length_w, length_c, olid, isbn }).filter(([,value]) => value !== undefined)
+
+const tableKeys = {
+	origin: 'Origin',
+	rating: 'Rating',
+	date_started: 'Date started',
+	date_finished: 'Date finished',
+	series_n: 'Number in series',
+	length_p: 'Length (pages)',
+	length_w: 'Length (words)',
+	length_c: 'Length (characters)',
+	olid: 'OLID',
+	isbn: 'ISBN'
+}
+
+const findSeries = seriesList.find(x => x.id === series)
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+	<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+	<link rel="shortcut icon" href="/favicon.ico" />
+	<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+	<meta name="apple-mobile-web-app-title" content="Pseudo-Sophical Reviews" />
+	<link rel="manifest" href="/site.webmanifest" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="generator" content={Astro.generator} />
+	<title>Document</title>
+</head>
+<body>
+	<Layout>
+		<div class="content">
+			<div class="info">
+				<div class="authors">
+					<div class="author">
+						<User /> {author.list.join(' ⸱ ')}
+					</div>
+					{translator &&
+						<div class="translator">
+							<Languages /> {translator.list.join(' ⸱ ')}
+						</div>
+					}
+				</div>
+				{findSeries &&
+					<p>Series: <a href={`/series/${findSeries.cleanId}`}>{findSeries.name}</a></p>
+				}
+			</div>
+			<Content />
+			<div class="tags">
+				{tags.map(tag => <div class="tag"><Tag /> {tag}</div>)}
+			</div>
+			<div class="table">
+				{table.map(([key, value]) => {
+					const isDate = key.startsWith('date')
+
+					if (isDate) {
+						const date = Intl.DateTimeFormat('sv-SE', { year: 'numeric', month: '2-digit', day: '2-digit' }).format(value as Date)
+
+						return (
+							<div class="tr">
+								<div class="td">{tableKeys[key as keyof typeof tableKeys]}</div>
+								<div class="td">{date}</div>
+							</div>
+						)
+					}
+				
+					return (
+						<div class="tr">
+							<div class="td">{tableKeys[key as keyof typeof tableKeys]}</div>
+							<div class="td">{value}</div>
+						</div>
+					)
+				})}
+			</div>
+		</div>
+	</Layout>
+</body>
+</html>

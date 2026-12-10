@@ -1,0 +1,94 @@
+@use '../node_modules/nord/src/sass/nord.scss';
+
+:root {
+	--nord0: #{nord.$nord0};
+	--nord1: #{nord.$nord1};
+	--nord2: #{nord.$nord2};
+	--nord3: #{nord.$nord3};
+	--nord4: #{nord.$nord4};
+	--nord5: #{nord.$nord5};
+	--nord6: #{nord.$nord6};
+	--nord7: #{nord.$nord7};
+	--nord8: #{nord.$nord8};
+	--nord9: #{nord.$nord9};
+	--nord10: #{nord.$nord10};
+	--nord11: #{nord.$nord11};
+	--nord12: #{nord.$nord12};
+	--nord13: #{nord.$nord13};
+	--nord14: #{nord.$nord14};
+	--nord15: #{nord.$nord15};
+
+	scroll-behavior: smooth;
+}
+
+*,
+*::before,
+*::after {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+* {
+	scroll-margin-top: 6em;
+}
+
+@font-face {
+    font-family: 'Solitas Serif';
+    src: url('./assets/fonts/solitasserif.woff2') format('woff2');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+body {
+	font-family: 'Solitas Serif', serif;
+	font-weight: 800;
+	background-color: var(--nord0);
+	color: var(--nord4);
+}
+
+input, button, textarea {
+	font-family: 'Solitas Serif', serif;
+	font-weight: 800;
+}
+
+ul, ol {
+	padding-left: 1em;
+	font-size: 1.2em;
+	line-height: 1.3em;
+}
+
+a {
+	color: var(--nord8);
+}
+
+h1 {
+	font-size: 2em;
+	color: var(--nord11);
+}
+
+h2 {
+	color: var(--nord12);
+	font-size: 1.8em;
+}
+
+h3 {
+	color: var(--nord13);
+	font-size: 1.7em;
+}
+
+p {
+	font-size: 1.2em;
+	line-height: 1.3em;
+}
+
+em {
+	color: var(--nord14);
+}
+
+.lucide {
+	vertical-align: -10%;
+	width: 1em;
+	height: 1em;
+}

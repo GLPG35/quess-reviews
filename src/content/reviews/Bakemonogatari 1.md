@@ -1,16 +1,5 @@
 ---
 class: review
-id: LIB_REV_MON_001
-cover: /covers/bakemonogatari-jou.jpg
-author: NISIOISIN
-translator: Ransom, Ko
-rating: 6.1
-date_started: 2026-08-30
-date_finished: 2026-08-30
-series: MON
-series_n: 1
-length_p: 236
-comment: Better than I expected. Enjoyable, but eh.
 tags:
   - review
   - book
@@ -18,21 +7,30 @@ tags:
   - japanese
   - problematic
 origin: COZ
+id: LIB_REV_MON_001"
+cover: [[LIB_REV_MON_001.jpg]]
+author: NISIOISIN
+translator: Ransom, Ko
+rating: 6.1
+date_started: 2026-08-30
+date_finished: 2026-08-30
+series: MON
+series_n: 001
+length_p: 236
+comment: "Better than I expected. Enjoyable, but eh."
 ---
 
-\# Bakemonogatari 1
+# Bakemonogatari 1
 
-\## Reading Journey
+## Reading Journey
 
-\- 2026-08-30: Started
+- 2026-08-30: Started
+- 2026-08-30: 236
+- 2026-08-30: Finished
 
-\- 2026-08-30: 236
+## Review
 
-\- 2026-08-30: Finished
-
-\## Review
-
-\### Story - 7.4/11
+### Story - 7.4/11
 
 Let's start with the story. NISIOISIN is an excellent writer, and this showed that off. The concept of Japanese folktales being used as the main antagonists (i.e. as the main opposition to the protagonists) is fascinating if done right, and, well, he did it perfectly. Each chapter (of the two) felt like a complete story or episode in the lives of Araragi and co., and the challenges faced were resolved in non-convenient ways. Really, my main problem only boils down to the pacing.
 
@@ -40,7 +38,7 @@ They felt a bit drawn out. A lot of chapters spent on the type of exposition tha
 
 Finally, the nature of Bakemonogatari as two detective stories wasn't lost on me. Similar to others in the genre (especially his own Zaregoto), NISIOISIN leans towards the formula of having a hapless, bumbling "detective" who relies on an outside genius to solve the case when he gets stuck. Oshino is a excellent example of the detective, and, much like Kyōgokudō ([[The Summer of the Ubume]]), has this air of disbelief around him that does nothing to hamper his abilities. That being said, the nature of this world as one where these folktales are true stands in stark contrast to Zaregoto, which tried to stay at least partially within the realm of possibility. Overall, the stories were enjoyable, if a bit shallow. Excellent for light novels, mediocre for books.
 
-\### Characters - 6.3/11
+### Characters - 6.3/11
 
 These were possibly the weakest point of the book, for me. I found most of the characters to be a bit shallow, and, especially in the case of Senjougahara, inconsistent. With Hachikuji, I can at least partially excuse her behavior as a result of her ghostly nature, but it was still wildly inconsistent with how she carried itself. Perhaps it's a translation issue; she seemed to be the exact same as the almost-adult characters around her—there was little differentiation between them in terms of actions. She also acted in weird, unpredictable ways, like in how she seemed to switch between fondness and aggression towards Araragi. Overall, she just wasn't a very "convincing character."
 
@@ -48,7 +46,7 @@ Senjougahara was similar. NISIOISIN repeatedly emphasizes how much her condition
 
 As for Hanekawa's, she wasn't in this enough to contribute too much. I didn't have any problems with what I saw, to be honest. Araragi, though, is another story. He was insufferable! Without going into my obvious bias (which I didn't even make the connection to him in the first story), as I'll discuss that in the third section, he seemed to lack all agency. I get that NISIOISIN was going for a "hero of justice" a la Emiya Shirou from [[Fate Stay Night]], but it falls flat with how little he seems to care. I can only imagine that this was due to leftover nonsense from Zaregoto while he was writing Monogatari. Araragi felt deeply apathetical to the world, and only seemed to "snap" into action when he saw someone get hurt. Even his internal monologue felt lethargic. I have trust that his character will evolve, but, for now, it was disappointing.
 
-\### Monogatari-isms - 4.0/11
+### Monogatari-isms - 4.0/11
 
 The meaning of this review category has to do with the "problematic" elements of Monogatari, as well as things that I consider to be defining characteristics of the series, world, and characters. To start: the pædophilia was not endearing, and in fact made this book actively worse. Araragi was in such flat-out denial of it and it was treated as humor—it was extremely offputting. I really don't appreciate when a serious problem is portrayed as a lighthearted gag. It's up there for me with voyeurism in anime or so played as a joke (such as people sneaking into the women's bathhouse or so), or "mild" assault being used. Even the fact that him punching a child in the face is seen as a casual thing that barely affects those around him (Senjougahara has an excuse, but Hanekawa has none) is baffling to read.
 

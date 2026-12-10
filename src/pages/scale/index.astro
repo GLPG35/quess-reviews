@@ -1,0 +1,39 @@
+---
+import Layout from '../../layouts/Layout.astro'
+import './styles.scss'
+---
+
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="shortcut icon" href="/favicon.ico" />
+		<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+		<meta name="apple-mobile-web-app-title" content="Pseudo-Sophical Reviews" />
+		<link rel="manifest" href="/site.webmanifest" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		<title>Review Scale</title>
+	</head>
+	<body>
+		<Layout>
+			<div class="scale">
+				<h1>Review Scale</h1>
+				<ol>
+					<li>Abhorrent Wretch. Contender for worst media I've encountered. Only a few things have reached this.</li>
+					<li>Terrible. This is significantly better than 1, yet still absolutely abysmal. It takes a book/game with almost zero merit to warrant this.</li>
+					<li>Distasteful. This is something that might have some artistic merit, but is genuinely a pain to suffer through and overall makes me feel bad. Probably my least favourite because I can dissect why they're bad.</li>
+					<li>Bad. Not the worst, but isn't something I'd really recommend to people. I wouldn't re-engage, and would warn people off.</li>
+					<li>Neutral. This is the average book. I have read far, far too many 5s. Think Call of Duty something. It's just… there. Forgetful, which is maybe worse than anything.</li>
+					<li>Good. If someone says they like this, I won't fight too hard. It's OK.</li>
+					<li>Solid. Something with a ton of potential that maybe misses the mark. Overall, enjoyable, and might warrant a re-read, especially if more context comes out.</li>
+					<li>Great. This is where I consider something a lovely read. Anything 8 or above is something I will reference in conversations about media.</li>
+					<li>Incredible. Fantastic! Something that is really, really good. The range between 9 in 10 is filled with many pieces of media suffering from a few flaws that hold it back.</li>
+					<li>Masterpiece. A 10 is my threshold for being a masterpiece—something that is the author's best work—something that is the pinnacle of a format. Above this is where we start getting to favourites. See <a href="/expanded-scale">Expanded Review Scale</a>.</li>
+					<li>Shem HaMephorash. This is literal perfection, extended to an asymptotic extreme. There is nothing that exists that has an 11, as to write it would instantly bring salvation to the entire universe. The highest I have ever rated something is a 10.5, for a single part of an amazing book. That is with rounding.</li>
+				</ol>
+			</div>
+		</Layout>
+	</body>
+</html>

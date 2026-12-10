@@ -1,0 +1,102 @@
+---
+import { getCollection } from 'astro:content'
+import Layout from '../../layouts/Layout.astro'
+import './styles.scss'
+import { User, Star, Calendar } from '@lucide/astro'
+import { Picture } from 'astro:assets'
+import Sort from 'src/components/Sort'
+const reviews = await getCollection('reviews')
+const sortedReviews = reviews.sort((a, b) => b.data.date_finished.valueOf() - a.data.date_finished.valueOf())
+
+const sortValues = [
+	{
+		link: 'date-desc',
+		text: 'Date (desc)'
+	},
+	{
+		link: 'date-asc',
+		text: 'Date (asc)'
+	},
+	{
+		link: 'rating-desc',
+		text: 'Rating (desc)'
+	},
+	{
+		link: 'rating-asc',
+		text: 'Rating (asc)'
+	},
+	{
+		link: 'name-asc',
+		text: 'Name (A-Z)'
+	},
+	{
+		link: 'name-desc',
+		text: 'Name (Z-A)'
+	},
+	{
+		link: 'author-asc',
+		text: 'Author (A-Z)'
+	},
+	{
+		link: 'author-desc',
+		text: 'Author (Z-A)'
+	}
+]
+---
+
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="shortcut icon" href="/favicon.ico" />
+		<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+		<meta name="apple-mobile-web-app-title" content="Pseudo-Sophical Reviews" />
+		<link rel="manifest" href="/site.webmanifest" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		<title>Library</title>
+	</head>
+	<body>
+		<Layout>
+			<div class="library">
+				<div class="title">
+					<h1>Library</h1>
+					<Sort client:idle>
+						<ul>
+							{sortValues.map(({ link, text }) => <li>
+								<a class={link === 'date-desc' ? 'active' : ''} href={`/library/${link}`}>{text}</a>
+							</li>)}
+						</ul>
+					</Sort>
+				</div>
+				<div class="reviews">
+					{sortedReviews.map(review => {
+						const dFormat = Intl.DateTimeFormat('en-US', { dateStyle: 'medium' })
+					
+						return <a class="review" href={`/reviews/${review.id}`}>
+							<div class="cover">
+								<Picture src={review.data.cover} formats={['avif', 'webp', 'jpg']} alt='' />
+							</div>
+							<div class="info">
+								<div class="title">{review.filePath?.split('/').pop()?.replace(/\.md$/i, '') ?? review.id}</div>
+								<div class="date">
+									<Calendar /> {dFormat.format(review.data.date_finished)}
+								</div>
+								<div class="rating">
+									<Star /> {review.data.rating} / 11
+								</div>
+								<div class="comment">
+									“{review.data.comment}”
+								</div>
+								<div class="author">
+									<User /> {review.data.author.list.join(', ')}
+								</div>
+							</div>
+						</a>
+					})}
+				</div>
+			</div>
+		</Layout>
+	</body>
+</html>
