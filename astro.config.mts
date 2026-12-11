@@ -4,13 +4,7 @@ import react from '@astrojs/react'
 import cloudflare from '@astrojs/cloudflare'
 import { unified } from '@astrojs/markdown-remark'
 import { visit } from 'unist-util-visit'
-import { fileURLToPath } from 'node:url'
-import { join } from 'node:path'
-import { cpSync, mkdirSync } from 'node:fs'
 import type { PhrasingContent } from 'mdast'
-
-const projectRoot = fileURLToPath(new URL('.', import.meta.url))
-const coversSrc = join(projectRoot, 'src/assets/covers')
 
 const toId = (text: string): string => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '')
 
@@ -20,19 +14,6 @@ export default defineConfig({
 	adapter: cloudflare({
 		imageService: 'cloudflare'
     }),
-	vite: {
-		plugins: [
-			{
-				name: 'copy-covers',
-				buildStart: () => {
-					const targetDir = join(projectRoot, 'dist/server/.prerender/@fs', projectRoot, 'src/assets/covers')
-
-					mkdirSync(targetDir, { recursive: true })
-					cpSync(coversSrc, targetDir, { recursive: true })
-				}
-			}
-		]
-	},
 	markdown: {
 		processor: unified({
 			remarkPlugins: [
@@ -53,7 +34,7 @@ export default defineConfig({
 
 							parts.push({
 								type: 'image',
-								url: `../../assets/covers/${filename}`,
+								url: `/covers/${filename}`,
 								alt: filename ?? ''
 							})
 

@@ -4,21 +4,22 @@ import Layout from '../../../layouts/Layout.astro'
 import './styles.scss'
 import { Picture } from 'astro:assets'
 import { User, BookOpenTextIcon } from '@lucide/astro'
-import seriesList from '../../../content/series.json'
 import type { GetStaticPaths } from 'astro'
 import Sort from '../../../components/Sort'
+import type { CollectionEntry } from 'astro:content'
 
 const reviews = await getCollection('reviews')
-const coverImages = import.meta.glob<{ default: ImageMetadata }>('../../../assets/covers/series/*.{jpg,jpeg,png,avif,webp}', { eager: true })
 
-type SortFunction = (a: typeof seriesList[number], b: typeof seriesList[number]) => number
+type SortFunction = (a: CollectionEntry<'series'>, b: CollectionEntry<'series'>) => number
 
 export const getStaticPaths = (async () => {
+	const seriesList = await getCollection('series')
+	
 	const sortOptions: Record<string, SortFunction> = {
-		'name-desc': (a, b) => b.name.localeCompare(a.name),
-		'name-asc': (a, b) => a.name.localeCompare(b.name),
-		'author-desc': (a, b) => b.author.join('').localeCompare(a.author.join('')) || b.name.localeCompare(a.name),
-		'author-asc': (a, b) => a.author.join('').localeCompare(b.author.join('')) || a.name.localeCompare(b.name),
+		'name-desc': (a, b) => b.data.name.localeCompare(a.data.name),
+		'name-asc': (a, b) => a.data.name.localeCompare(b.data.name),
+		'author-desc': (a, b) => b.data.author.join('').localeCompare(a.data.author.join('')) || b.data.name.localeCompare(a.data.name),
+		'author-asc': (a, b) => a.data.author.join('').localeCompare(b.data.author.join('')) || a.data.name.localeCompare(b.data.name),
 	}
 
 	return Object.entries(sortOptions).map(([key, value]) => ({
@@ -99,23 +100,24 @@ const sortValues = [
 					</Sort>
 				</div>
 				<div class="series">
-					{series.map(serie => {
-						const matchReviews = reviews.filter(review => review.data.series === serie.id)
-						const fileName = serie.cover.split('/').pop()
-						const matchCover = Object.entries(coverImages).find(([path]) => path.endsWith(`${fileName}`)) as [string, { default: ImageMetadata }]
-						const cover = matchCover[1].default
+					{series.map(async serie => {
+						const matchReviews = reviews.filter(review => review.data.series === serie.data.id)
 					
-						return <a class="serie" href={`/series/${serie.cleanId}`}>
+						return <a class="serie" href={`/series/${serie.id}`}>
 							<div class="cover">
-								<Picture src={cover} alt='' />
+								<picture>
+									<source srcset={`${serie.data.cover}-400.avif 400w, ${serie.data.cover}-800.avif 800w`} sizes="(max-width: 768px) 50vw, 320px" />
+									<source srcset={`${serie.data.cover}-400.webp 400w, ${serie.data.cover}-800.webp 800w`} sizes="(max-width: 768px) 50vw, 320px" />
+									<img src={`${serie.data.cover}-800.webp`} alt="" decoding="async" />
+								</picture>
 							</div>
 							<div class="info">
-								<div class="title">{serie.name}</div>
+								<div class="title">{serie.data.name}</div>
 								<div class="count">
 									<BookOpenTextIcon /> {matchReviews.length} review{matchReviews.length > 1 ? 's' : ''}
 								</div>
 								<div class="author">
-									<User /> {serie.author.join(' ⸱ ')}
+									<User /> {serie.data.author.join(' ⸱ ')}
 								</div>
 							</div>
 						</a>

@@ -1,5 +1,5 @@
 import { useRef, useState, type ChangeEvent, type DragEvent } from 'react'
-import { parseMdYaml } from 'src/utils'
+import { imageVariants, parseMdYaml } from 'src/utils'
 import { ImageUp } from 'lucide-react'
 
 const NoImage = ({ file, handleImage, i }: { file: { file: File, image: File|null, imageName: string }, handleImage: (e: ChangeEvent<HTMLInputElement, Element>, index: number) => void, i: number }) => {
@@ -136,8 +136,7 @@ const Upload = () => {
 		return res.json()
 	}
 
-	const toBase64 = async (file: File) => {
-		const buffer = await file.arrayBuffer()
+	const toBase64 = (buffer: ArrayBuffer) => {
 		const bytes = new Uint8Array(buffer)
 		let binary = ''
 
@@ -171,18 +170,24 @@ const Upload = () => {
 
 		const imageTreeItems = await Promise.all(
 			files.map(async file => {
-				const base64 = await toBase64(file.image as File)
-				const blob: any = await gitReq(`/git/blobs`, 'POST', {
-					content: base64,
-					encoding: 'base64'
-				})
+				const variants = await imageVariants(file.image as File, file.imageName)
 
-				return {
-					path: `src/assets/covers/${(file.image as File).name}`,
-					mode: '100644',
-					type: 'blob',
-					sha: blob.sha
-				}
+				return Promise.all(
+					variants.map(async variant => {
+						const base64 = toBase64(variant.buffer)
+						const blob: any = await gitReq(`/git/blobs`, 'POST', {
+							content: base64,
+							encoding: 'base64'
+						})
+		
+						return {
+							path: `public/covers/${variant.filename}`,
+							mode: '100644',
+							type: 'blob',
+							sha: blob.sha
+						}
+					})
+				)
 			})
 		)
 

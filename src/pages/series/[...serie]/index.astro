@@ -4,20 +4,21 @@ import Layout from '../../../layouts/Layout.astro'
 import './styles.scss'
 import { User, Star, Calendar } from '@lucide/astro'
 import { Picture } from 'astro:assets'
-import series from '../../../content/series.json'
 import type { GetStaticPaths } from 'astro'
 import Sort from '../../../components/Sort'
 
 export const getStaticPaths = (async () => {
+	const series = await getCollection('series')
+	
 	return series.map(serie => ({
-		params: { serie: serie.cleanId },
+		params: { serie: serie.id },
 		props: { serie }
 	})
 )}) satisfies GetStaticPaths
 
 const { serie } = Astro.props
 const reviews = await getCollection('reviews')
-const sortedReviews = reviews.filter(x => x.data.series === serie.id).sort((a, b) => b.data.date_finished.valueOf() - a.data.date_finished.valueOf())
+const sortedReviews = reviews.filter(x => x.data.series === serie.data.id).sort((a, b) => b.data.date_finished.valueOf() - a.data.date_finished.valueOf())
 
 const sortValues = [
 	{
@@ -66,7 +67,7 @@ const sortValues = [
 		<link rel="manifest" href="/site.webmanifest" />
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Library</title>
+		<title>{serie.data.name}</title>
 		<script is:inline>
 			const getTheme = () => {
 				const stored = localStorage.getItem('theme')
@@ -95,23 +96,27 @@ const sortValues = [
 		<Layout>
 			<div class="library">
 				<div class="title">
-					<h1>{serie.name}</h1>
+					<h1>{serie.data.name}</h1>
 					<Sort client:idle>
 						<ul>
 							{sortValues.map(({ link, text }) => <li>
-								<a class={link === 'date-desc' ? 'active' : ''} href={`/series/${serie.cleanId}/${link}`}>{text}</a>
+								<a class={link === 'date-desc' ? 'active' : ''} href={`/series/${serie.id}/${link}`}>{text}</a>
 							</li>)}
 						</ul>
 					</Sort>
 				</div>
-				<p>{serie.description}</p>
+				<p>{serie.data.description}</p>
 				<div class="reviews">
 					{sortedReviews.map(review => {
 						const dFormat = Intl.DateTimeFormat('en-US', { dateStyle: 'medium' })
 					
 						return <a class="review" href={`/reviews/${review.id}`}>
 							<div class="cover">
-								<Picture src={review.data.cover} alt='' />
+								<picture>
+									<source srcset={`${review.data.cover}-400.avif 400w, ${review.data.cover}-800.avif 800w`} sizes="(max-width: 768px) 50vw, 320px" />
+									<source srcset={`${review.data.cover}-400.webp 400w, ${review.data.cover}-800.webp 800w`} sizes="(max-width: 768px) 50vw, 320px" />
+									<img src={`${review.data.cover}-800.webp`} alt="" decoding="async" />
+								</picture>
 							</div>
 							<div class="info">
 								<div class="title">{review.filePath?.split('/').pop()?.replace(/\.md$/i, '') ?? review.id}</div>
