@@ -19,6 +19,22 @@
 	--nord15: #{nord.$nord15};
 
 	scroll-behavior: smooth;
+
+	&.light {
+		--nord0: #{nord.$nord6};
+		--nord1: #ffffff;
+		--nord2: #{nord.$nord4};
+		--nord3: #{nord.$nord4};
+		--nord4: #{nord.$nord0};
+		--nord5: #{nord.$nord1};
+		--nord6: #{nord.$nord2};
+		--nord7: #{nord.$nord9};
+		--nord8: #{nord.$nord10};
+		--nord9: #{nord.$nord8};
+		--nord10: #{nord.$nord7};
+		--nord13: #E2B65E;
+		--nord14: #95B677;
+	}
 }
 
 *,
@@ -44,8 +60,9 @@
 body {
 	font-family: 'Solitas Serif', serif;
 	font-weight: 800;
-	background-color: var(--nord0);
+	background-color: var(--nord1);
 	color: var(--nord4);
+	transition: 0.2s ease-out;
 }
 
 input, button, textarea {

@@ -1,11 +1,24 @@
+.main {
+	grid-template-columns: 1fr !important;
+	
+	.sidebar {
+		display: none !important;
+	}	
+}
+
 .upload {
 	width: 100%;
 	height: 100dvh;
 	display: flex;
 	align-items: center;
-	padding-block: 5em;
+	padding: 5em;
 	flex-direction: column;
 	gap: 2em;
+
+	@media (width < 750px) {
+		padding: 1.5em 0.5em;
+		font-size: 0.9em;
+	}
 
 	.loading {
 		position: fixed;
@@ -14,7 +27,7 @@
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		background-color: color-mix(in srgb, var(--nord0) 85%, transparent);
+		background-color: color-mix(in srgb, var(--nord1) 85%, transparent);
 		z-index: 5;
 		top: 0;
 		left: 0;
@@ -42,7 +55,7 @@
 	}
 
 	.dropArea {
-		width: 80%;
+		width: 100%;
 		height: 50vh;
 		display: flex;
 		align-items: center;
@@ -50,10 +63,11 @@
 		flex-direction: column;
 		gap: 0.5em;
 		cursor: pointer;
-		border: 3px solid var(--nord1);
+		border: 3px solid var(--nord3);
+		border-radius: 3px;
 
 		&.active {
-			border: 3px dashed var(--nord1);
+			border: 3px dashed var(--nord3);
 		}
 
 		span {
@@ -66,7 +80,7 @@
 	}
 
 	.fileList {
-		width: 80%;
+		width: 100%;
 		display: grid;
 		max-height: 25vh;
 		overflow-y: auto;
@@ -93,7 +107,7 @@
 
 		.file {
 			width: 100%;
-			background-color: var(--nord1);
+			background-color: var(--nord0);
 			display: flex;
 			flex-direction: column;
 			gap: 1.5em;
@@ -103,18 +117,20 @@
 			.cover {
 				width: 100%;
 				height: auto;
+				border-radius: 3px;
 
 				img {
 					width: 100%;
 					height: 100%;
 					object-fit: cover;
+					border-radius: 3px;
 				}
 			}
 
 			.uploadImage {
 				width: 100%;
 				aspect-ratio: 1 / 1;
-				background-color: var(--nord0);
+				background-color: var(--nord1);
 				display: flex;
 				flex-direction: column;
 				gap: 1em;
@@ -154,17 +170,19 @@
 					border: none;
 					outline: none;
 					background-color: var(--nord7);
-					color: var(--nord0);
+					color: var(--nord1);
 					cursor: pointer;
 					flex: 1;
 					text-wrap: nowrap;
+					border-radius: 3px;
+					font-size: 1em;
 				}
 			}
 		}
 	}
 
 	.actions {
-		width: 80%;
+		width: 100%;
 		display: flex;
 		gap: 1em;
 
@@ -175,6 +193,7 @@
 			background-color: var(--nord0);
 			padding: 1em 1.2em;
 			color: var(--nord4);
+			border-radius: 3px;
 		}
 
 		button {
@@ -186,6 +205,7 @@
 			padding-inline: 1em;
 			background-color: var(--nord7);
 			color: var(--nord0);
+			border-radius: 3px;
 
 			&:disabled {
 				cursor: not-allowed;

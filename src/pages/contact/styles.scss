@@ -5,6 +5,11 @@
 	gap: 1em;
 	width: 100%;
 
+	@media (width < 750px) {
+		padding: 1.5em 0.5em;
+		font-size: 0.9em;
+	}
+
 	form {
 		width: 100%;
 		height: max-content;
@@ -35,9 +40,10 @@
 				border: none;
 				outline: none;
 				font-size: 1em;
-				background-color: var(--nord4);
+				background-color: var(--nord0);
 				min-width: 0;
-				color: var(--nord0);
+				color: var(--nord4);
+				border-radius: 3px;
 			}
 
 			input {
@@ -61,6 +67,8 @@
 			outline: none;
 			background-color: var(--nord7);
 			cursor: pointer;
+			color: var(--nord1);
+			border-radius: 3px;
 		}
 	}
 }

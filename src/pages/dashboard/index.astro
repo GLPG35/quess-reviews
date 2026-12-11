@@ -2,6 +2,7 @@
 import '../../global.scss'
 import './styles.scss'
 import Upload from '../../components/Upload'
+import Layout from '../../layouts/Layout.astro'
 ---
 
 <!DOCTYPE html>
@@ -18,8 +19,26 @@ import Upload from '../../components/Upload'
 	<meta name="robots" content="noindex">
 	<meta name="generator" content={Astro.generator} />
 	<title>Upload reviews</title>
+	<script is:inline>
+		const getTheme = () => {
+			const stored = localStorage.getItem('theme')
+
+			if (stored === 'dark' || stored === 'light') return stored
+			return 'dark'
+		}
+
+		const applyTheme = () => {
+			document.documentElement.classList.toggle('light', getTheme() === 'light')
+		}
+
+		applyTheme()
+
+		document.addEventListener('astro:after-swap', applyTheme)
+	</script>
 </head>
 <body>
-	<Upload client:only='react' />
+	<Layout>
+		<Upload client:only='react' />
+	</Layout>
 </body>
 </html>

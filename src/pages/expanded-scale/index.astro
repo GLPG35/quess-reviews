@@ -16,6 +16,22 @@ import { Redo2 } from '@lucide/astro'
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
 		<title>Expanded Review Scale</title>
+		<script is:inline>
+			const getTheme = () => {
+				const stored = localStorage.getItem('theme')
+
+				if (stored === 'dark' || stored === 'light') return stored
+				return 'dark'
+			}
+
+			const applyTheme = () => {
+				document.documentElement.classList.toggle('light', getTheme() === 'light')
+			}
+
+			applyTheme()
+
+			document.addEventListener('astro:after-swap', applyTheme)
+		</script>
 	</head>
 	<body>
 		<Layout>

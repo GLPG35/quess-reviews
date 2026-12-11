@@ -1,10 +1,9 @@
 .overlay {
 	position: fixed;
-	top: 0;
-	left: 0;
+	inset: 0;
 	width: 100%;
-	height: 100dvh;
-	background-image: image-set(url('/bg.avif') type('image/avif'), url('bg.webp') type('image/webp'), url('bg.jpg') type('image/jpeg'));
+	height: auto;
+	background-image: image-set(url('/bg.avif') type('image/avif'), url('/bg.webp') type('image/webp'), url('/bg.jpg') type('image/jpeg'));
 	background-repeat: repeat;
 	background-size: 500px;
 	mix-blend-mode: multiply;
@@ -20,14 +19,134 @@ header {
 	align-items: center;
 	gap: 0.5em;
 	padding-inline: 1em;
-	background-color: var(--nord0);
+	background-color: var(--nord1);
 	font-size: 1.2em;
 	z-index: 4;
+	transition: 0.2s ease-out;
 
-	a {
-		color: var(--nord4);
-		padding: 2rem 1rem;
-		text-decoration: none;
+	.menu, .submenu {
+		display: flex;
+		align-items: center;
+	}
+
+	.submenu {
+		display: none;
+	}
+
+	.icon {
+		height: 4rem;
+		width: auto;
+		cursor: pointer;
+
+		.iconDark {
+			display: none;
+		}
+
+		:root.light & {
+			.iconDark {
+				display: initial;
+			}
+
+			.iconLight {
+				display: none;
+			}
+		}
+
+		img {
+			width: 100%;
+			height: 100%;
+			object-fit: contain;
+		}
+	}
+
+	nav {
+		display: flex;
+
+		button {
+			font-size: 1.7em;
+			display: none;
+			width: max-content;
+			margin-left: 0.5rem;
+			margin-bottom: 1em;
+			margin-top: 0.2em;
+			border: none;
+			outline: none;
+			background-color: transparent;
+			color: var(--nord7);
+		}
+
+		a {
+			color: var(--nord4);
+			padding: 2rem 1rem;
+			text-decoration: none;
+	
+			&:first-of-type {
+				display: none;
+			}
+		}
+	}
+
+	@media (width < 750px) {
+		.menu {
+			display: none;
+		}
+
+		.submenu {
+			display: flex;
+		}
+		
+		.icon {
+			margin-block: 0.7em;
+		}
+		
+		nav {
+			position: fixed;
+			flex-direction: column;
+			top: 0;
+			left: 0;
+			background-color: var(--nord0);
+			height: 100lh;
+			padding: 1em;
+			min-width: 12em;
+
+			button {
+				display: flex;
+				cursor: pointer;
+
+				:root.light & {
+					color: var(--nord5);
+				}
+			}
+
+			a {
+				&:first-of-type {
+					display: initial;
+				}
+			}
+		}
+	}
+
+	.themeSwitcher {
+		margin-left: auto;
+		min-height: 0;
+		height: fit-content;
+		width: fit-content;
+		display: flex;
+		background-color: transparent;
+		border: none;
+		outline: none;
+		cursor: pointer;
+
+		.themeIcon {
+			font-size: 2.2em;
+			color: var(--nord7);
+			display: flex;
+			padding: 0.5em;
+
+			:root.light & {
+				color: var(--nord5);
+			}
+		}
 	}
 }
 

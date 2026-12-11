@@ -3,6 +3,12 @@ import { ClientRouter } from 'astro:transitions'
 import '../global.scss'
 import './styles.scss'
 import { getCollection } from 'astro:content'
+import { Picture } from 'astro:assets'
+import icon from '../assets/icon.png'
+import iconDark from '../assets/icon_dark.png'
+import { X } from '@lucide/astro'
+import Menu from '../components/Menu'
+import ThemeSwitcher from 'src/components/ThemeSwitcher'
 
 const reviews = await getCollection('reviews')
 const selectReviews = Object.fromEntries(
@@ -20,11 +26,27 @@ const selectReviews = Object.fromEntries(
 
 <div class="overlay"></div>
 <header>
-	<a href="/">Home</a>
-	<a href="/library">Library</a>
-	<a href="/series">Series</a>
-	<a href="/scale">Review Scale</a>
-	<a href="/contact">Contact Me</a>
+	<Menu client:idle>
+		<Picture src={icon} formats={['avif', 'webp', 'png']} alt="" class="iconLight" />
+		<Picture src={iconDark} formats={['avif', 'webp', 'png']} alt="" class="iconDark" />
+	</Menu>
+	<div class="menu">
+		<a href="/" class="icon">
+			<Picture src={icon} formats={['avif', 'webp', 'png']} alt="" class="iconLight" />
+			<Picture src={iconDark} formats={['avif', 'webp', 'png']} alt="" class="iconDark" />
+		</a>
+		<nav>
+			<button>
+				<X />
+			</button>
+			<a href="/">Home</a>
+			<a href="/library">Library</a>
+			<a href="/series">Series</a>
+			<a href="/scale">Review Scale</a>
+			<a href="/contact">Contact Me</a>
+		</nav>
+	</div>
+	<ThemeSwitcher client:only='react' />
 </header>
 <div class="main">
 	<main>
