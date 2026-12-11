@@ -18,7 +18,7 @@ const toId = (text: string): string => text.toLowerCase().normalize('NFD').repla
 export default defineConfig({
     integrations: [react()],
 	adapter: cloudflare({
-		imageService: 'compile'
+		imageService: 'cloudflare'
     }),
 	vite: {
 		plugins: [

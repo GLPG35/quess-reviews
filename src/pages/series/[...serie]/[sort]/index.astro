@@ -90,18 +90,25 @@ const sortValues = [
 		<script is:inline>
 			const getTheme = () => {
 				const stored = localStorage.getItem('theme')
-
+	
 				if (stored === 'dark' || stored === 'light') return stored
 				return 'dark'
 			}
-
+	
 			const applyTheme = () => {
 				document.documentElement.classList.toggle('light', getTheme() === 'light')
 			}
-
+	
+			const updateScroll = () => {
+				const offset = window.scrollY % 500
+				document.documentElement.style.setProperty('--scroll-y', `${offset}px`)
+			}
+	
 			applyTheme()
-
+			updateScroll()
+	
 			document.addEventListener('astro:after-swap', applyTheme)
+			window.addEventListener('scroll', updateScroll, { passive: true })
 		</script>
 	</head>
 	<body>
@@ -124,7 +131,7 @@ const sortValues = [
 					
 						return <a class="review" href={`/reviews/${review.id}`}>
 							<div class="cover">
-								<Picture src={review.data.cover} formats={['avif', 'webp', 'jpg']} alt='' />
+								<Picture src={review.data.cover} alt='' />
 							</div>
 							<div class="info">
 								<div class="title">{review.filePath?.split('/').pop()?.replace(/\.md$/i, '') ?? review.id}</div>

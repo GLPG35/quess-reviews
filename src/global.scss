@@ -57,12 +57,30 @@
     font-display: swap;
 }
 
+html {
+	min-height: 100%;
+}
+
 body {
 	font-family: 'Solitas Serif', serif;
 	font-weight: 800;
 	background-color: var(--nord1);
 	color: var(--nord4);
 	transition: 0.2s ease-out;
+	min-height: 100dvh;
+
+	&::before {
+		content: '';
+		position: fixed;
+		inset: -50vh -50vw;
+		background-image: image-set(url('/bg.avif') type('image/avif'), url('/bg.webp') type('image/webp'), url('/bg.jpg') type('image/jpeg'));
+		background-repeat: repeat;
+		background-size: 500px;
+		background-position: 0 calc(var(--scroll-y, 0px) * -1);
+		mix-blend-mode: multiply;
+		z-index: 50;
+		pointer-events: none;
+	}
 }
 
 input, button, textarea {

@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro'
 import './404.scss'
 import { Picture } from 'astro:assets'
 import NotFoundDark from '../assets/404_dark.png'
+import NotFoundLight from '../assets/404_bright.png'
 ---
 
 <html lang="en">
@@ -20,25 +21,33 @@ import NotFoundDark from '../assets/404_dark.png'
 		<script is:inline>
 			const getTheme = () => {
 				const stored = localStorage.getItem('theme')
-
+	
 				if (stored === 'dark' || stored === 'light') return stored
 				return 'dark'
 			}
-
+	
 			const applyTheme = () => {
 				document.documentElement.classList.toggle('light', getTheme() === 'light')
 			}
-
+	
+			const updateScroll = () => {
+				const offset = window.scrollY % 500
+				document.documentElement.style.setProperty('--scroll-y', `${offset}px`)
+			}
+	
 			applyTheme()
-
+			updateScroll()
+	
 			document.addEventListener('astro:after-swap', applyTheme)
+			window.addEventListener('scroll', updateScroll, { passive: true })
 		</script>
 	</head>
 	<body>
 		<Layout>
 			<div class="notFound">
 				<div class="image">
-					<Picture src={NotFoundDark} formats={['avif', 'webp', 'png']} alt='Not Found Image' />
+					<Picture src={NotFoundDark} alt='Not Found Image' class="darkImage" />
+					<Picture src={NotFoundLight} alt='Not Found Image' class="lightImage" />
 				</div>
 				<div class="text">
 					<h1>This is not for you</h1>

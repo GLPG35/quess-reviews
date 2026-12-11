@@ -1,16 +1,3 @@
-.overlay {
-	position: fixed;
-	inset: 0;
-	width: 100%;
-	height: auto;
-	background-image: image-set(url('/bg.avif') type('image/avif'), url('/bg.webp') type('image/webp'), url('/bg.jpg') type('image/jpeg'));
-	background-repeat: repeat;
-	background-size: 500px;
-	mix-blend-mode: multiply;
-	z-index: 5;
-	pointer-events: none;
-}
-
 header {
 	position: sticky;
 	top: 0;

@@ -7,73 +7,77 @@
 	@media (width < 750px) {
 		padding: 1em 0;
 	}
+}
 
-	.title {
-		display: flex;
-		justify-content: space-between;
-	
-		.sortContainer {
-			position: relative;
-			
-			button {
-				display: flex;
-				align-items: center;
-				gap: 0.5em;
-				padding: 0.5em 0.7em;
-				font-size: 1em;
-				border: none;
-				outline: none;
-				background-color: var(--nord7);
-				color: var(--nord0);
-				cursor: pointer;
-				anchor-name: --sort;
-				border-radius: 3px;
+.title {
+	display: flex;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 1em;
 
-				.lucide {
-					translate: 0 -1px;
-				}
+	.sortContainer {
+		position: relative;
+		
+		button {
+			display: flex;
+			align-items: center;
+			gap: 0.5em;
+			padding: 0.5em 0.7em;
+			font-size: 1em;
+			border: none;
+			outline: none;
+			background-color: var(--nord7);
+			color: var(--nord0);
+			cursor: pointer;
+			anchor-name: --sort;
+			border-radius: 3px;
+
+			.lucide {
+				translate: 0 -1px;
 			}
-	
-			.sortList {
-				position: absolute;
-				position-anchor: --sort;
-				top: calc(anchor(bottom) + 1em);
-				right: anchor(right);
-				width: max-content;
-				background-color: var(--nord3);
-				padding: 0.5em;
-				border-radius: 3px;
-				
-				ul {
-					list-style: none;
-					font-size: 1em;
-					padding: initial;
+		}
+
+		.sortList {
+			position: fixed;
+			position-anchor: --sort;
+			position-area: bottom span-left;
+			margin-top: 1em;
+			width: max-content;
+			max-width: calc(100vw - 1em);
+			background-color: var(--nord3);
+			padding: 0.5em;
+			border-radius: 3px;
+			position-try-fallbacks: flip-inline;
+			
+			ul {
+				list-style: none;
+				font-size: 1em;
+				padding: initial;
+				display: flex;
+				flex-direction: column;
+				gap: 0.2em;
+
+				li {
 					display: flex;
-					flex-direction: column;
-					gap: 0.2em;
-	
-					li {
-						display: flex;
+				}
+
+				a {
+					color: var(--nord4);
+					text-decoration: none;
+					padding: 0.5em 1em;
+					padding-right: 1.5em;
+					width: 100%;
+					transition: 0.2s ease-out;
+					border-radius: 3px;
+
+					&.active {
+						background-color: var(--nord7);
+						color: var(--nord0);
 					}
-	
-					a {
-						color: var(--nord4);
-						text-decoration: none;
-						padding: 0.5em 1em;
-						padding-right: 1.5em;
-						width: 100%;
-						transition: 0.2s ease-out;
-						border-radius: 3px;
-	
-						&.active {
-							background-color: var(--nord7);
-							color: var(--nord0);
-						}
-						
-						&:hover {
-							background-color: var(--nord7);
-							color: var(--nord0);
-						}
+					
+					&:hover {
+						background-color: var(--nord7);
+						color: var(--nord0);
 					}
 				}
 			}
@@ -83,11 +87,11 @@
 
 .series {
 	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(12em, 1fr));
+	grid-template-columns: repeat(auto-fill, minmax(min(12em, 100%), 1fr));
 	gap: 2em;
 
 	@media (width < 950px) {
-		grid-template-columns: repeat(auto-fill, minmax(17em, 1fr));
+		grid-template-columns: repeat(auto-fill, minmax(min(17em, 100%), 1fr));
 	}
 
 	.serie {
@@ -105,6 +109,10 @@
 		@media (width < 950px) {
 			display: grid;
 			grid-template-columns: 1fr 2fr;
+		}
+
+		@media (width < 450px) {
+			display: flex;
 		}
 
 		.cover {
@@ -130,6 +138,8 @@
 			display: flex;
 			flex-direction: column;
 			gap: 0.5em;
+			min-width: 0;
+			overflow-wrap: anywhere;
 
 			.title {
 				text-wrap: pretty;
