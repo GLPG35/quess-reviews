@@ -168,7 +168,7 @@ const Upload = () => {
 			}))
 		)
 
-		const imageTreeItems = await Promise.all(
+		const imageTreeItems = (await Promise.all(
 			files.map(async file => {
 				const variants = await imageVariants(file.image as File, file.imageName)
 
@@ -189,7 +189,7 @@ const Upload = () => {
 					})
 				)
 			})
-		)
+		)).flat()
 
 		const newTree: any = await gitReq(`/git/trees`, 'POST', {
 			base_tree: baseTreeSha,

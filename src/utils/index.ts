@@ -1,6 +1,4 @@
 import * as yaml from 'js-yaml'
-import { join } from 'node:path'
-import { imageSizeFromFile } from 'image-size/fromFile'
 import resize from '@jsquash/resize'
 import encodeWebp from '@jsquash/webp/encode'
 import encodeAvif from '@jsquash/avif/encode'
@@ -34,18 +32,6 @@ export const parseMdYaml = (text: string): ParsedMdYaml => {
 	const content = match[2]
 
 	return { data, content }
-}
-
-export const getCover = async (cover: string) => {
-	const fileName = cover.split('/').pop()
-	const filePath = join(process.cwd(), `public/covers`, fileName as string)
-	const { width, height } = await imageSizeFromFile(filePath)
-
-	return {
-		src: `/covers/${fileName}`,
-		width,
-		height
-	}
 }
 
 export const imageVariants = async (file: File, ogName: string, widths = [400, 800]) => {
