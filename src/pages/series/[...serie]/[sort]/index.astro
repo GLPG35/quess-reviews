@@ -132,8 +132,8 @@ const sortValues = [
 						return <a class="review" href={`/reviews/${review.id}`}>
 							<div class="cover">
 								<picture>
-									<source srcset={`${review.data.cover}-400.avif 400w, ${review.data.cover}-800.avif 800w`} sizes="(max-width: 768px) 50vw, 320px" />
-									<source srcset={`${review.data.cover}-400.webp 400w, ${review.data.cover}-800.webp 800w`} sizes="(max-width: 768px) 50vw, 320px" />
+									<source srcset={`${review.data.cover}-400.avif 400w, ${review.data.cover}-800.avif 800w`} sizes="(max-width: 768px) 50vw, 320px" type="image/avif" />
+									<source srcset={`${review.data.cover}-400.webp 400w, ${review.data.cover}-800.webp 800w`} sizes="(max-width: 768px) 50vw, 320px" type="image/webp" />
 									<img src={`${review.data.cover}-800.webp`} alt="" decoding="async" />
 								</picture>
 							</div>

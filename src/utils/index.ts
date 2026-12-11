@@ -45,13 +45,10 @@ export const imageVariants = async (file: File, ogName: string, widths = [400, 8
 	const sourceImageData = ctx.getImageData(0, 0, bitmap.width, bitmap.height)
 	bitmap.close()
 
-	const targetWidths = widths.filter(w => w <= sourceImageData.width)
-
-	if (targetWidths.length === 0) targetWidths.push(widths[0])
-
 	const variants: { filename: string, buffer: ArrayBuffer }[] = []
 
-	for (const width of targetWidths) {
+	for (const targetWidth of widths) {
+		const width = Math.min(sourceImageData.width / targetWidth)
 		const height = Math.round((sourceImageData.height / sourceImageData.width) * width)
 
 		const resized = width === sourceImageData.width ? sourceImageData : await resize(sourceImageData, { width, height })
