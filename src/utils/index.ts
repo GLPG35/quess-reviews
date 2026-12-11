@@ -47,7 +47,7 @@ export const imageVariants = async (file: File, ogName: string, widths = [400, 8
 
 	const targetWidths = widths.filter(w => w <= sourceImageData.width)
 
-	if (targetWidths.length === 0) targetWidths.push(sourceImageData.width)
+	if (targetWidths.length === 0) targetWidths.push(widths[0])
 
 	const variants: { filename: string, buffer: ArrayBuffer }[] = []
 
