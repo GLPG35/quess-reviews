@@ -1,26 +1,53 @@
 import { useRef, useState, type ChangeEvent, type DragEvent } from 'react'
 import { imageVariants, parseMdYaml } from 'src/utils'
-import { ImageUp } from 'lucide-react'
+import { ImageUp, ImageOff } from 'lucide-react'
+import { useStore } from '@nanostores/react'
+import { gitToken } from 'src/store'
+import { reviewSchema } from 'src/schemas/review'
+import { TriangleExclamationPoint } from 'lucide-react'
 
-const NoImage = ({ file, handleImage, i }: { file: { file: File, image: File|null, imageName: string }, handleImage: (e: ChangeEvent<HTMLInputElement, Element>, index: number) => void, i: number }) => {
+const NoImage = ({ file, handleImage, i }: { file: { file: File, image: File|null, imageName: string | null, errors: string[] }, handleImage: (e: ChangeEvent<HTMLInputElement, Element>, index: number) => void, i: number }) => {
 	const inputRef = useRef<HTMLInputElement>(null)
 	
 	return (
 		<div className='noImage'>
-			<div className="uploadImage" onClick={() => inputRef.current && inputRef.current.click()}>
-				<ImageUp />
-				<span>Upload cover image</span>
+			<div className="uploadImage" aria-disabled={!file.imageName} onClick={() => inputRef.current && file.imageName && inputRef.current.click()}>
+				{file.imageName ?
+					<ImageUp />
+				:
+					<ImageOff />
+				}
+				<span>{file.imageName ? 'Upload cover image' : 'No linked image'}</span>
 			</div>
-			<input type="file" hidden ref={inputRef} accept={`.${file.imageName.split('.').pop()}`} onChange={e => handleImage(e, i)} />
+			{file.imageName && <input type="file" hidden ref={inputRef} accept={`.${file.imageName.split('.').pop()}`} onChange={e => handleImage(e, i)} />}
 		</div>
 	)
 }
 
 const Upload = () => {
-	const [files, setFiles] = useState<{ file: File, image: File | null, imageName: string }[]>([])
-	const [token, setToken] = useState('')
+	const savedToken = useStore(gitToken)
+	const [files, setFiles] = useState<{ file: File, image: File | null, imageName: string | null, errors: string[] }[]>([])
+	const [token, setToken] = useState(savedToken)
 	const [loading, setLoading] = useState(false)
+	const [errors, setErrors] = useState<string[]>([])
 	const inputRef = useRef<HTMLInputElement>(null)
+
+	const verifyMd = async (file: File, currentFiles: File[]) => {
+		const text = await file.text()
+		const { data } = parseMdYaml(text)
+		const parsed = reviewSchema.safeParse(data)
+	
+		const errors = parsed.success ? [] : parsed.error.issues.map(issue => `${issue.path.join('.') || 'root'}: ${issue.message}`)
+		const parseCover = data.cover ? String(data.cover).replace(/^\[\[|\]\]$/g, '') : null
+		const findImage = currentFiles.find(x => x.name === parseCover)
+
+		return {
+			file,
+			image: findImage ?? null,
+			imageName: parseCover,
+			errors
+		}
+	}
 	
 	const handleDragEnter = (e: DragEvent<HTMLDivElement>) => {
 		e.currentTarget.classList.add('active')
@@ -42,22 +69,7 @@ const Upload = () => {
 		if (e.dataTransfer.files) {
 			const currentFiles = Array.from(e.dataTransfer.files).map(file => file)
 
-			const parseFiles = await Promise.all(currentFiles.filter(x => x.name.endsWith('.md') && !files.some(y => y.file.name === x.name)).map(async file => {
-				const text = await file.text()
-				const { data } = parseMdYaml(text)
-
-				if (!data.cover) throw new Error('Invalid .md file!')
-
-				const parseCover = String(data.cover).replace(/^\[\[|\]\]$/g, '')
-
-				const findImage = currentFiles.find(x => x.name === parseCover)
-
-				return {
-					file,
-					image: findImage ?? null,
-					imageName: parseCover
-				}
-			}))
+			const parseFiles = await Promise.all(currentFiles.filter(x => x.name.endsWith('.md') && !files.some(y => y.file.name === x.name)).map(async file => verifyMd(file, currentFiles)))
 
 			setFiles(prev => [...prev, ...parseFiles])
 		}
@@ -67,22 +79,7 @@ const Upload = () => {
 		if (e.currentTarget.files) {
 			const currentFiles = Array.from(e.currentTarget.files).map(file => file)
 
-			const parseFiles = await Promise.all(currentFiles.filter(x => x.name.split('.').pop() === 'md').map(async file => {
-				const text = await file.text()
-				const { data } = parseMdYaml(text)
-
-				if (!data.cover) throw new Error('Invalid .md file!')
-
-				const parseCover = String(data.cover).replace(/^\[\[|\]\]$/g, '')
-
-				const findImage = currentFiles.find(x => x.name === parseCover)
-
-				return {
-					file,
-					image: findImage ?? null,
-					imageName: parseCover
-				}
-			}))
+			const parseFiles = await Promise.all(currentFiles.filter(x => x.name.split('.').pop() === 'md').map(async file => verifyMd(file, currentFiles)))
 
 			setFiles(prev => [...prev, ...parseFiles])
 			if (inputRef.current) inputRef.current.value = ""
@@ -95,11 +92,13 @@ const Upload = () => {
 
 			const parseFiles = files.map((file, i) => {
 				if (i !== index) return file
+				if (!file.imageName) throw new Error('Image reference not found!')
 
 				return {
 					file: file.file,
 					image: new File([currentFile], file.imageName, { type: currentFile.type }),
-					imageName: file.imageName
+					imageName: file.imageName,
+					errors: file.errors
 				}
 			})
 
@@ -113,7 +112,7 @@ const Upload = () => {
 	}
 
 	const handleDeleteImage = (index: number) => () => {
-		setFiles(prev => prev.map((x, i) => i === index ? { file: x.file, image: null, imageName: x.imageName } : x))
+		setFiles(prev => prev.map((x, i) => i === index ? { file: x.file, image: null, imageName: x.imageName, errors: x.errors } : x))
 	}
 
 	const gitReq = async (endpoint: string, method = 'GET', body: {}|null = null) => {
@@ -152,62 +151,72 @@ const Upload = () => {
 		if (!files.length || files.some(x => !x.image) || !token.length) return
 
 		setLoading(true)
+		setErrors([])
 
-		const refData: any = await gitReq(`/git/ref/heads/main`)
-		const latestSha = refData.object.sha
-
-		const commitData: any = await gitReq(`/git/commits/${latestSha}`)
-		const baseTreeSha = commitData.tree.sha
-
-		const mdTreeItems = await Promise.all(
-			files.map(async file => ({
-				path: `src/content/reviews/${file.file.name}`,
-				mode: '100644',
-				type: 'blob',
-				content: await file.file.text()
-			}))
-		)
-
-		const imageTreeItems = (await Promise.all(
-			files.map(async file => {
-				const variants = await imageVariants(file.image as File, file.imageName)
-
-				return Promise.all(
-					variants.map(async variant => {
-						const base64 = toBase64(variant.buffer)
-						const blob: any = await gitReq(`/git/blobs`, 'POST', {
-							content: base64,
-							encoding: 'base64'
+		try {
+			const refData: any = await gitReq(`/git/ref/heads/main`)
+			const latestSha = refData.object.sha
+	
+			const commitData: any = await gitReq(`/git/commits/${latestSha}`)
+			const baseTreeSha = commitData.tree.sha
+	
+			const mdTreeItems = await Promise.all(
+				files.map(async file => ({
+					path: `src/content/reviews/${file.file.name}`,
+					mode: '100644',
+					type: 'blob',
+					content: await file.file.text()
+				}))
+			)
+	
+			const imageTreeItems = (await Promise.all(
+				files.map(async file => {
+					if (!file.imageName) throw new Error('Image reference not found!')
+					
+					const variants = await imageVariants(file.image as File, file.imageName)
+	
+					return Promise.all(
+						variants.map(async variant => {
+							const base64 = toBase64(variant.buffer)
+							const blob: any = await gitReq(`/git/blobs`, 'POST', {
+								content: base64,
+								encoding: 'base64'
+							})
+			
+							return {
+								path: `public/covers/${variant.filename}`,
+								mode: '100644',
+								type: 'blob',
+								sha: blob.sha
+							}
 						})
-		
-						return {
-							path: `public/covers/${variant.filename}`,
-							mode: '100644',
-							type: 'blob',
-							sha: blob.sha
-						}
-					})
-				)
+					)
+				})
+			)).flat()
+	
+			const newTree: any = await gitReq(`/git/trees`, 'POST', {
+				base_tree: baseTreeSha,
+				tree: [...mdTreeItems, ...imageTreeItems]
 			})
-		)).flat()
-
-		const newTree: any = await gitReq(`/git/trees`, 'POST', {
-			base_tree: baseTreeSha,
-			tree: [...mdTreeItems, ...imageTreeItems]
-		})
-
-		const newCommit: any = await gitReq(`/git/commits`, 'POST', {
-			message: 'Add new reviews',
-			tree: newTree.sha,
-			parents: [latestSha]
-		})
-
-		await gitReq(`/git/refs/heads/main`, 'PATCH', {
-			sha: newCommit.sha
-		})
-
-		setLoading(false)
-		setFiles([])
+	
+			const newCommit: any = await gitReq(`/git/commits`, 'POST', {
+				message: 'Add new reviews',
+				tree: newTree.sha,
+				parents: [latestSha]
+			})
+	
+			await gitReq(`/git/refs/heads/main`, 'PATCH', {
+				sha: newCommit.sha
+			})
+	
+			setLoading(false)
+			setFiles([])
+			gitToken.set(token)
+		} catch (err) {
+			console.error(err as Error)
+			setLoading(false)
+			setErrors([(err as Error).message])
+		}
 	}
 	
 	return (
@@ -224,28 +233,38 @@ const Upload = () => {
 				{files && files.map((file, i) => {
 					return (
 						<div className="file" key={file.file.name + i}>
-							<div className="cover">
-								{file.image ?
-									<img src={URL.createObjectURL(file.image)} />
-								:
-									<NoImage {...{file, handleImage, i}} />
-								}
-							</div>
-							<div className="info">
-								<div className="fileName">
-									{file.file.name}
-								</div>
-								<div className="buttons">
-									{file.image &&
-										<button className="remove" onClick={handleDeleteImage(i)}>
-											Remove image
-										</button>
+							<div className="wrapper">
+								<div className="cover">
+									{file.image ?
+										<img src={URL.createObjectURL(file.image)} />
+									:
+										<NoImage {...{file, handleImage, i}} />
 									}
-									<button className="remove" onClick={handleDelete(i)}>
-										Remove review
-									</button>
+								</div>
+								<div className="info">
+									<div className="fileName">
+										{file.file.name}
+									</div>
+									<div className="buttons">
+										{file.image &&
+											<button className="remove" onClick={handleDeleteImage(i)}>
+												Remove image
+											</button>
+										}
+										<button className="remove" onClick={handleDelete(i)}>
+											Remove review
+										</button>
+									</div>
 								</div>
 							</div>
+							{file.errors.length > 0 &&
+								<div className='errorWrapper'>
+									<p className='errorMessage'><TriangleExclamationPoint /> Errors found!</p>
+									<div className="errors">
+										{file.errors.map(error => <p>{error}</p>)}
+									</div>
+								</div>
+							}
 						</div>
 					)
 				})}

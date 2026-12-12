@@ -1,5 +1,4 @@
 import * as yaml from 'js-yaml'
-import resize from '@jsquash/resize'
 import encodeWebp from '@jsquash/webp/encode'
 import encodeAvif from '@jsquash/avif/encode'
 
@@ -38,31 +37,29 @@ export const imageVariants = async (file: File, ogName: string, widths = [400, 8
 	const baseName = ogName.replace(/\.[^.]+$/, '')
 	const bitmap = await createImageBitmap(file)
 
-	const canvas = new OffscreenCanvas(bitmap.width, bitmap.height)
-	const ctx = canvas.getContext('2d')!
-	ctx.drawImage(bitmap, 0, 0)
-
-	const sourceImageData = ctx.getImageData(0, 0, bitmap.width, bitmap.height)
-	bitmap.close()
-
 	const variants: { filename: string, buffer: ArrayBuffer }[] = []
 
 	for (const targetWidth of widths) {
-		const width = Math.min(sourceImageData.width / targetWidth)
-		const height = Math.round((sourceImageData.height / sourceImageData.width) * width)
-
-		const resized = width === sourceImageData.width ? sourceImageData : await resize(sourceImageData, { width, height })
-
-		const [webpBuffer, avifBuffer] = await Promise.all([
-			encodeWebp(resized, { quality: 80 }),
-			encodeAvif(resized, { quality: 40 })
-		])
+		const width = (Math.min(bitmap.width, targetWidth))
+		const height = Math.round((bitmap.height / bitmap.width) * width)
+		
+		const canvas = new OffscreenCanvas(width, height)
+		const ctx = canvas.getContext('2d')!
+		ctx.imageSmoothingEnabled = true
+		ctx.imageSmoothingQuality = 'high'
+		ctx.drawImage(bitmap, 0, 0, width, height)
+	
+		const webpBuffer = await encodeWebp(ctx.getImageData(0, 0, width, height), { quality: 80 })
+		const avifBuffer = await encodeAvif(ctx.getImageData(0, 0, width, height), { quality: 40 })
 
 		variants.push(
-			{ filename: `${baseName}-${width}.webp`, buffer: webpBuffer },
-			{ filename: `${baseName}-${width}.avif`, buffer: avifBuffer }
+			{ filename: `${baseName}-${targetWidth}.webp`, buffer: webpBuffer },
+			{ filename: `${baseName}-${targetWidth}.avif`, buffer: avifBuffer }
 		)
 	}
 
+	bitmap.close()
 	return variants
 }
+
+export const toId = (text: string): string => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '')

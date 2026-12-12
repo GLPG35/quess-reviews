@@ -3,7 +3,6 @@ import { getCollection } from 'astro:content'
 import Layout from '../../../layouts/Layout.astro'
 import './styles.scss'
 import { User, Star, Calendar } from '@lucide/astro'
-import { Picture } from 'astro:assets'
 import type { GetStaticPaths } from 'astro'
 import Sort from '../../../components/Sort'
 
@@ -110,16 +109,16 @@ const sortValues = [
 					{sortedReviews.map(review => {
 						const dFormat = Intl.DateTimeFormat('en-US', { dateStyle: 'medium' })
 					
-						return <a class="review" href={`/reviews/${review.id}`}>
-							<div class="cover">
+						return <div class="review">
+							<a class="cover" href={`/reviews/${review.id}`}>
 								<picture>
-									<source srcset={`${review.data.cover}-400.avif 400w, ${review.data.cover}-800.avif 800w`} sizes="(max-width: 768px) 50vw, 320px" />
-									<source srcset={`${review.data.cover}-400.webp 400w, ${review.data.cover}-800.webp 800w`} sizes="(max-width: 768px) 50vw, 320px" />
+									<source srcset={`${review.data.cover}-400.avif 400w, ${review.data.cover}-800.avif 800w`} sizes="(max-width: 600px) 100vw, (max-width: 950px) 50vw, 240px" type="image/avif" />
+									<source srcset={`${review.data.cover}-400.webp 400w, ${review.data.cover}-800.webp 800w`} sizes="(max-width: 600px) 100vw, (max-width: 950px) 50vw, 240px" type="image/webp" />
 									<img src={`${review.data.cover}-800.webp`} alt="" decoding="async" />
 								</picture>
-							</div>
+							</a>
 							<div class="info">
-								<div class="title">{review.filePath?.split('/').pop()?.replace(/\.md$/i, '') ?? review.id}</div>
+								<a class="title" href={`/reviews/${review.id}`}>{review.filePath?.split('/').pop()?.replace(/\.md$/i, '') ?? review.id}</a>
 								<div class="date">
 									<Calendar /> {dFormat.format(review.data.date_finished)}
 								</div>
@@ -127,13 +126,13 @@ const sortValues = [
 									<Star /> {review.data.rating} / 11
 								</div>
 								<div class="comment">
-									“{review.data.comment}”
+									“{review.data.comment.map(part => part.type === 'link' ? <a href={part.href}>{part.label}</a> : part.value)}”
 								</div>
 								<div class="author">
 									<User /> {review.data.author.list.join(', ')}
 								</div>
 							</div>
-						</a>
+						</div>
 					})}
 				</div>
 			</div>

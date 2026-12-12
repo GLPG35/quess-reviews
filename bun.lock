@@ -27,6 +27,7 @@
         "remark-wiki-link": "^2.0.1",
         "unist-util-visit": "^5.2.0",
         "wrangler": "^4.171.1",
+        "zod": "^4.6.7",
       },
       "devDependencies": {
         "@astrojs/cloudflare": "^14.4.11",

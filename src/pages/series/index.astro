@@ -2,7 +2,6 @@
 import { getCollection } from 'astro:content'
 import Layout from '../../layouts/Layout.astro'
 import './styles.scss'
-import { Picture } from 'astro:assets'
 import { User, BookOpenTextIcon } from '@lucide/astro'
 import Sort from 'src/components/Sort'
 
@@ -83,16 +82,16 @@ const sortValues = [
 					{sortedSeries.map(async serie => {
 						const matchReviews = reviews.filter(review => review.data.series === serie.data.id)
 					
-						return <a class="serie" href={`/series/${serie.id}`}>
-							<div class="cover">
+						return <div class="serie">
+							<a class="cover" href={`/series/${serie.id}`}>
 								<picture>
-									<source srcset={`${serie.data.cover}-400.avif 400w, ${serie.data.cover}-800.avif 800w`} sizes="(max-width: 768px) 50vw, 320px" />
-									<source srcset={`${serie.data.cover}-400.webp 400w, ${serie.data.cover}-800.webp 800w`} sizes="(max-width: 768px) 50vw, 320px" />
+									<source srcset={`${serie.data.cover}-400.avif 400w, ${serie.data.cover}-800.avif 800w`} sizes="(max-width: 600px) 100vw, (max-width: 950px) 50vw, 240px" type="image/avif" />
+									<source srcset={`${serie.data.cover}-400.webp 400w, ${serie.data.cover}-800.webp 800w`} sizes="(max-width: 600px) 100vw, (max-width: 950px) 50vw, 240px" type="image/webp" />
 									<img src={`${serie.data.cover}-800.webp`} alt="" decoding="async" />
 								</picture>
-							</div>
+							</a>
 							<div class="info">
-								<div class="title">{serie.data.name}</div>
+								<a class="title" href={`/series/${serie.id}`}>{serie.data.name}</a>
 								<div class="count">
 									<BookOpenTextIcon /> {matchReviews.length} review{matchReviews.length > 1 ? 's' : ''}
 								</div>
@@ -100,7 +99,7 @@ const sortValues = [
 									<User /> {serie.data.author.join(' ⸱ ')}
 								</div>
 							</div>
-						</a>
+						</div>
 					})}
 				</div>
 			</div>
