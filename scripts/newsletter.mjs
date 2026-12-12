@@ -114,7 +114,7 @@ for (const filePath of newFiles) {
 				              cellpadding="0"
 				              cellspacing="0"
 				              role="presentation"
-				              style="max-width:600px;align:left;width:100%;border-radius:0px;color:#D8DEE9;background-color:#3B4252"
+				              style="max-width:800px;align:left;width:100%;border-radius:0px;color:#D8DEE9;background-color:#3B4252"
 				            >
 				              <tbody>
 				                <tr style="width:100%">
@@ -195,7 +195,7 @@ for (const filePath of newFiles) {
 				                              “${data.comment}”
 				                            </p>
 				                            <p style="margin:0;padding:0"><br /></p>
-				                            <p style="margin:0;padding:0">Author: ${data.author}</p>
+				                            <p style="margin:0;padding:0">Author: ${String(data.author).split(';').map(x => x.trim()).filter(Boolean).join(' ⸱ ')}</p>
 				                          </td>
 				                        </tr>
 				                      </tbody>
@@ -204,7 +204,7 @@ for (const filePath of newFiles) {
 				                    <p
 				                      style="margin:0;padding:0;font-size:18px;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;text-align:left"
 				                    >
-				                      Tags: ${data.tags}
+				                      Tags: ${data.tags.join(', ')}
 				                    </p>
 				                    <p style="margin:0;padding:0"><br /></p>
 				                    <div style="margin:0;padding:0">
