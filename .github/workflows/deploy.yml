@@ -34,6 +34,8 @@ jobs:
         run: |
           NEW_FILES=$(git diff --name-only --diff-filter=A ${{ github.event.before }} ${{ github.sha }} -- 'src/content/reviews/*.md')
           echo "new_reviews<<EOF" >> $GITHUB_OUTPUT
+          echo "$NEW_FILES" >> $GITHUB_OUTPUT
+          echo "EOF" >> $GITHUB_OUTPUT
        
       - name: Send Resend Newsletter
         if: steps.changed.outputs.new_reviews != ''
