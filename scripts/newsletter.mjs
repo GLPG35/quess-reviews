@@ -47,9 +47,8 @@ const subjects = [
 	}
 ]
 
-const getSubject = rating => {
-	subjects.find(({ match: [min, max] }) => rating >= min && (max === 11 ? rating <= max : rating < max)).text
-}
+const getSubject = rating => subjects.find(({ match: [min, max] }) => rating >= min && (max === 11 ? rating <= max : rating < max)).text
+
 
 const toId = text => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '')
 
@@ -61,9 +60,9 @@ for (const filePath of newFiles) {
 	const data = load(match[1])
 	const h1 = match[2].match(/^#\s+(.+)$/m)?.[1] ?? filePath
 	const id = toId(h1)
-	const reviewUrl = `https://pseudosophical.space/${id}`
-	const cover = data.cover.replace(/^\[\[|\]\]$/g, '')
-	const coverURL = `https://pseudosophical.space/${cover}-800.webp`
+	const reviewUrl = `https://pseudosophical.space/reviews/${id}`
+	const cover = data.cover.replace(/^\[\[|\]\]$/g, '').split('/').pop().replace(/\.[^.]+$/, '')
+	const coverURL = `https://pseudosophical.space/covers/${cover}-800.webp`
 
 	const createRes = await fetch(`https://api.resend.com/broadcasts`, {
 		method: 'POST',
