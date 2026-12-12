@@ -46,7 +46,6 @@ const series = defineCollection({
 	},
 	schema: z.object({
 		id: z.string(),
-		cleanId: z.string(),
 		name: z.string(),
 		author: z.array(z.string()),
 		cover: z.string().transform(filename => `/covers/series/${filename}`),

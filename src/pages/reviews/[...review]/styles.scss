@@ -2,9 +2,11 @@
 	display: flex;
 	gap: 1em;
 	flex-direction: column;
+	min-width: 0;
 
 	.authors {
 		display: flex;
+		flex-wrap: wrap;
 		gap: 1.5em;
 	}
 }
@@ -14,6 +16,8 @@
 	flex-direction: column;
 	gap: 1.5em;
 	padding: 1.5em 2.5em;
+	min-width: 0;
+	overflow-wrap: break-word;
 
 	@media (width < 750px) {
 		padding: 1.5em 0.5em;
@@ -48,25 +52,28 @@
 }
 
 .table {
-	display: flex;
-	flex-direction: column;
-	width: max-content;
+	width: fit-content;
+	max-width: 100%;
 	gap: 0.5em;
 	margin-top: 2em;
+	display: grid;
+	grid-template-columns: max-content minmax(0, 1fr);
 
 	.tr {
 		display: grid;
-		gap: 2em;
-		grid-template-columns: 1fr 1fr;
+		grid-column: 1 / -1;
+		grid-template-columns: subgrid;
+		column-gap: 2em;
 		padding-block: 0.5em;
 		border-bottom: 1px solid var(--nord4);
-
+		
 		&:last-child {
 			border-bottom: none;
 		}
 
 		.td {
 			padding-inline: 0.5em;
+			overflow-wrap: anywhere;
 		}
 	}
 }

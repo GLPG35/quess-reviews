@@ -171,6 +171,7 @@ header {
 		.list {
 			display: flex;
 			flex-direction: column;
+			padding-right: 0.5em;
 
 			.year {
 				font-size: 1.5em;
@@ -185,7 +186,79 @@ header {
 				padding-block: 1em;
 				display: flex;
 				flex-direction: column;
-				gap: 0.5em;
+				gap: 0.7em;
+				line-height: 1.2em;
+			}
+		}
+	}
+}
+
+footer {
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	padding: 2em 3em;
+	font-size: 1.2em;
+
+	@media (width < 750px) {
+		padding: 1em 1.5em;
+	}
+
+	h5 {
+		font-size: 1.3em;
+		color: var(--nord15);
+	}
+
+	p {
+		font-size: 1em;
+	}
+
+	.error, .success {
+		font-size: 0.9em;
+		padding-top: 1em;
+	}
+
+	.error {
+		color: var(--nord11);
+	}
+
+	.success {
+		color: var(--nord14);
+	}
+
+	form {
+		margin-top: 1em;
+		max-width: 30em;
+
+		fieldset {
+			border: none;
+			outline: none;
+			display: flex;
+			gap: 1em;
+
+			input {
+				flex: 4;
+				border: none;
+				outline: none;
+				background-color: var(--nord0);
+				color: var(--nord4);
+				font-size: 0.8em;
+				padding: 0.7em 1em;
+				border-radius: 3px;
+				width: 100%;
+			}
+
+			button {
+				flex: 1;
+				outline: none;
+				border: none;
+				background-color: var(--nord7);
+				height: max-content;
+				font-size: 0.8em;
+				padding: 0.7em 1em;
+				border-radius: 3px;
+				cursor: pointer;
+				color: var(--nord1);
 			}
 		}
 	}

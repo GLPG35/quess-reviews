@@ -1,7 +1,6 @@
 [
 	{
 		"id": "MON",
-		"cleanId": "mon",
 		"name": "Monogatari Series",
 		"cover": "MON",
 		"author": ["NISIOISIN"],
@@ -9,7 +8,6 @@
 	},
 	{
 		"id": "DET_GAL",
-		"cleanId": "det-gal",
 		"name": "Detective Galileo",
 		"cover": "DET_GAL",
 		"author": ["Higashino, Keigo"],

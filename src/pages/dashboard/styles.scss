@@ -3,8 +3,12 @@
 	
 	.sidebar {
 		display: none !important;
-	}	
+	}
 }
+
+footer {
+		display: none !important;
+	}
 
 .upload {
 	width: 100%;
@@ -54,9 +58,32 @@
 		}
 	}
 
+	.sections {
+		display: flex;
+		gap: 1em;
+
+		button {
+			border: none;
+			outline: none;
+			font-size: 0.8em;
+			padding: 0.7em 1em;
+			border-radius: 3px;
+			background-color: var(--nord1);
+			border: 2px solid var(--nord7);
+			color: var(--nord4);
+			cursor: pointer;
+			transition: 0.2s ease-out;
+
+			&.active {
+				background-color: var(--nord7);
+				color: var(--nord1)
+			}
+		}
+	}
+
 	.dropArea {
 		width: 100%;
-		height: 50vh;
+		height: 30vh;
 		display: flex;
 		align-items: center;
 		justify-content: center;
@@ -162,12 +189,44 @@
 				}
 			}
 
+			.fileName {
+				display: flex;
+				flex-direction: column;
+				gap: 0.5em;
+				margin-top: 0.5em;
+			}
+
 			.info {
 				display: flex;
 				flex-direction: column;
 				gap: 1em;
 				min-width: 0;
+				flex: 1;
 				justify-content: center;
+			}
+
+			input {
+				width: 100%;
+				border: none;
+				outline: none;
+				background-color: var(--nord1);
+				padding: 0.7em;
+				font-size: 0.9em;
+				color: var(--nord4);
+				border-radius: 3px;
+			}
+
+			textarea {
+				width: 100%;
+				border: none;
+				outline: none;
+				background-color: var(--nord1);
+				padding: 0.7em;
+				font-size: 0.9em;
+				color: var(--nord4);
+				border-radius: 3px;
+				resize: none;
+				height: 10em;
 			}
 
 			.buttons {
@@ -190,7 +249,7 @@
 					flex: 1;
 					text-wrap: nowrap;
 					border-radius: 3px;
-					font-size: 1em;
+					font-size: 0.9em;
 				}
 			}
 

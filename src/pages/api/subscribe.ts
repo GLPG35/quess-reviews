@@ -10,12 +10,14 @@ export const POST: APIRoute = async ({ request }) => {
 		return new Response(JSON.stringify({ error: 'Invalid email address' }), { status: 400 })
 	}
 
+	const headers = {
+		Authorization: `Bearer ${env.RESEND_API_KEY}`,
+		'Content-Type': 'application/json'
+	}
+
 	const res = await fetch(`https://api.resend.com/contacts`, {
 		method: 'POST',
-		headers: {
-			Authorization: `Bearer ${env.RESEND_API_KEY}`,
-			'Content-Type': 'application/json'
-		},
+		headers,
 		body: JSON.stringify({
 			email: email.trim().toLowerCase(),
 			unsubscribed: false,
@@ -26,8 +28,23 @@ export const POST: APIRoute = async ({ request }) => {
 	})
 
 	if (!res.ok) {
-		const details = await res.text()
-		console.error(details)
+		const errorBody = await res.json().catch(() => {})
+		const message = ((errorBody as Error)?.message || '').toLowerCase()
+
+		if (res.status === 409 || message.includes('already exists')) {
+			const segRes = await fetch(`https://api.resend.com/contacts/${email.trim().toLowerCase()}/segments/${env.RESEND_SEGMENT_ID}`, {
+				method: 'POST',
+				headers,
+			})
+
+			if (!segRes.ok) {
+				console.error(await segRes.text())
+
+				return new Response(JSON.stringify({ error: 'Failed to add existing contact to segment' }), { status: segRes.status })
+			}
+
+			return new Response(JSON.stringify({ ok: true, alreadySubscribed: true }), { status: 200 })
+		}
 		
 		return new Response(JSON.stringify({ error: 'Failed to subscribe' }), { status: res.status })
 	}

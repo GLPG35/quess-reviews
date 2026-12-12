@@ -9,6 +9,7 @@ import iconDark from '../assets/icon_dark.png'
 import { X } from '@lucide/astro'
 import Menu from '../components/Menu'
 import ThemeSwitcher from 'src/components/ThemeSwitcher'
+import Newsletter from 'src/components/Newsletter'
 
 const reviews = await getCollection('reviews')
 const selectReviews = Object.fromEntries(
@@ -74,5 +75,10 @@ const selectReviews = Object.fromEntries(
 		</div>
 	</div>
 </div>
+<footer>
+	<h5>Join my Newsletter</h5>
+	<p>to be the first to know when I upload a new review!</p>
+	<Newsletter client:idle />
+</footer>
 
 <ClientRouter />
