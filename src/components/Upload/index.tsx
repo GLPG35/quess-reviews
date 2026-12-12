@@ -285,7 +285,7 @@ const Upload = () => {
 				description: file.description.trim()
 			}
 		})
-		const seriesJson = filteredSeries.push(...parseFiles)
+		const seriesJson = [...filteredSeries, ...parseFiles]
 		
 		try {
 			const refData: any = await gitReq(`/git/ref/heads/main`)
@@ -298,7 +298,7 @@ const Upload = () => {
 				path: 'src/content/series.json',
 				mode: '100644',
 				type: 'blob',
-				content: JSON.stringify(seriesJson)
+				content: `${JSON.stringify(seriesJson, null, '\t')}\n`
 			}
 	
 			const imageTreeItems = (await Promise.all(
