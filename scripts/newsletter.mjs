@@ -189,7 +189,7 @@ for (const filePath of newFiles) {
 				                              >
 				                            </h1>
 				                            <p style="margin:0;padding:0"><br /></p>
-				                            <p style="margin:0;padding:0">${Intl.DateTimeFormat('en-US', { dateStyle: 'medium' }).format(data.date_finished)}</p>
+				                            <p style="margin:0;padding:0">${Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone: 'UTC' }).format(new Date(data.date_finished))}</p>
 				                            <p style="margin:0;padding:0;font-size:18px">Rating: ${data.rating} / 11</p>
 				                            <p style="margin:0;padding:0;font-size:18px"><br /></p>
 				                            <p style="margin:0;padding:0;font-size:18px">
