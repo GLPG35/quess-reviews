@@ -68,7 +68,7 @@ for (const filePath of newFiles) {
 	const createRes = await fetch(`https://api.resend.com/broadcasts`, {
 		method: 'POST',
 		headers: {
-			Authorization: `Bearer ${process.env.RESEND_API_TOKEN}`,
+			Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
 			'Content-Type': 'application/json'
 		},
 		body: JSON.stringify({
