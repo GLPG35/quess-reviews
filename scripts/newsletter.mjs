@@ -68,11 +68,11 @@ for (const filePath of newFiles) {
 	const createRes = await fetch(`https://api.resend.com/broadcasts`, {
 		method: 'POST',
 		headers: {
-			Authorization: `Bearer ${env.RESEND_API_TOKEN}`,
+			Authorization: `Bearer ${process.env.RESEND_API_TOKEN}`,
 			'Content-Type': 'application/json'
 		},
 		body: JSON.stringify({
-			segment_id: env.RESEND_SEGMENT_ID,
+			segment_id: process.env.RESEND_SEGMENT_ID,
 			from: 'Pseudo-Sophical Reviews <reviews@pseudosophical.space>',
 			subject: getSubject(data.rating),
 			html: `
