@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs'
-import yaml from 'js-yaml'
+import { load } from 'js-yaml'
 
 const newFiles = process.env.NEW_REVIEWS?.split('\n').filter(Boolean) ?? []
 if (newFiles.length === 0) process.exit(0)
@@ -58,7 +58,7 @@ for (const filePath of newFiles) {
 	const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/)
 	if (!match) continue
 
-	const data = yaml.load(match[1])
+	const data = load(match[1])
 	const h1 = match[2].match(/^#\s+(.+)$/m)?.[1] ?? filePath
 	const id = toId(h1)
 	const reviewUrl = `https://pseudosophical.space/${id}`
