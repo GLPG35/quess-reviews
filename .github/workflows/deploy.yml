@@ -26,3 +26,17 @@ jobs:
           preCommands: |
             bun install
             bun run build
+
+      - name: Detect new reviews
+        id: changed
+        run: |
+          NEW_FILES=$(git diff --name-only --diff-filter=A ${{ github.event.before }} ${{ github.sha }} -- 'src/content/reviews/*.md')
+          echo "new_reviews<<EOF" >> $GITHUB_OUTPUT"
+       
+      - name: Send Resend Newsletter
+        if: steps.changed.outputs.new_reviews != ''
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          RESEND_SEGMENT_ID: ${{ secrets.RESEND_SEGMENT_ID }}
+          NEW_REVIEWS: ${{ steps.changed.outputs.new_reviews }}
+        run: bun scripts/newsletter.mjs
