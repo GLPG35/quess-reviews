@@ -5,6 +5,7 @@ import Layout from '../../../layouts/Layout.astro'
 import './styles.scss'
 import { User, Languages, Tag } from "@lucide/astro"
 import seriesList from '../../../content/series.json'
+import { toId } from "src/utils";
 
 export const getStaticPaths = (async () => {
 	const reviews = await getCollection('reviews')
@@ -97,7 +98,7 @@ const findSeries = seriesList.find(x => x.id === series)
 					}
 				</div>
 				{findSeries &&
-					<p>Series: <a href={`/series/${findSeries.cleanId}`}>{findSeries.name}</a></p>
+					<p>Series: <a href={`/series/${toId(findSeries.id)}`}>{findSeries.name}</a></p>
 				}
 			</div>
 			<Content />

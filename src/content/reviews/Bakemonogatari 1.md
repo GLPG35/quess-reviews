@@ -7,7 +7,7 @@ tags:
   - japanese
   - problematic
 origin: COZ
-id: LIB_REV_MON_001"
+id: LIB_REV_MON_001
 cover: [[LIB_REV_MON_001.jpg]]
 author: NISIOISIN
 translator: Ransom, Ko

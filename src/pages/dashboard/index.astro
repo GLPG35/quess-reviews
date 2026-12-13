@@ -1,8 +1,8 @@
 ---
-import '../../global.scss'
 import './styles.scss'
 import Upload from '../../components/Upload'
 import Layout from '../../layouts/Layout.astro'
+import { ChevronRight } from '@lucide/astro'
 ---
 
 <!DOCTYPE html>
@@ -55,6 +55,9 @@ import Layout from '../../layouts/Layout.astro'
 <body>
 	<Layout>
 		<Upload client:only='react' />
+		<div class="goTo">
+			<a href="/dashboard/manage">Manage Reviews <ChevronRight /></a>
+		</div>
 	</Layout>
 </body>
 </html>

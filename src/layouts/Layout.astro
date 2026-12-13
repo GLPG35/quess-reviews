@@ -27,13 +27,13 @@ const selectReviews = Object.fromEntries(
 
 <header>
 	<Menu client:idle>
-		<Picture src={icon} alt="" class="iconLight" />
-		<Picture src={iconDark} alt="" class="iconDark" />
+		<Picture src={icon} alt="" class="iconLight" loading='eager' fetchpriority='high' decoding='async' />
+		<Picture src={iconDark} alt="" class="iconDark" loading='eager' fetchpriority='high' decoding='async' />
 	</Menu>
 	<div class="menu">
-		<a href="/" class="icon">
-			<Picture src={icon} alt="" class="iconLight" />
-			<Picture src={iconDark} alt="" class="iconDark" />
+		<a href="/" aria-label="Home" class="icon">
+			<Picture src={icon} alt="" class="iconLight" loading='eager' fetchpriority='high' decoding='async' />
+			<Picture src={iconDark} alt="" class="iconDark" loading='eager' fetchpriority='high' decoding='async' />
 		</a>
 		<nav>
 			<button>
