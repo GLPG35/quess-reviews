@@ -86,30 +86,38 @@ for (const filePath of newFiles) {
 			from: 'Pseudo-Sophical Reviews <reviews@pseudosophical.space>',
 			subject: getSubject(data.rating),
 			html: `
-				<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://w3.org">
+				<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 				<html dir="ltr" lang="en">
 				  <head>
 				    <meta content="width=device-width" name="viewport" />
 				    <meta content="text/html; charset=UTF-8" http-equiv="Content-Type" />
 				    <meta name="x-apple-disable-message-reformatting" />
 				    <meta content="IE=edge" http-equiv="X-UA-Compatible" />
+				    <meta name="x-apple-disable-message-reformatting" />
 				    <meta content="telephone=no,address=no,email=no,date=no,url=no" name="format-detection" />
 				    <style>
-				      * { font-family: serif; }
-				      @media (prefers-color-scheme: dark) { li::marker { color: #c4c4c4; } }
-				      @media only screen and (max-width: 620px) {
-				        .outer-pad { padding: 20px !important; }
-				        .header-title { padding-left: 18px !important; font-size: 22px !important; }
-				        .stack-col { display: block !important; width: 100% !important; max-width: 100% !important; padding-left: 0 !important; padding-right: 0 !important; }
-				        .cover-img { width: 100% !important; max-width: 240px !important; height: auto !important; }
+				      @media (prefers-color-scheme: dark){li::marker{color:#c4c4c4}}
+				    </style>
+				    <style>
+				      * {
+				            font-family: serif;
 				      }
 				    </style>
 				  </head>
-				  <body dir="ltr" lang="en" style="background-color:#3B4252;margin:0;padding:0">
+				  <body
+				    dir="ltr"
+				    lang="en"
+				    style="background-color:#3B4252;margin:0;padding-top:0;padding-bottom:0;padding-right:0;padding-left:0"
+				  >
+				    <!--$--><!--html--><!--head--><!--body-->
 				    <table border="0" width="100%" cellpadding="0" cellspacing="0" role="presentation" align="center">
 				      <tbody>
 				        <tr>
-				          <td style="margin:0;padding:0;background-color:#3B4252;color:#D8DEE9">
+				          <td
+				            dir="ltr"
+				            lang="en"
+				            style="margin:0px;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;background-color:#3B4252;color:#D8DEE9"
+				          >
 				            <table
 				              align="left"
 				              width="100%"
@@ -117,101 +125,130 @@ for (const filePath of newFiles) {
 				              cellpadding="0"
 				              cellspacing="0"
 				              role="presentation"
-				              style="max-width:800px;width:100%;color:#D8DEE9;background-color:#3B4252"
+				              style="max-width:800px;align:left;width:100%;border-radius:0px;color:#D8DEE9;background-color:#3B4252"
 				            >
 				              <tbody>
-				                <tr>
-				                  <td class="outer-pad" style="padding:25px 50px">
-				                    <!-- Header -->
-				                    <table align="left" width="100%" border="0" cellpadding="0" cellspacing="0" role="presentation">
-				                      <tbody>
-				                        <tr>
-				                          <td style="width:64px;vertical-align:middle">
-				                            <img
-				                              alt=""
-				                              src="https://pseudosophical.space"
-				                              style="display:block;outline:none;border:none;height:auto"
-				                              width="64"
-				                            />
+				                <tr style="width:100%">
+				                  <td style="padding-top:25px;padding-right:50px;padding-bottom:25px;padding-left:50px">
+				                    <table align="center" width="100%" border="0" cellpadding="0" cellspacing="0" role="presentation">
+				                      <tbody style="width:100%">
+				                        <tr style="width:100%">
+				                          <td data-id="__react-email-column" style="width:80px;box-sizing:border-box;flex:none">
+				                            <p style="margin:0;padding:0"><br /></p>
+				                            <table
+				                              align="center"
+				                              width="100%"
+				                              border="0"
+				                              cellpadding="0"
+				                              cellspacing="0"
+				                              role="presentation"
+				                            >
+				                              <tbody style="width:100%">
+				                                <tr style="width:100%">
+				                                  <td align="left" data-id="__react-email-column">
+				                                    <img
+				                                      alt=""
+				                                      src="https://pseudosophical.space/icon.png"
+				                                      style="display:block;outline:none;border:none;text-decoration:none;height:auto"
+				                                      width="80"
+				                                    />
+				                                  </td>
+				                                </tr>
+				                              </tbody>
+				                            </table>
 				                          </td>
 				                          <td
-				                            class="header-title"
-				                            style="padding:12px 0 12px 24px;font-size:28px;line-height:1.25;vertical-align:middle"
+				                            data-id="__react-email-column"
+				                            style="padding-top:28px;padding-right:0px;padding-bottom:28px;padding-left:35px;font-size:31px;line-height:129%;margin-top:0px;margin-right:0px;margin-bottom:0px;margin-left:0px;width:90%;box-sizing:border-box;flex:none"
 				                          >
-				                            <strong>A New Review Graces The World!</strong>
+				                            <p style="margin:0;padding:0;line-height:129%;text-align:left">
+				                              <strong>A New Review Graces The World!</strong>
+				                            </p>
 				                          </td>
 				                        </tr>
 				                      </tbody>
 				                    </table>
-		
-				                    <div style="height:24px;line-height:24px">&nbsp;</div>
-		
-				                    <!-- Review Row -->
-				                    <table align="left" width="100%" border="0" cellpadding="0" cellspacing="0" role="presentation">
-				                      <tbody>
-				                        <tr>
-				                          <td class="stack-col" style="width:240px;vertical-align:top">
-				                            <a href="${reviewUrl}" style="text-decoration:none" target="_blank">
-				                              <img
-				                                class="cover-img"
+				                    <p style="margin:0;padding:0;line-height:140%"><br /></p>
+				                    <table align="center" width="100%" border="0" cellpadding="0" cellspacing="0" role="presentation">
+				                      <tbody style="width:100%">
+				                        <tr style="width:100%">
+				                          <td data-id="__react-email-column">
+				                            <p style="margin:0;padding:0"><br /></p>
+				                            <a
+				                              href="${reviewUrl}"
+				                              style="color:#067df7;text-decoration-line:none"
+				                              target="_blank"
+				                              ><img
 				                                alt=""
 				                                src="${coverURL}"
-				                                style="display:block;outline:none;border:none;height:auto;border-radius:3px"
-				                                width="240"
-				                              />
-				                            </a>
+				                                style="display:block;outline:none;border:none;text-decoration:none;height:auto;border-radius:3px"
+				                                width="300"
+				                            /></a>
 				                          </td>
 				                          <td
-				                            class="stack-col"
-				                            style="padding:8px 0 16px 32px;vertical-align:top"
+				                            data-id="__react-email-column"
+				                            style="padding-top:20px;padding-right:33px;padding-bottom:20px;padding-left:33px"
 				                          >
-				                            <h1 style="margin:0 0 12px 0;font-size:24px;line-height:1.3">
+				                            <h1 style="margin:0;padding:0">
 				                              <a
 				                                href="${reviewUrl}"
 				                                rel="noopener noreferrer nofollow"
-				                                style="color:#8FBCBB;text-decoration:underline"
+				                                style="color:#8FBCBB;text-decoration-line:none;text-decoration:underline"
 				                                target="_blank"
-				                              >${h1}</a>
+				                                >${h1}</a
+				                              >
 				                            </h1>
-				                            <p style="margin:0 0 6px 0;font-size:15px;opacity:0.85">
-				                              ${Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone: 'UTC' }).format(new Date(data.date_finished))}
-				                            </p>
-				                            <p style="margin:0 0 14px 0;font-size:18px">
-				                              Rating: <strong>${data.rating} / 11</strong>
-				                            </p>
-				                            <p style="margin:0 0 16px 0;font-size:17px;line-height:1.5">
+				                            <p style="margin:0;padding:0"><br /></p>
+				                            <p style="margin:0;padding:0">${Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone: 'UTC' }).format(new Date(data.date_finished))}</p>
+				                            <p style="margin:0;padding:0;font-size:18px">Rating: ${data.rating} / 11</p>
+				                            <p style="margin:0;padding:0;font-size:18px"><br /></p>
+				                            <p style="margin:0;padding:0;font-size:18px">
 				                              “${parseComment.map((part) => part.type === 'link' ? `<a href="https://pseudosophical.space${part.href}" style="color:#8FBCBB;text-decoration:underline">${part.label}</a>` : part.value).join('')}”
 				                            </p>
-				                            <p style="margin:0;font-size:16px">
-				                              Author: ${String(data.author).split(';').map((x) => x.trim()).filter(Boolean).join(' ⸱ ')}
-				                            </p>
+				                            <p style="margin:0;padding:0"><br /></p>
+				                            <p style="margin:0;padding:0">Author: ${String(data.author).split(';').map(x => x.trim()).filter(Boolean).join(' ⸱ ')}</p>
 				                          </td>
 				                        </tr>
 				                      </tbody>
 				                    </table>
-		
-				                    <div style="height:20px;line-height:20px">&nbsp;</div>
-		
-				                    <p style="margin:0 0 28px 0;font-size:16px;text-align:left">
-				                      Tags: ${data.tags?.join(', ') ?? ''}
+				                    <p style="margin:0;padding:0"><br /></p>
+				                    <p
+				                      style="margin:0;padding:0;font-size:18px;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;text-align:left"
+				                    >
+				                      Tags: ${data.tags.join(', ')}
 				                    </p>
-		
-				                    <!-- Footer -->
-				                    <table align="left" width="100%" border="0" cellpadding="0" cellspacing="0" role="presentation">
+				                    <p style="margin:0;padding:0"><br /></p>
+				                    <div style="margin:0;padding:0">
+				                      <p style="margin:0;padding:0"><br /></p>
+				                      <p style="margin:0;padding:0"><br /></p>
+				                    </div>
+				                    <table
+				                      align="center"
+				                      width="100%"
+				                      border="0"
+				                      cellpadding="0"
+				                      cellspacing="0"
+				                      role="presentation"
+				                      class="node-footer"
+				                    >
 				                      <tbody>
 				                        <tr>
 				                          <td>
-				                            <hr style="width:100%;border:none;border-top:1px solid #4C566A;margin:0 0 16px 0" />
-				                            <p style="margin:0;font-size:14px;line-height:1.5;color:#D8DEE9">
-				                              You are receiving this email because you opted in via my site.<br /><br />
-				                              You can
+				                            <hr
+				                              class="divider"
+				                              style="width:100%;border:none;border-color:transparent;border-top:1px solid #eaeaea"
+				                            />
+				                            <p style="margin:0;padding:0"><br /></p>
+				                            <p style="margin:0;padding:0">
+				                              You are receiving this email because you opted in via my site.<br /><br />You can
 				                              <a
 				                                href="{{{RESEND_UNSUBSCRIBE_URL}}}"
 				                                rel="noopener noreferrer nofollow"
 				                                ses:no-track="true"
-				                                style="color:#8FBCBB;text-decoration:underline"
+				                                style="color:#8FBCBB;text-decoration-line:none;text-decoration:underline"
 				                                target="_blank"
-				                              >unsubscribe from this list</a>.
+				                                >unsubscribe from this list</a
+				                              >.
 				                            </p>
 				                          </td>
 				                        </tr>
@@ -225,8 +262,9 @@ for (const filePath of newFiles) {
 				        </tr>
 				      </tbody>
 				    </table>
+				    <!--/$-->
 				  </body>
-				</html>
+			</html>
 			`,
 			send: true
 		})
