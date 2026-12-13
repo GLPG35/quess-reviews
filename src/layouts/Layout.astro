@@ -76,9 +76,14 @@ const selectReviews = Object.fromEntries(
 	</div>
 </div>
 <footer>
-	<h5>Join my Newsletter</h5>
-	<p>to be the first to know when I upload a new review!</p>
-	<Newsletter client:idle />
+	<div class="newsletterContainer">
+		<h5>Join my Newsletter</h5>
+		<p>to be the first to know when I upload a new review!</p>
+		<Newsletter client:idle />
+	</div>
+	<div class="credits">
+		<p>Website made by <a href="https://x.com/Gisa27_35" target="_blank">Gian Luca</a></p>
+	</div>
 </footer>
 
 <ClientRouter />

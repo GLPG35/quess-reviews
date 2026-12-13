@@ -101,7 +101,16 @@ const findSeries = seriesList.find(x => x.id === series)
 					<p>Series: <a href={`/series/${toId(findSeries.id)}`}>{findSeries.name}</a></p>
 				}
 			</div>
-			<Content />
+			<div class="reviewContent">
+				<div class="cover">
+					<picture>
+						<source srcset={`${review.data.cover}-400.avif 400w, ${review.data.cover}-800.avif 800w`} sizes="(max-width: 600px) 100vw, (max-width: 950px) 50vw, 240px" type="image/avif" />
+						<source srcset={`${review.data.cover}-400.webp 400w, ${review.data.cover}-800.webp 800w`} sizes="(max-width: 600px) 100vw, (max-width: 950px) 50vw, 240px" type="image/webp" />
+						<img src={`${review.data.cover}-800.webp`} alt="" decoding="async" />
+					</picture>
+				</div>
+				<Content />
+			</div>
 			<div class="tags">
 				{tags.map(tag => <div class="tag"><Tag /> {tag}</div>)}
 			</div>

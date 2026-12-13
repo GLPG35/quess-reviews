@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content'
 import Layout from '../../../../layouts/Layout.astro'
 import './styles.scss'
-import { User, Star, Calendar } from '@lucide/astro'
+import { User, Star, Calendar, Shapes } from '@lucide/astro'
 import type { GetStaticPaths } from 'astro'
 import Sort from '../../../../components/Sort'
 import type { CollectionEntry } from 'astro:content'
@@ -72,6 +72,22 @@ const sortValues = [
 		text: 'Author (Z-A)'
 	}
 ]
+
+const mediaTypes = {
+	book: 'Book',
+	fiction: 'Fiction',
+	light_novel: 'Light Novel',
+	nonfiction: 'Nonfiction',
+	visual_novel: 'Visual Novel',
+	academic: 'Academic',
+	web_novel: 'Web Novel',
+	eroge: 'Eroge',
+	essays: 'Essays',
+	anthology: 'Anthology',
+	short_story: 'Short Story',
+	manga: 'Manga',
+	poetry: 'Poetry',
+}
 ---
 
 <html lang="en">
@@ -136,6 +152,7 @@ const sortValues = [
 				<div class="reviews">
 					{reviews.map(review => {
 						const dFormat = Intl.DateTimeFormat('en-US', { dateStyle: 'medium' })
+						const types = review.data.tags.filter(x => Object.keys(mediaTypes).includes(x)).map(x => mediaTypes[x as keyof typeof mediaTypes]).sort((a, b) => a.localeCompare(b))
 					
 						return <div class="review">
 							<a class="cover" href={`/reviews/${review.id}`}>
@@ -146,7 +163,7 @@ const sortValues = [
 								</picture>
 							</a>
 							<div class="info">
-								<a class="title" href={`/reviews/${review.id}`}>{review.filePath?.split('/').pop()?.replace(/\.md$/i, '') ?? review.id}</a>
+								<a class={`title ${review.data.tags.some(x => x.toLowerCase() === 'wip') ? 'wip' : ''}`} href={`/reviews/${review.id}`}>{review.filePath?.split('/').pop()?.replace(/\.md$/i, '') ?? review.id}{review.data.tags.some(x => x.toLowerCase() === 'wip') && <span> (WIP)</span>}</a>
 								<div class="date">
 									<Calendar /> {dFormat.format(review.data.date_finished)}
 								</div>
@@ -158,6 +175,9 @@ const sortValues = [
 								</div>
 								<div class="author">
 									<User /> {review.data.author.list.join(', ')}
+								</div>
+								<div class="type">
+									<Shapes /> {types.join(', ')}
 								</div>
 							</div>
 						</div>

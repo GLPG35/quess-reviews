@@ -144,6 +144,16 @@
 			.title {
 				text-wrap: pretty;
 				font-size: 1.2em;
+				display: inline;
+
+				&.wip {
+					color: var(--nord11);
+				}
+
+				span {
+					display: inline;
+					font-size: 0.7em;
+				}
 			}
 
 			.date {
@@ -155,7 +165,7 @@
 			}
 
 			.comment {
-				margin-top: 0.5em;
+				margin-block: 0.5em;
 				line-height: 1.3em;
 			}
 		}

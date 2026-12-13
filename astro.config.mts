@@ -76,6 +76,15 @@ export default defineConfig({
 						}
 					})
 				}
+			],
+			rehypePlugins: [
+				() => (tree) => {
+					const start = tree.children.findIndex(x => x.type === 'element' && x.tagName === 'h2' && x.children?.[0]?.type === 'text' && /^reading journey$/i.test(x.children[0].value.trim()))
+					if (start === -1) return
+					
+					const nextH2 = tree.children.findIndex((x, i) => i > start && x.type === 'element' && /^h[1-6]$/.test(x.tagName))
+					tree.children.splice(start, nextH2 === -1 ? tree.children.length - start : nextH2 - start)
+				}
 			]
         })
 	},
