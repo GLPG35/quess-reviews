@@ -12,5 +12,5 @@ export const getStaticPaths = (() => {
 
 const { sort } = Astro.props
 
-return Astro.redirect(`/library/1/${sort}`)
+return Astro.redirect(`/library/1/${sort}`, 302)
 ---

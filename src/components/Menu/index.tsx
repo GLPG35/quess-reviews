@@ -17,7 +17,7 @@ const Menu = ({ children }: PropsWithChildren) => {
 							<X />
 						</button>
 						<a href="/">Home</a>
-						<a href="/library">Library</a>
+						<a href="/library/1">Library</a>
 						<a href="/series">Series</a>
 						<a href="/scale">Review Scale</a>
 						<a href="/contact">Contact Me</a>
