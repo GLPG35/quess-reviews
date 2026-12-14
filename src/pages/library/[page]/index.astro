@@ -1,5 +1,5 @@
 ---
-import type { GetStaticPaths } from "astro";
+import type { GetStaticPaths } from "astro"
 import { getCollection } from 'astro:content'
 import Layout from '../../../layouts/Layout.astro'
 import './styles.scss'
@@ -16,6 +16,18 @@ export const getStaticPaths = (async ({ paginate }) => {
 }) satisfies GetStaticPaths;
 
 const { page } = Astro.props
+
+const paginationRange = (current: number, total: number, delta = 1) => {
+	if (total <= 1) return []
+
+	const pages = [
+		...new Set([1, total, ...Array.from({ length: total }, (_, i) => i + 1)].filter(p => p === 1 || p === total || Math.abs(p - current) <= delta))
+	].sort((a, b) => a - b)
+
+	return pages.flatMap((page, i) => i > 0 && page - pages[i - 1] > 1 ? ['...', page] : [page])
+}
+
+const paginationItems = paginationRange(page.currentPage, page.lastPage)
 
 const sortValues = [
 	{
@@ -122,7 +134,7 @@ const mediaTypes = {
 					<Sort client:idle>
 						<ul>
 							{sortValues.map(({ link, text }) => <li>
-								<a class={link === 'date-desc' ? 'active' : ''} href={`/library/${link}`}>{text}</a>
+								<a class={link === 'date-desc' ? 'active' : ''} href={`/library/${page.currentPage}/${link}`}>{text}</a>
 							</li>)}
 						</ul>
 					</Sort>
@@ -163,8 +175,15 @@ const mediaTypes = {
 				</div>
 				{page.total > 1 &&
 					<div class="navigation">
-						<a href={page.url.prev} aria-disabled={page.currentPage <= 1}><ChevronLeft /></a>
-						<a href={page.url.next} aria-disabled={page.currentPage >= page.lastPage}><ChevronRight /></a>
+						<a class="prev" href={page.url.prev} aria-disabled={page.currentPage <= 1}><ChevronLeft /></a>
+						{paginationItems.map(item =>
+							item === '...' ? (
+								<span>...</span>
+							) : (
+							<a href={`/library/${item}`} class={page.currentPage === item ? 'active' : ''}>{item}</a>
+							)
+						)}
+						<a class="next" href={page.url.next} aria-disabled={page.currentPage >= page.lastPage}><ChevronRight /></a>
 					</div>
 				}
 			</div>

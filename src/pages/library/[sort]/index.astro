@@ -1,0 +1,16 @@
+---
+import type { GetStaticPaths } from 'astro'
+
+export const getStaticPaths = (() => {
+	const sortValues = ['date-desc', 'date-asc', 'rating-desc', 'rating-asc', 'name-asc', 'name-desc', 'author-asc', 'author-desc']
+
+	return sortValues.map(value => ({
+		params: { sort: value },
+		props: { sort: value }
+	}))
+}) satisfies GetStaticPaths
+
+const { sort } = Astro.props
+
+return Astro.redirect(`/library/1/${sort}`)
+---

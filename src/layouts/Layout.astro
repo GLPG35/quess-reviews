@@ -15,7 +15,7 @@ const reviews = await getCollection('reviews')
 const selectReviews = Object.fromEntries(
 	Object.entries(
 		Object.groupBy(
-			reviews.sort((a, b) => b.data.date_finished.valueOf() - a.data.date_finished.valueOf()).filter((_, i) => i <= 20),
+			reviews.sort((a, b) => b.data.date_finished.valueOf() - a.data.date_finished.valueOf()),
 			({ data: { date_finished } }) => Intl.DateTimeFormat('en-US', { year: 'numeric' }).format(date_finished)
 		)
 	).map(([month, nestReviews]) => [

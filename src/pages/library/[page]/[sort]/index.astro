@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content'
 import Layout from '../../../../layouts/Layout.astro'
 import './styles.scss'
-import { User, Star, Calendar, Shapes } from '@lucide/astro'
+import { User, Star, Calendar, Shapes, ChevronLeft, ChevronRight } from '@lucide/astro'
 import type { CollectionEntry } from 'astro:content'
 import type { GetStaticPaths } from 'astro'
 import Sort from 'src/components/Sort'
@@ -35,6 +35,18 @@ export const getStaticPaths = (async ({ paginate }) => {
 )}) satisfies GetStaticPaths
 
 const { page, sort } = Astro.props
+
+const paginationRange = (current: number, total: number, delta = 1) => {
+	if (total <= 1) return []
+
+	const pages = [
+		...new Set([1, total, ...Array.from({ length: total }, (_, i) => i + 1)].filter(p => p === 1 || p === total || Math.abs(p - current) <= delta))
+	].sort((a, b) => a - b)
+
+	return pages.flatMap((page, i) => i > 0 && page - pages[i - 1] > 1 ? ['...', page] : [page])
+}
+
+const paginationItems = paginationRange(page.currentPage, page.lastPage)
 
 const sortValues = [
 	{
@@ -141,7 +153,7 @@ const mediaTypes = {
 					<Sort client:idle>
 						<ul>
 							{sortValues.map(({ link, text }) => <li>
-								<a class={sort === link ? 'active' : ''} href={`/library/${link}`}>{text}</a>
+								<a class={sort === link ? 'active' : ''} href={`/library/${page.currentPage}/${link}`}>{text}</a>
 							</li>)}
 						</ul>
 					</Sort>
@@ -180,6 +192,19 @@ const mediaTypes = {
 						</div>
 					})}
 				</div>
+				{page.total > 1 &&
+					<div class="navigation">
+						<a class="prev" href={page.url.prev} aria-disabled={page.currentPage <= 1}><ChevronLeft /></a>
+						{paginationItems.map(item =>
+							item === '...' ? (
+								<span>...</span>
+							) : (
+							<a href={`/library/${item}/${sort}`} class={page.currentPage === item ? 'active' : ''}>{item}</a>
+							)
+						)}
+						<a class="next" href={page.url.next} aria-disabled={page.currentPage >= page.lastPage}><ChevronRight /></a>
+					</div>
+				}
 			</div>
 		</Layout>
 	</body>
