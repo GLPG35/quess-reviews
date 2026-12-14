@@ -202,10 +202,11 @@ footer {
 	gap: 2em;
 	justify-content: space-between;
 	flex-wrap: wrap;
-	padding: 2em 5em;
+	padding: 3em 5em;
 
 	@media (width < 750px) {
-		padding: 1em 1.5em;
+		padding: 1em 2em;
+		padding-bottom: 2em;
 	}
 	
 	.newsletterContainer {
