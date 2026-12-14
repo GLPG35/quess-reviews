@@ -1,6 +1,6 @@
 ---
 import { getCollection } from 'astro:content'
-import Layout from '../../../layouts/Layout.astro'
+import Layout from '../../../../layouts/Layout.astro'
 import './styles.scss'
 import { User, Star, Calendar, Shapes } from '@lucide/astro'
 import type { CollectionEntry } from 'astro:content'
@@ -9,7 +9,7 @@ import Sort from 'src/components/Sort'
 
 type SortFunction = (a: CollectionEntry<'reviews'>, b: CollectionEntry<'reviews'>) => number
 
-export const getStaticPaths = (async () => {
+export const getStaticPaths = (async ({ paginate }) => {
 	const reviews = await getCollection('reviews')
 
 	const sortOptions: Record<string, SortFunction> = {
@@ -23,13 +23,18 @@ export const getStaticPaths = (async () => {
 		'author-asc': (a, b) => a.data.author.raw.localeCompare(b.data.author.raw) || a.id.localeCompare(b.id),
 	}
 
-	return Object.entries(sortOptions).map(([key, value]) => ({
-		params: { sort: key },
-		props: { reviews: [...reviews].sort(value), sort: key }
-	})
+	return Object.entries(sortOptions).flatMap(([key, value]) => {
+		const sortedReviews = reviews.sort(value)
+
+		return paginate(sortedReviews, {
+			params: { sort: key },
+			props: { sort: key },
+			pageSize: 20
+		})
+	}
 )}) satisfies GetStaticPaths
 
-const { reviews, sort } = Astro.props
+const { page, sort } = Astro.props
 
 const sortValues = [
 	{
@@ -142,7 +147,7 @@ const mediaTypes = {
 					</Sort>
 				</div>
 				<div class="reviews">
-					{reviews.map(review => {
+					{page.data.map(review => {
 						const dFormat = Intl.DateTimeFormat('en-US', { dateStyle: 'medium' })
 						const types = review.data.tags.filter(x => Object.keys(mediaTypes).includes(x)).map(x => mediaTypes[x as keyof typeof mediaTypes]).sort((a, b) => a.localeCompare(b))
 					
