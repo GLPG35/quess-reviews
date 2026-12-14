@@ -18,6 +18,7 @@ author: Bucur, Maria
 rating: 8.3
 date_started: 2026-11-05
 date_finished: 2026-11-07
+length_p: 149
 isbn: "978-1-350-02626-1"
 comment: "A great primer on the feminist influences in early modernism! Prior knowledge seems assumed/required."
 ---
