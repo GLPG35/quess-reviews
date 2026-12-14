@@ -3,10 +3,14 @@ class: review
 tags:
   - review
   - book
+  - fiction
   - light_novel
   - japanese
+  - supernatural
+  - mystery
+  - psychological
+  - unreliable_narrator
   - problematic
-  - NISIOISIN
 origin: COZ
 id: LIB_REV_MON_013
 cover: [[LIB_REV_MON_013_001.jpg]]

@@ -3,7 +3,15 @@ class: review
 tags:
   - review
   - book
+  - fiction
+  - japanese
   - mystery
+  - murder
+  - crime
+  - psychological
+  - social_critique
+  - unreliable_narrator
+  - family
 origin: auto
 id: LIB_REV_CON
 cover: "[[LIB_REV_CON_001.png]]"

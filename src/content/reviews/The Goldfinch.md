@@ -1,8 +1,15 @@
 ---
 class: review
 tags:
-  - book
   - review
+  - book
+  - fiction
+  - american
+  - literature
+  - coming_of_age
+  - grief
+  - trauma
+  - crime
 origin: auto
 id: LIB_REV_GOL
 cover: "[[LIB_REV_GOL_FIN_001.jpg]]"
@@ -13,6 +20,7 @@ date_finished: 2026-06-13
 length_p: 976
 published: 2023-09-23
 olid: OL16809803W
+isbn: "978-0-316-05542-0"
 comment: "A masterpiece. This is one of the best books I've ever read."
 ---
 
@@ -58,5 +66,3 @@ I like to say that books like [[Infinite Jest]] or games like [[Subarashiki Hibi
 Art isn't just something static in our lives. It can be the purpose in and of itself. It provides **connection** over the ages between different people, and can acquire a personality over the years. I need to study more aesthetics. Only by being broken apart so thoroughly was this message delivered. Seeing a man completely shatter and turn to drugs is something that gets me every time, and for that, I loved this book.
 
 ### Overall - 10.26/11
-
-## Philosophical Ramblings

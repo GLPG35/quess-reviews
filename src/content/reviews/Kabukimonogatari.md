@@ -3,10 +3,14 @@ class: review
 tags:
   - review
   - book
+  - fiction
   - light_novel
   - japanese
+  - supernatural
+  - time_travel
+  - post_apocalyptic
+  - comedy
   - problematic
-  - NISIOISIN
 origin: COZ
 id: LIB_REV_MON_009
 cover: [[LIB_REV_MON_009_001.jpg]]
@@ -18,7 +22,7 @@ date_finished: 2026-11-23
 series: MON
 series_n: 009
 length_p: 314
-isbn: 978-1945054488
+isbn: "978-1-945054-84-6"
 comment: "Genuinely one of the most balls-to-the-walls, off-the-hooks crazy books I've ever read."
 ---
 

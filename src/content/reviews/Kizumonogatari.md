@@ -3,10 +3,14 @@ class: review
 tags:
   - review
   - book
+  - fiction
   - light_novel
   - japanese
-  - problematic
+  - supernatural
   - vampire
+  - action
+  - horror
+  - problematic
 origin: COZ
 id: LIB_REV_MON_004
 cover: [[LIB_REV_MON_004_001.jpg]]
@@ -18,6 +22,7 @@ date_finished: 2026-10-13
 series: MON
 series_n: 004
 length_p: 354
+isbn: "978-1-941220-97-9"
 comment: "An excellent follow-up, thought feels a bit unwieldy as a prequel. Still gives surprising depth to Kissshot."
 ---
 

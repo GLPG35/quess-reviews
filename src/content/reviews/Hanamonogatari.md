@@ -3,10 +3,13 @@ class: review
 tags:
   - review
   - book
+  - fiction
   - light_novel
   - japanese
+  - supernatural
+  - queer
+  - psychological
   - problematic
-  - NISIOISIN
 origin: COZ
 id: LIB_REV_MON_010
 cover: [[LIB_REV_MON_010_001.jpg]]
@@ -18,7 +21,7 @@ date_finished: 2026-11-25
 series: MON
 series_n: 010
 length_p: 287
-isbn: 978-1945054488
+isbn: "978-1-947194-06-9"
 comment: "A fairly milquetoast follow-up to *Kabukimonogatari.* Average."
 ---
 

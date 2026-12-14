@@ -1,11 +1,17 @@
 ---
 class: review
 tags:
-  - light_novel
-  - murder
-  - mystery
   - review
   - book
+  - fiction
+  - wip
+  - light_novel
+  - japanese
+  - mystery
+  - murder
+  - crime
+  - psychological
+  - philosophy
 origin: RIG
 id: LIB_REV_ZAR_005
 cover: [[LIB_REV_ZAR_005_001.jpg]]
@@ -17,6 +23,7 @@ date_finished: 2026-08-19
 series: ZAR
 series_n: 005
 length_p: 296
+isbn: "978-4-06-182284-9"
 comment: "This is one of my favorite light novels I've ever read."
 ---
 

@@ -3,9 +3,15 @@ class: review
 tags:
   - review
   - book
+  - fiction
   - light_novel
   - japanese
+  - supernatural
+  - mystery
+  - folklore
+  - psychological
   - problematic
+  - fanservice
 origin: COZ
 id: LIB_REV_MON_001
 cover: [[LIB_REV_MON_001.jpg]]
@@ -17,6 +23,7 @@ date_finished: 2026-08-30
 series: MON
 series_n: 001
 length_p: 236
+isbn: "978-1-942993-88-9"
 comment: "Better than I expected. Enjoyable, but eh."
 ---
 

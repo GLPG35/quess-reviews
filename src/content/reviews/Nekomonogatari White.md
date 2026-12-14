@@ -3,13 +3,16 @@ class: review
 tags:
   - review
   - book
+  - fiction
   - light_novel
   - japanese
+  - supernatural
+  - psychological
+  - trauma
+  - family
   - problematic
-  - NISIOISIN
-  - monogatari
 origin: COZ
-id: LIB_REV_MON_007
+id: LIB_REV_MON_008
 cover: [[LIB_REV_MON_008_001.jpg]]
 author: NISIOISIN
 translator: Ransom, Ko
@@ -19,7 +22,7 @@ date_finished: 2026-11-22
 series: MON
 series_n: 008
 length_p: 290
-isbn: 978-1945054488
+isbn: "978-1-945054-49-5"
 comment: "My gosh. What a book! NISIOISIN proves that he is more than a gooner!"
 ---
 

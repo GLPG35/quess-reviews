@@ -3,10 +3,13 @@ class: review
 tags:
   - review
   - book
+  - fiction
   - light_novel
   - japanese
+  - supernatural
+  - historical
+  - vampire
   - problematic
-  - NISIOISIN
 origin: COZ
 id: LIB_REV_MON_012
 cover: [[LIB_REV_MON_012_001.jpg]]
@@ -18,7 +21,7 @@ date_finished: 2026-12-01
 series: MON
 series_n: 012
 length_p: 290
-isbn: 978-1945054488
+isbn: "978-1-947194-31-1"
 comment: "Quite a dissapointing follow-up to Otorimonogatari."
 ---
 

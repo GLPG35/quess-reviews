@@ -1,0 +1,61 @@
+---
+class: review
+tags:
+  - review
+  - book
+  - fiction
+  - american
+  - literature
+  - anthology
+  - short_story
+  - existentialism
+  - war
+origin: JON
+id: LIB_REV_SNO_KIL
+cover: [[LIB_REV_SNO_KIL.jpg]]
+author: Hemingway, Ernest
+rating: 10.21
+date_started: 2026-12-01
+date_finished: 2026-12-01
+length_p: 154
+isbn: "978-0-684-80444-6"
+comment: "Truly a master at work. Hemingway displays his wide range of skills and ability to invoke emotion with a scant few pages."
+---
+
+# The Snows of Kilamanjaro
+
+## Reading Journey
+
+- 2026-12-01: Started
+- 2026-12-01: 154
+- 2026-12-01: Finished
+
+## Review - 10.21
+
+This is, in a phrase, a collection of incredible short stories by one of the greatest American authors to ever have lived.
+
+It is always hard for me to review short stories, especially in a collection, both due to the shorter length involved and the often increased emotional potency of the stories. As my old teacher said, many good short stories have an "alien fish" moment upon which there is a sudden, disconcerting turn to the story that throws the reader off or fills them with a higher feeling of poignancy. Hemingway is a master of subtle moments like these, where a few lines make the difference between a story being "normal" and being expert-level. Take, for example, "The Killers." At the start of the story, it feels fairly relaxed, if a bit unsettling; further reading, though, shows the moment upon when the customers began acting harsh and rash, "taking over" the diner and staging a murder scene. There is a beautiful tension that never really goes away—it even causes you to wonder if they do leave at the end or if they follow the bartender to the "unsuspecting" victim. I appreciated the second "alien fish" moment when you finally meet the pre-humous murderee and get to see that he has resigned himself to his fate. It is a slight bit of existentialism, even nihilism in the midst of a catalogue of stories that seems to aggressively confront the human experience.
+
+On that note, other stories, such as the (in my mind) almost companion-esque stories of "The Snows of Kilamanjaro" and "The Short, Happy Life of Francis Macomber" focus deeply on these ideas of regret, growth, changing when it's too late, and a desire to be *more*. In "Kilamanjaro," the main character is a sort of pseudo-wretched man—the kind of person who has within him intermingled cowardness and courage—who has come on a safari and is now facing the prospect of a slow, disgusting death. It is not noble, it is not grand, and it is, above all, slow and painful. You receive this incredible sense of regret over not having achieved more; this is especially frightening when considering this character as a reflection of Hemingway—he is a great writer, someone whom women are attracted to in part due to his talent, and yet he is now filled with regret that he *didn't write more*. There is this deeply unfulfilled sensation accompanying the "peace" of death (a hollow peace that is more of a boredom/extinguishment of pain rather than a genuine warmth present in his final moments), one that further expands when he finally is loaded into the plane and moves toward the mountain. Contrast this with "Macomber," a story that depicts a character as becoming something *more*, *someone* more courageous and "manly" than he was before. Instead of the disparaging effect of death on dignity, we see a thick-blooded, virile man in the prime of his life as he proceeds to embody the desires he has held for a long time. He goes from being literally cuckolded to cucking his own wife, taking advantage of a moment while she is nearly "forced" to sit back and watch (with the added element of her ability to choose to act coupled with her lack of will or drive to do something). This is then *immediately* shattered by a physical bullet to the head—something excellently mirroring the earlier lion's diatribe of thought as he went through death; there is this similar sense of unsuspect, of profound shock when the bullet actually moves through his head. Despite this, it is a noble death; Macomber is treated to a valient death in battle while he is fighting to "protect" those around him (from a threat he created! With Hemingway's war background, this is fascinating!), all for this to be discarded when he gets ruthlessly dispatched by his very own wife—his own act torn away from him by the woman who he perceives as having taken so much! They are two stories that perfectly contrast and complement each other—each serving as an ironic reflection of safaris, with one being the cruelty of the safari to the man and the other being the dialectically opposed position of the cruelty of the man to the safari—in both, a theme of cruelty and even abuse is present.
+
+Moving on, "A Clean, Well-Lighted Place" and "The Gambler, the Nun, the Radio" are two stories that feel similarly related. In both stories, there is this vignette of Spanish culture (specifically Latin American) that is told through a slightly distorted perspective, with intense detail given to spontaneous descriptions and images of places that encapsulate a theme, idea, or emotion. In "Place," this is a bar where the night drags on but it stays constant—it almost refuses to change; similarly, in "Radio," there is a sense of stagnation—*you see people moving around while a main character remains unchanged*. Once again, this is a prevalent theme throughout that further reinforces Hemingway's ability to drive into the shared heart of humanity, the shared unconscious of stagnation that underlies reality, and the pure surrealism of realization that those around you are, much like yourself, simply people living their lives feeling the world move around you. It is humanity in a story, in a breath—small little segments that hammer in this shared personhood that makes up consciencess!
+
+The sheer disgust that then comes from reading "A Way You'll Never Be" and "In Another Country" fills me with such shock and horror that, when viewed against the at-times hopeful but often brutal nature of humanity only hits harder. We see violence from men against nature in "Snows" and "Macomber," but seeing that same violence delivered against our compatriots and cohabitators of this planet is unfathomably horrifying. It astonishes me that, in a time of unparalleled access to near-infinite amounts of content and instantaneous information delivery from zones of war and genocide, accounts of the trauma experienced by soldiers and the disgusting conflicts seen can still surprise me. These two stories express so well the fragile transience of human life and the depraved world in which some people die and others live with seemingly no dependence on if they are "good people" or not.
+
+For the penultimate pairing, I think "A Day's Wait" and "Fathers and Sons" are two stories that, to me, are antithetical in how they both consider this aspect of fatherly "love" from different lenses—the first is a well-meaning mistake leading a son to the pits of despair and the second feels like a bittersweet recollection of someone who was, in hindsight, not this ideal figure. As I've been slightly arguing this entire time, Hemingway's almost dialectical approach to various subjects shows the same pictures from two angles, provides a different view that paints a constant subject in ever-changing life. It is a reminder that nothing is *truly* stagnant, that we are affected by the world around us and that the people we see are, in turn, part of this grand machination. We cannot control our parents, and, to some extent, neither can we control our memories; we can, however, control the stories we tell and how we pass along recollections.
+
+Finally, and perhaps anticlimactically, "Fifty Grand." This was an interesting story for me—impactful in the sense that the writing was fluid, anti-languidly flowing along and wrapping around the characters, their hatreds and loves, and even their actions. It felt *alive* in a way that felt staggering even after an entire collection of masterful works. I found myself on the edge of my seat during the fight, rooting for the underdog while also feeling that **he was not supposed to win**. Hemingway did a beautiful job of capturing this duality—the urge of the main character to not capitulate, to go down fighting, to *win even if it cost him everything*, pitted against his greed and his desires in life.
+
+In conclusion, Hemingway is a master of his craft, both in telling a story and in connecting disparate ideas together across the scope of his writing. He manages to make scenes that are both highly analytical and deeply emotional, where even subjective themes are rendering in blinding detail that feels more like looking at a picture with a filter in front of it from the side—you see the filter, you understand how the picture looks with it on, *but you still see the original*. We can look at deeply flawed worldviews without letting them compromise our mind, can discuss completely opposite sides of an argument while keeping our eyes on some abstract "truth," and can do all of this *while still enjoying the stories.* None of these felt dull or boring—even the ones that "dragged" still seemed like they had weight to them. This is a masterful collection that reinforces my belief that Hemingway is, without a shadow of a doubt, one of the greatest American authors who has ever lived.
+
+## Raw Notes
+
+- **Snows of Kilimanjaro** - reminded me of if on a winters night. It is a greater crime to not write something out of fear of failing than it is to write something poorly. You can always rewrite. Anything can become boredom—we acclimate. The worlds between and within.
+- **A clean, Well-Lighted Place** - this one was short, but beautiful. So many excellent descriptors! I loved the nothingness diatribe. The way the characters' names/epithets/descriptors changed depending on their actions reminded me of henpri, oddly/rottedly enough. Reminded me of Spain.
+- **A day's wait** - good heavens. I knew Hemingway had a way with words, but not to this extent. The sheer dread imbued in all of Schatz's words, body language, descriptions… it's a vivid photo that feels youthfully dire in a way that only contrasts against the father's (?) chagrin. And the walk! What a powerful few pages. My goodness.
+- **The Gambler, the nun, the Radio** - gah. In this, Hemingway feels like someone innately familiar with Mexican culture. The conversations all read like they were translated from Spanish, and I felt the sort of odd transience that comes from language. I loved the opium line of reasoning… what a great expansion on Marx's famous quote.
+- **Fathers and sons** - this was odd and made me think of my own father and grandfathers. Once again, I am awed by his descriptive prowess. The generations tick onwards. This one felt a bit more confusing, but perhaps I'm also tired.
+- **In another country** - gah. Wjhrjkrkrirjrj. Aw. Poor guy… good gosh. Physical therapy is such a long and arduous process… captured elegantly. The killersthis felt like a dark parody of cornac mccarthy. But before? The inspiration? Whatever it is, it felt like a western yet accompanied with Hemingway's bizarre prose: what a great story.
+- **A way you'll never be** - It horrifies me that I live in a time with access to perhaps the greatest store of experience in human history—a time in which I have been exposed to the nature and visciousness of war since youth—and yet I still have only witnessed a fraction of the brutal tragedy that people went through in WW1 and other conflicts.
+- **Fifty Grand** - what a read! That was engaging! I had no idea he could write action like that. I've really enjoyed the diversity of this collection.
+- **The Short, Happy Life of Francis Macomber** - That was enrapturing. Good heavens. This is probably my favorite of the ones in this collection. The slow build-up and coming-of-age contrasting against the cuckoldry—and the action! I mentioned earlier that I was surprised (in Fifty Grand) by the depth of energy and motion in the action, but this took it to a new level. The contrappasso of the hunters coupled with the description of the thought process of the lion was shockingly well-executed; though perhaps "shockingly" is doing Hemingway a disservice!

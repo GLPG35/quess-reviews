@@ -3,10 +3,14 @@ class: review
 tags:
   - review
   - book
+  - fiction
   - light_novel
   - japanese
+  - supernatural
+  - psychological
+  - unreliable_narrator
+  - horror
   - problematic
-  - NISIOISIN
 origin: COZ
 id: LIB_REV_MON_011
 cover: [[LIB_REV_MON_011_001.jpg]]
@@ -18,7 +22,7 @@ date_finished: 2026-11-26
 series: MON
 series_n: 011
 length_p: 287
-isbn: 978-1945054488
+isbn: "978-1-947194-14-4"
 comment: "This is NISIOISIN's best work of those that I've read"
 ---
 
