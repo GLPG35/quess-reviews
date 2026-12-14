@@ -3,6 +3,9 @@ import './styles.scss'
 import Upload from '../../components/Upload'
 import Layout from '../../layouts/Layout.astro'
 import { ChevronRight } from '@lucide/astro'
+import { getCollection } from 'astro:content';
+
+const series = await getCollection('series')
 ---
 
 <!DOCTYPE html>
@@ -54,7 +57,7 @@ import { ChevronRight } from '@lucide/astro'
 </head>
 <body>
 	<Layout>
-		<Upload client:only='react' />
+		<Upload {...{series}} client:only='react' />
 		<div class="goTo">
 			<a href="/dashboard/manage">Manage Reviews <ChevronRight /></a>
 		</div>

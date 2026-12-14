@@ -45,3 +45,18 @@ export const reviewSchema = z.object({
 	olid: z.string().optional(),
 	language: z.string().trim().toLowerCase().regex(/^[a-z]{3}$/).optional()
 })
+
+export const seriesSchema = z.object({
+	id: z.string(),
+	tags: z.array(z.string()),
+	origin: z.string(),
+	class: z.string(),
+	author: z.string().transform(value => ({
+		raw: value,
+		list: value.split(';').map(a => a.trim()).filter(Boolean)
+	})),
+	translator: z.string().transform(value => ({
+		raw: value,
+		list: value.split(';').map(a => a.trim()).filter(Boolean)
+	})).optional()
+})

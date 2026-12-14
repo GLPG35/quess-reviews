@@ -4,7 +4,7 @@ import { glob } from "astro/loaders"
 import { readFileSync } from 'node:fs'
 import { join } from "node:path"
 import { toId } from "./utils"
-import { reviewSchema } from "./schemas/review"
+import { reviewSchema, seriesSchema } from "./schemas/review"
 
 const reviews = defineCollection({
 	loader: glob({
@@ -33,20 +33,7 @@ const series = defineCollection({
 			return toId(rawTitle)
 		}
 	}),
-	schema: z.object({
-		id: z.string(),
-		tags: z.array(z.string()),
-		origin: z.string(),
-		class: z.string(),
-		author: z.string().transform(value => ({
-			raw: value,
-			list: value.split(';').map(a => a.trim()).filter(Boolean)
-		})),
-		translator: z.string().transform(value => ({
-			raw: value,
-			list: value.split(';').map(a => a.trim()).filter(Boolean)
-		})).optional()
-	})
+	schema: seriesSchema
 })
 
 export const collections = { reviews, series }

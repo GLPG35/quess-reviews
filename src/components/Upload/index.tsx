@@ -3,7 +3,7 @@ import { imageVariants, parseMdYaml } from 'src/utils'
 import { ImageUp, ImageOff } from 'lucide-react'
 import { useStore } from '@nanostores/react'
 import { gitToken } from 'src/store'
-import { reviewSchema } from 'src/schemas/review'
+import { reviewSchema, seriesSchema } from 'src/schemas/review'
 import { TriangleExclamationPoint } from 'lucide-react'
 import type { CollectionEntry } from 'astro:content'
 
@@ -28,7 +28,7 @@ const NoImage = ({ file, handleImage, i }: { file: { file: File, image: File|nul
 const Upload = ({ series }: { series: CollectionEntry<'series'>[] }) => {
 	const savedToken = useStore(gitToken)
 	const [files, setFiles] = useState<{ file: File, image: File | null, imageName: string | null, errors: string[] }[]>([])
-	const [files2, setFiles2] = useState<{ image: File, name: string, id: string, description: string, author: string }[]>([])
+	const [files2, setFiles2] = useState<{ file: File, image: File | null, imageName: string | null, errors: string[] }[]>([])
 	const [token, setToken] = useState(savedToken)
 	const [loading, setLoading] = useState(false)
 	const [errors, setErrors] = useState<string[]>([])
@@ -53,6 +53,24 @@ const Upload = ({ series }: { series: CollectionEntry<'series'>[] }) => {
 			errors
 		}
 	}
+
+	const verifyMd2 = async (file: File, currentFiles: File[]) => {
+		const text = await file.text()
+		const { data } = parseMdYaml(text)
+		if (data.class !== 'hub') return null
+		
+		const parsed = seriesSchema.safeParse(data)
+	
+		const errors = parsed.success ? [] : parsed.error.issues.map(issue => `${issue.path.join('.') || 'root'}: ${issue.message}`)
+		const findImage = currentFiles.find(x => x.name.includes(data.id!))
+
+		return {
+			file,
+			image: findImage ?? null,
+			imageName: data.id ?? null,
+			errors
+		}
+	}
 	
 	const handleDragEnter = (e: DragEvent<HTMLDivElement>) => {
 		e.currentTarget.classList.add('active')
@@ -72,7 +90,7 @@ const Upload = ({ series }: { series: CollectionEntry<'series'>[] }) => {
 		e.currentTarget.classList.remove('active')
 
 		if (e.dataTransfer.files) {
-			const currentFiles = Array.from(e.dataTransfer.files).map(file => file)
+			const currentFiles = Array.from(e.dataTransfer.files)
 
 			const parseFiles = await Promise.all(currentFiles.filter(x => x.name.endsWith('.md') && !files.some(y => y.file.name === x.name)).map(async file => verifyMd(file, currentFiles)))
 			const filteredFiles = parseFiles.filter(x => x !== null)
@@ -83,7 +101,7 @@ const Upload = ({ series }: { series: CollectionEntry<'series'>[] }) => {
 
 	const handleFiles = async (e: ChangeEvent<HTMLInputElement>) => {
 		if (e.currentTarget.files) {
-			const currentFiles = Array.from(e.currentTarget.files).map(file => file)
+			const currentFiles = Array.from(e.currentTarget.files)
 
 			const parseFiles = await Promise.all(currentFiles.filter(x => x.name.endsWith('.md')).map(async file => verifyMd(file, currentFiles)))
 			const filteredFiles = parseFiles.filter(x => x !== null)
@@ -98,31 +116,23 @@ const Upload = ({ series }: { series: CollectionEntry<'series'>[] }) => {
 		e.currentTarget.classList.remove('active')
 
 		if (e.dataTransfer.files) {
-			const currentFiles = Array.from(e.dataTransfer.files).filter(file => /\.(jpg|jpeg|png|webp|avif)$/i.test(file.name))
-			const parseFiles = currentFiles.map(file => ({
-				image: file,
-				name: '',
-				id: file.name.split('.').shift() as string,
-				description: '',
-				author: ''
-			}))
+			const currentFiles = Array.from(e.dataTransfer.files)
 			
-			setFiles2(prev => [...prev, ...parseFiles])
+			const parseFiles = await Promise.all(currentFiles.filter(x => x.name.endsWith('.md') && !files.some(y => y.file.name === x.name)).map(async file => verifyMd2(file, currentFiles)))
+			const filteredFiles = parseFiles.filter(x => x !== null)
+			
+			setFiles2(prev => [...prev, ...filteredFiles])
 		}
 	}
 
 	const handleFiles2 = async (e: ChangeEvent<HTMLInputElement>) => {
 		if (e.currentTarget.files) {
-			const currentFiles = Array.from(e.currentTarget.files).filter(file => /\.(jpg|jpeg|png|webp|avif)$/i.test(file.name))
-			const parseFiles = currentFiles.map(file => ({
-				image: file,
-				name: '',
-				id: file.name.split('.').shift() as string,
-				description: '',
-				author: ''
-			}))
+			const currentFiles = Array.from(e.currentTarget.files)
+			
+			const parseFiles = await Promise.all(currentFiles.filter(x => x.name.endsWith('.md')).map(async file => verifyMd2(file, currentFiles)))
+			const filteredFiles = parseFiles.filter(x => x !== null)
 
-			setFiles2(prev => [...prev, ...parseFiles])
+			setFiles2(prev => [...prev, ...filteredFiles])
 			if (inputRef.current) inputRef.current.value = ""
 		}
 	}
@@ -157,7 +167,11 @@ const Upload = ({ series }: { series: CollectionEntry<'series'>[] }) => {
 	}
 
 	const handleDeleteImage = (index: number) => () => {
-		setFiles(prev => prev.map((x, i) => i === index ? { file: x.file, image: null, imageName: x.imageName, errors: x.errors } : x))
+		setFiles(prev => prev.map((x, i) => i === index ? { ...x, image: null } : x))
+	}
+
+	const handleDeleteImage2 = (index: number) => () => {
+		setFiles(prev => prev.map((x, i) => i === index ? { ...x, image: null } : x))
 	}
 
 	const handleSeriesField = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>, type: 'id'|'name'|'author'|'description', index: number) => {
@@ -271,25 +285,10 @@ const Upload = ({ series }: { series: CollectionEntry<'series'>[] }) => {
 	}
 
 	const handleUpload2 = async () => {
-		if (files2.length < 1 || files2.some(x => !x.image || !x.name.trim() || !x.id.trim() || !x.author.trim() || !x.description.trim()) || token.length < 1) return
+		if (!files2.length || files2.some(x => !x.image) || !token.length) return
 
 		setLoading(true)
 		setErrors([])
-
-		const filteredSeries = series.filter(x => !files2.some(y => y.id === x.id))
-		const parseFiles = files2.map(file => {
-			const author = file.author.split(';').filter(Boolean).map(x => x.trim())
-			const cover = file.id
-
-			return {
-				id: file.id.trim(),
-				name: file.name.trim(),
-				cover,
-				author,
-				description: file.description.trim()
-			}
-		})
-		const seriesJson = [...filteredSeries, ...parseFiles]
 		
 		try {
 			const refData: any = await gitReq(`/git/ref/heads/main`)
@@ -298,16 +297,20 @@ const Upload = ({ series }: { series: CollectionEntry<'series'>[] }) => {
 			const commitData: any = await gitReq(`/git/commits/${latestSha}`)
 			const baseTreeSha = commitData.tree.sha
 	
-			const seriesFile = {
-				path: 'src/content/series.json',
-				mode: '100644',
-				type: 'blob',
-				content: `${JSON.stringify(seriesJson, null, '\t')}\n`
-			}
+			const mdTreeItems = await Promise.all(
+				files2.map(async file => ({
+					path: `src/content/series/${file.file.name}`,
+					mode: '100644',
+					type: 'blob',
+					content: await file.file.text()
+				}))
+			)
 	
 			const imageTreeItems = (await Promise.all(
 				files2.map(async file => {
-					const variants = await imageVariants(file.image as File, file.id)
+					if (!file.imageName) throw new Error('Image reference not found!')
+					
+					const variants = await imageVariants(file.image as File, file.imageName)
 	
 					return Promise.all(
 						variants.map(async variant => {
@@ -330,7 +333,7 @@ const Upload = ({ series }: { series: CollectionEntry<'series'>[] }) => {
 	
 			const newTree: any = await gitReq(`/git/trees`, 'POST', {
 				base_tree: baseTreeSha,
-				tree: [seriesFile, ...imageTreeItems]
+				tree: [...mdTreeItems, ...imageTreeItems]
 			})
 	
 			const newCommit: any = await gitReq(`/git/commits`, 'POST', {
@@ -429,42 +432,46 @@ const Upload = ({ series }: { series: CollectionEntry<'series'>[] }) => {
 						<div className="fileList">
 							{files2 && files2.map((file, i) => {
 								return (
-									<div className="file" key={file.image.name + i}>
+									<div className="file" key={file.file.name + i}>
 										<div className="wrapper">
 											<div className="cover">
-												<img src={URL.createObjectURL(file.image)} />
+												{file.image ?
+													<img src={URL.createObjectURL(file.image)} />
+												:
+													<NoImage {...{file, handleImage, i}} />
+												}
 											</div>
 											<div className="info">
 												<div className="fileName">
-													<label htmlFor="seriesName">Series Name</label>
-													<input type="text" name='seriesName' placeholder='' value={file.name} onChange={e => handleSeriesField(e, 'name', i)} />
-												</div>
-												<div className="fileName">
-													<label htmlFor="seriesId">Series ID</label>
-													<input type="text" name='seriesId' placeholder='XXX' value={file.id} onChange={e => handleSeriesField(e, 'id', i)} />
-												</div>
-												<div className="fileName">
-													<label htmlFor="author">Author(s)</label>
-													<input type="text" name='author' placeholder='Separated by ;' value={file.author} onChange={e => handleSeriesField(e, 'author', i)} />
-												</div>
-												<div className="fileName">
-													<label htmlFor="description">Description</label>
-													<textarea name="description" id="description" placeholder='Description' onChange={e => handleSeriesField(e, 'description', i)} value={file.description}></textarea>
+													{file.file.name}
 												</div>
 												<div className="buttons">
+													{file.image &&
+														<button className="remove" onClick={handleDeleteImage2(i)}>
+															Remove image
+														</button>
+													}
 													<button className="remove" onClick={handleDelete2(i)}>
 														Remove series
 													</button>
 												</div>
 											</div>
 										</div>
+										{file.errors.length > 0 &&
+											<div className='errorWrapper' style={{ anchorName: `--eror-anchor-${i}` }}>
+												<p className='errorMessage'><TriangleExclamationPoint /> Errors found!</p>
+												<div className="errors" style={{ positionAnchor: `--eror-anchor-${i}` }}>
+													{file.errors.map(error => <p>{error}</p>)}
+												</div>
+											</div>
+										}
 									</div>
 								)
 							})}
 						</div>
 						<div className="actions">
 							<input type="text" value={token} onInput={e => setToken(e.currentTarget.value)} placeholder='Github Token' />
-							<button disabled={files2.length < 1 || files2.some(x => !x.image || !x.name.trim() || !x.id.trim() || !x.author.trim() || !x.description.trim()) || token.length < 1} onClick={handleUpload2}>Upload</button>
+							<button disabled={files2.length < 1 || files2.some(x => !x.image || token.length < 1)} onClick={handleUpload2}>Upload</button>
 						</div>
 					</>
 				}

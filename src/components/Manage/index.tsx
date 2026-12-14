@@ -1,10 +1,10 @@
-import { StrictMode, useEffect, useState, type ChangeEvent } from 'react'
-import series from '../../content/series.json'
+import { useState, type ChangeEvent } from 'react'
 import { gitToken } from 'src/store'
 import { useStore } from '@nanostores/react'
 import type { CollectionEntry } from 'astro:content'
+import { toName } from 'src/utils'
 
-const Manage = ({ reviews }: { reviews: CollectionEntry<'reviews'>[] }) => {
+const Manage = ({ reviews, series }: { reviews: CollectionEntry<'reviews'>[], series: CollectionEntry<'series'>[] }) => {
 	const savedToken = useStore(gitToken)
 	const [token, setToken] = useState(savedToken)
 	const [loading, setLoading] = useState(false)
@@ -14,7 +14,7 @@ const Manage = ({ reviews }: { reviews: CollectionEntry<'reviews'>[] }) => {
 	const [searchLoading, setSearchLoading] = useState(false)
 	const [searchTimeout, setSearchTimeout] = useState<NodeJS.Timeout>()
 	const [selectedReviews, setSelectedReviews] = useState<{ id: string, cover: string, filepath: string }[]>([])
-	const [selectedSeries, setSelectedSeries] = useState<{ id: string, cover: string }[]>([])
+	const [selectedSeries, setSelectedSeries] = useState<{ id: string, cover: string, filepath: string }[]>([])
 	const [deletedReviews, setDeletedReviews] = useState<string[]>([])
 	const [deletedSeries, setDeletedSeries] = useState<string[]>([])
 
@@ -25,17 +25,17 @@ const Manage = ({ reviews }: { reviews: CollectionEntry<'reviews'>[] }) => {
 
 		const query = normalize(search.trim())
 		const matchID = normalize(item.data.id).includes(query)
-		const matchName = normalize(item.filePath!.split('/').pop() as string).includes(query)
+		const matchName = normalize(toName(item.filePath as string)).includes(query)
 
 		return matchID || matchName
 	}
 
-	const searchFilter2 = (item: typeof series[number]) => {
+	const searchFilter2 = (item: CollectionEntry<'series'>) => {
 		if (!search.trim()) return item
 
 		const query = normalize(search.trim())
 		const matchID = normalize(item.id).includes(query)
-		const matchName = normalize(item.name).includes(query)
+		const matchName = normalize(toName(item.filePath as string)).includes(query)
 
 		return matchID || matchName
 	}
@@ -55,8 +55,8 @@ const Manage = ({ reviews }: { reviews: CollectionEntry<'reviews'>[] }) => {
 		setSelectedReviews(prev => prev.some(x => x.id === review.data.id) ? prev.filter(x => x.id !== review.data.id) : [...prev, { id: review.data.id, cover: review.data.cover, filepath: review.filePath as string }])
 	}
 
-	const handleSelectSerie = (serie: typeof series[number]) => () => {
-		setSelectedSeries(prev => prev.some(x => x.id === serie.id) ? prev.filter(x => x.id !== serie.id) : [...prev, { id: serie.id, cover: serie.cover }])
+	const handleSelectSerie = (serie: CollectionEntry<'series'>) => () => {
+		setSelectedSeries(prev => prev.some(x => x.id === serie.data.id) ? prev.filter(x => x.id !== serie.data.id) : [...prev, { id: serie.data.id, cover: serie.data.id, filepath: serie.filePath as string }])
 	}
 
 	const gitReq = async (endpoint: string, method = 'GET', body: {}|null = null) => {
@@ -157,11 +157,14 @@ const Manage = ({ reviews }: { reviews: CollectionEntry<'reviews'>[] }) => {
 
 		setLoading(true)
 
-		const filteredSeries = series.filter(x => !deletedSeries.includes(x.id) && !selectedSeries.some(y => y.id === x.id))
-		const seriesJson = [...filteredSeries]
-
 		const deleteTreeItems = selectedSeries.flatMap(serie => {
 			return [
+				{
+					path: `src/content/series/${serie.filepath.split('/').pop()}`,
+					mode: '100644',
+					type: 'blob',
+					sha: null
+				},
 				{
 					path: `public/covers/series/${serie.cover}-400.webp`,
 					mode: '100644',
@@ -196,16 +199,9 @@ const Manage = ({ reviews }: { reviews: CollectionEntry<'reviews'>[] }) => {
 			const commitData: any = await gitReq(`/git/commits/${latestSha}`)
 			const baseTreeSha = commitData.tree.sha
 	
-			const seriesFile = {
-				path: 'src/content/series.json',
-				mode: '100644',
-				type: 'blob',
-				content: `${JSON.stringify(seriesJson, null, '\t')}\n`
-			}
-	
 			const newTree: any = await gitReq(`/git/trees`, 'POST', {
 				base_tree: baseTreeSha,
-				tree: [seriesFile, ...deleteTreeItems]
+				tree: deleteTreeItems
 			})
 	
 			const newCommit: any = await gitReq(`/git/commits`, 'POST', {
@@ -272,13 +268,13 @@ const Manage = ({ reviews }: { reviews: CollectionEntry<'reviews'>[] }) => {
 							return <div key={serie.id} className={`serie ${selectedSeries.some(x => x.id === serie.id) ? 'active' : ''}`} onClick={handleSelectSerie(serie)}>
 								<div className="cover">
 									<picture>
-										<source srcSet={`/covers/series/${serie.cover}-400.avif`} type='image/avif' />
-										<img src={`/covers/series/${serie.cover}-400.webp`} alt="" />
+										<source srcSet={`/covers/series/${serie.data.id}-400.avif`} type='image/avif' />
+										<img src={`/covers/series/${serie.data.id}-400.webp`} alt="" />
 									</picture>
 								</div>
 								<div className="info">
 									<div className="name">
-										{serie.name}
+										{toName(serie.filePath!)}
 									</div>
 									<div className="id">
 										{serie.id}

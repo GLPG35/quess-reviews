@@ -6,6 +6,7 @@ import { ChevronLeft } from '@lucide/astro'
 import { getCollection } from 'astro:content'
 
 const reviews = await getCollection('reviews')
+const series = await getCollection('series')
 ---
 
 <!DOCTYPE html>
@@ -57,7 +58,7 @@ const reviews = await getCollection('reviews')
 </head>
 <body>
 	<Layout>
-		<Manage {...{reviews}} client:only='react' />
+		<Manage {...{reviews, series}} client:only='react' />
 		<div class="goTo">
 			<a href="/dashboard"><ChevronLeft /> Upload Reviews</a>
 		</div>
