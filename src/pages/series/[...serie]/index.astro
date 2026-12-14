@@ -5,6 +5,8 @@ import './styles.scss'
 import { User, Star, Calendar, Shapes } from '@lucide/astro'
 import type { GetStaticPaths } from 'astro'
 import Sort from '../../../components/Sort'
+import { render } from 'astro:content'
+import { toName } from 'src/utils'
 
 export const getStaticPaths = (async () => {
 	const series = await getCollection('series')
@@ -16,6 +18,9 @@ export const getStaticPaths = (async () => {
 )}) satisfies GetStaticPaths
 
 const { serie } = Astro.props
+const { Content } = await render(serie)
+const h1Match = (serie.body ?? '').match(/^#\s+(.+)$/m)
+const pageTitle = h1Match ? h1Match[1].trim() : toName(serie.filePath as string)
 const reviews = await getCollection('reviews')
 const sortedReviews = reviews.filter(x => x.data.series === serie.data.id).sort((a, b) => b.data.date_finished.valueOf() - a.data.date_finished.valueOf())
 
@@ -82,16 +87,19 @@ const mediaTypes = {
 		<link rel="manifest" href="/site.webmanifest" />
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
-		<title>{serie.data.name}</title>
+		<title>{pageTitle}</title>
 		<meta name="description" content="The wheels of fate are turning. Every so often, a droplet of water falls onto the granite-paved paths of the mind, bursting into a flower that soon becomes something... more. A review. The droplets of waters are my tears, and the granite is my bathroom floor. Please enjoy all of the reviews for the books, short stories, visual novels, and more that I read!" />
 		<meta property="og:type" content="website" />
-		<meta property="og:title" content={`Pseudo-Sophical Reviews - ${serie.data.name}`} />
+		<meta property="og:title" content={`Pseudo-Sophical Reviews - ${pageTitle}`} />
 		<meta property="og:site_name" content="Pseudo-Sophical Reviews" />
 		<meta property="og:description" content="The wheels of fate are turning. Every so often, a droplet of water falls onto the granite-paved paths of the mind, bursting into a flower that soon becomes something... more. A review. The droplets of waters are my tears, and the granite is my bathroom floor. Please enjoy all of the reviews for the books, short stories, visual novels, and more that I read!" />
 		<meta property="og:url" content="https://pseudosophical.space" />
+		<meta property="og:image" content={`/covers/series/${serie.data.id}-400.webp`} />
 		<meta property="twitter:url" content="https://pseudosophical.space" />
-		<meta property="twitter:title" content={`Pseudo-Sophical Reviews - ${serie.data.name}`} />
+		<meta property="twitter:title" content={`Pseudo-Sophical Reviews - ${pageTitle}`} />
 		<meta property="twitter:description" content="The wheels of fate are turning. Every so often, a droplet of water falls onto the granite-paved paths of the mind, bursting into a flower that soon becomes something... more. A review. The droplets of waters are my tears, and the granite is my bathroom floor. Please enjoy all of the reviews for the books, short stories, visual novels, and more that I read!" />
+		<meta property="twitter:card" content="summary" />
+		<meta property="twitter:image" content={`/covers/series/${serie.data.id}-400.webp`} />
 		<script is:inline>
 			const getTheme = () => {
 				const stored = localStorage.getItem('theme')
@@ -120,7 +128,7 @@ const mediaTypes = {
 		<Layout>
 			<div class="library">
 				<div class="title">
-					<h1>{serie.data.name}</h1>
+					<h1>{pageTitle}</h1>
 					<Sort client:idle>
 						<ul>
 							{sortValues.map(({ link, text }) => <li>
@@ -129,7 +137,7 @@ const mediaTypes = {
 						</ul>
 					</Sort>
 				</div>
-				<p>{serie.data.description}</p>
+				<Content />
 				<div class="reviews">
 					{sortedReviews.map(review => {
 						const dFormat = Intl.DateTimeFormat('en-US', { dateStyle: 'medium' })

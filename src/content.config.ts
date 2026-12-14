@@ -22,34 +22,30 @@ const reviews = defineCollection({
 })
 
 const series = defineCollection({
-	loader: {
-		name: 'series-loader',
-		load: async ({ store, parseData, watcher }) => {
-			const filePath = join(process.cwd(), 'src/content/series.json')
-			const sync = async () => {
-				const items = JSON.parse(readFileSync(filePath, 'utf-8'))
-				store.clear()
+	loader: glob({
+		pattern: '**/*.md',
+		base: './src/content/series',
+		generateId: ({ entry, base }) => {
+			const fileContent = readFileSync(new URL(entry, base), 'utf-8')
+			const h1Match = fileContent.match(/^#\s+(.+)$/m)
+			const rawTitle = h1Match ? h1Match[1] : String(entry.replace(/\.md$/i, ''))
 
-				for (const item of items) {
-					const id = toId(item.id)
-
-					const data = await parseData({ id, data: item })
-					store.set({ id, data })
-				}
-			}
-
-			await sync()
-			watcher?.on('change', (changedPath) => {
-				if (changedPath === filePath) sync()
-			})
+			return toId(rawTitle)
 		}
-	},
+	}),
 	schema: z.object({
 		id: z.string(),
-		name: z.string(),
-		author: z.array(z.string()),
-		cover: z.string().transform(filename => `/covers/series/${filename}`),
-		description: z.string()
+		tags: z.array(z.string()),
+		origin: z.string(),
+		class: z.string(),
+		author: z.string().transform(value => ({
+			raw: value,
+			list: value.split(';').map(a => a.trim()).filter(Boolean)
+		})),
+		translator: z.string().transform(value => ({
+			raw: value,
+			list: value.split(';').map(a => a.trim()).filter(Boolean)
+		})).optional()
 	})
 })
 

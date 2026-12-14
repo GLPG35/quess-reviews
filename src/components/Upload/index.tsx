@@ -5,7 +5,7 @@ import { useStore } from '@nanostores/react'
 import { gitToken } from 'src/store'
 import { reviewSchema } from 'src/schemas/review'
 import { TriangleExclamationPoint } from 'lucide-react'
-import series from '../../content/series.json'
+import type { CollectionEntry } from 'astro:content'
 
 const NoImage = ({ file, handleImage, i }: { file: { file: File, image: File|null, imageName: string | null, errors: string[] }, handleImage: (e: ChangeEvent<HTMLInputElement, Element>, index: number) => void, i: number }) => {
 	const inputRef = useRef<HTMLInputElement>(null)
@@ -25,7 +25,7 @@ const NoImage = ({ file, handleImage, i }: { file: { file: File, image: File|nul
 	)
 }
 
-const Upload = () => {
+const Upload = ({ series }: { series: CollectionEntry<'series'>[] }) => {
 	const savedToken = useStore(gitToken)
 	const [files, setFiles] = useState<{ file: File, image: File | null, imageName: string | null, errors: string[] }[]>([])
 	const [files2, setFiles2] = useState<{ image: File, name: string, id: string, description: string, author: string }[]>([])
@@ -38,6 +38,8 @@ const Upload = () => {
 	const verifyMd = async (file: File, currentFiles: File[]) => {
 		const text = await file.text()
 		const { data } = parseMdYaml(text)
+		if (data.class === 'hub') return null
+		
 		const parsed = reviewSchema.safeParse(data)
 	
 		const errors = parsed.success ? [] : parsed.error.issues.map(issue => `${issue.path.join('.') || 'root'}: ${issue.message}`)
@@ -73,8 +75,9 @@ const Upload = () => {
 			const currentFiles = Array.from(e.dataTransfer.files).map(file => file)
 
 			const parseFiles = await Promise.all(currentFiles.filter(x => x.name.endsWith('.md') && !files.some(y => y.file.name === x.name)).map(async file => verifyMd(file, currentFiles)))
+			const filteredFiles = parseFiles.filter(x => x !== null)
 
-			setFiles(prev => [...prev, ...parseFiles])
+			setFiles(prev => [...prev, ...filteredFiles])
 		}
 	}
 
@@ -83,8 +86,9 @@ const Upload = () => {
 			const currentFiles = Array.from(e.currentTarget.files).map(file => file)
 
 			const parseFiles = await Promise.all(currentFiles.filter(x => x.name.endsWith('.md')).map(async file => verifyMd(file, currentFiles)))
-
-			setFiles(prev => [...prev, ...parseFiles])
+			const filteredFiles = parseFiles.filter(x => x !== null)
+			
+			setFiles(prev => [...prev, ...filteredFiles])
 			if (inputRef.current) inputRef.current.value = ""
 		}
 	}
@@ -399,9 +403,9 @@ const Upload = () => {
 											</div>
 										</div>
 										{file.errors.length > 0 &&
-											<div className='errorWrapper'>
+											<div className='errorWrapper' style={{ anchorName: `--eror-anchor-${i}` }}>
 												<p className='errorMessage'><TriangleExclamationPoint /> Errors found!</p>
-												<div className="errors">
+												<div className="errors" style={{ positionAnchor: `--eror-anchor-${i}` }}>
 													{file.errors.map(error => <p>{error}</p>)}
 												</div>
 											</div>

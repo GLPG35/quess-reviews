@@ -62,7 +62,7 @@ export default defineConfig({
 
 							parts.push({
 								type: 'link',
-								url: `/reviews/${toId(target)}`,
+								url: toId(target).includes('series') ? `/series/${toId(target)}` : `/reviews/${toId(target)}`,
 								children: [{ type: 'text', value: alias || target }]
 							})
 

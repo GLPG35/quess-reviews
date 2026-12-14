@@ -79,3 +79,5 @@ export const imageVariants = async (file: File, ogName: string, widths = [400, 8
 }
 
 export const toId = (text: string): string => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '')
+
+export const toName = (text: string): string => text.split('/').pop()!.split('.').shift()!

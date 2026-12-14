@@ -4,10 +4,11 @@ import Layout from '../../layouts/Layout.astro'
 import './styles.scss'
 import { User, BookOpenTextIcon } from '@lucide/astro'
 import Sort from 'src/components/Sort'
+import { toName } from '../../utils'
 
 const reviews = await getCollection('reviews')
 const series = await getCollection('series')
-const sortedSeries = series.sort((a, b) => a.data.name.localeCompare(b.data.name))
+const sortedSeries = series.sort((a, b) => toName(a.filePath as string).localeCompare(toName(b.filePath as string)))
 
 const sortValues = [
 	{
@@ -94,18 +95,18 @@ const sortValues = [
 						return <div class="serie">
 							<a class="cover" href={`/series/${serie.id}`}>
 								<picture>
-									<source srcset={`${serie.data.cover}-400.avif 400w, ${serie.data.cover}-800.avif 800w`} sizes="(max-width: 600px) 100vw, (max-width: 950px) 50vw, 240px" type="image/avif" />
-									<source srcset={`${serie.data.cover}-400.webp 400w, ${serie.data.cover}-800.webp 800w`} sizes="(max-width: 600px) 100vw, (max-width: 950px) 50vw, 240px" type="image/webp" />
-									<img src={`${serie.data.cover}-800.webp`} alt="" decoding="async" />
+									<source srcset={`/covers/series/${serie.data.id}-400.avif 400w, /covers/series/${serie.data.id}-800.avif 800w`} sizes="(max-width: 600px) 100vw, (max-width: 950px) 50vw, 240px" type="image/avif" />
+									<source srcset={`/covers/series/${serie.data.id}-400.webp 400w, /covers/series/${serie.data.id}-800.webp 800w`} sizes="(max-width: 600px) 100vw, (max-width: 950px) 50vw, 240px" type="image/webp" />
+									<img src={`/covers/series/${serie.data.id}-800.webp`} alt="" decoding="async" />
 								</picture>
 							</a>
 							<div class="info">
-								<a class="title" href={`/series/${serie.id}`}>{serie.data.name}</a>
+								<a class="title" href={`/series/${serie.id}`}>{toName(serie.filePath as string)}</a>
 								<div class="count">
 									<BookOpenTextIcon /> {matchReviews.length} review{matchReviews.length > 1 ? 's' : ''}
 								</div>
 								<div class="author">
-									<User /> {serie.data.author.join(' ⸱ ')}
+									<User /> {serie.data.author.list.join(' ⸱ ')}
 								</div>
 							</div>
 						</div>

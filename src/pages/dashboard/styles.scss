@@ -271,7 +271,6 @@ footer {
 					font-size: 1em;
 					color: var(--nord11);
 					cursor: help;
-					anchor-name: --error-anchor;
 					padding-block: 0.5em;
 
 					&:hover + .errors {
@@ -282,7 +281,6 @@ footer {
 				
 				.errors {
 					position: fixed;
-					position-anchor: --error-anchor;
 					position-area: top span-right;
 					padding: 0.7em;
 					background-color: var(--nord3);
