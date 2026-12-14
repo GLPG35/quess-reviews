@@ -205,7 +205,7 @@ const Manage = ({ reviews, series }: { reviews: CollectionEntry<'reviews'>[], se
 			})
 	
 			const newCommit: any = await gitReq(`/git/commits`, 'POST', {
-				message: `Delete ${selectedSeries.length} series}`,
+				message: `Delete ${selectedSeries.length} series`,
 				tree: newTree.sha,
 				parents: [latestSha]
 			})
@@ -264,8 +264,8 @@ const Manage = ({ reviews, series }: { reviews: CollectionEntry<'reviews'>[], se
 					</div>
 				:
 					<div className="series">
-						{series.filter(x => !deletedSeries.includes(x.id)).filter(searchFilter2).map(serie => {
-							return <div key={serie.id} className={`serie ${selectedSeries.some(x => x.id === serie.id) ? 'active' : ''}`} onClick={handleSelectSerie(serie)}>
+						{series.filter(x => !deletedSeries.includes(x.data.id)).filter(searchFilter2).map(serie => {
+							return <div key={serie.id} className={`serie ${selectedSeries.some(x => x.id === serie.data.id) ? 'active' : ''}`} onClick={handleSelectSerie(serie)}>
 								<div className="cover">
 									<picture>
 										<source srcSet={`/covers/series/${serie.data.id}-400.avif`} type='image/avif' />
@@ -277,7 +277,7 @@ const Manage = ({ reviews, series }: { reviews: CollectionEntry<'reviews'>[], se
 										{toName(serie.filePath!)}
 									</div>
 									<div className="id">
-										{serie.id}
+										{serie.data.id}
 									</div>
 								</div>
 							</div>
