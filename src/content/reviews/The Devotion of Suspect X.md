@@ -3,11 +3,17 @@ class: review
 tags:
   - review
   - book
+  - fiction
+  - japanese
   - mystery
+  - detective
+  - murder
+  - crime
+  - psychological
 origin: auto
 id: LIB_REV_DEV_SUS
 cover: "[[LIB_REV_DEV_SUS_001.jpg]]"
-language: JPN
+language: ENG
 author: Higashino, Keigo
 translator: Smith, Alexander O.; Alexander, Elye J.
 rating: 10.19
