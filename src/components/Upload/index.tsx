@@ -43,8 +43,8 @@ const Upload = ({ series }: { series: CollectionEntry<'series'>[] }) => {
 		const parsed = reviewSchema.safeParse(data)
 	
 		const errors = parsed.success ? [] : parsed.error.issues.map(issue => `${issue.path.join('.') || 'root'}: ${issue.message}`)
-		const parseCover = data.cover ? String(data.cover).replace(/^\[\[|\]\]$/g, '') : null
-		const findImage = currentFiles.find(x => x.name === parseCover)
+		const parseCover = data.cover ? String(data.cover).replace(/^\[\[|\]\]$/g, '').split('.').shift()! : null
+		const findImage = currentFiles.find(x => x.name.split('.').shift() === parseCover)
 
 		return {
 			file,
@@ -434,7 +434,7 @@ const Upload = ({ series }: { series: CollectionEntry<'series'>[] }) => {
 						</div>
 						<div className="actions">
 							<input type="text" value={token} onInput={e => setToken(e.currentTarget.value)} placeholder='Github Token' />
-							<button disabled={files.length < 1 || files.some(x => !x.image) || token.length < 1} onClick={handleUpload}>Upload{files.length > 0 ? ` (${files.length})` : ''}</button>
+							<button disabled={files.length < 1 || files.some(x => !x.image || x.errors.length > 0) || token.length < 1} onClick={handleUpload}>Upload{files.length > 0 ? ` (${files.length})` : ''}</button>
 						</div>
 					</>
 				:
@@ -486,7 +486,7 @@ const Upload = ({ series }: { series: CollectionEntry<'series'>[] }) => {
 						</div>
 						<div className="actions">
 							<input type="text" value={token} onInput={e => setToken(e.currentTarget.value)} placeholder='Github Token' />
-							<button disabled={files2.length < 1 || files2.some(x => !x.image || token.length < 1)} onClick={handleUpload2}>Upload{files2.length > 0 ? ` (${files2.length})` : ''}</button>
+							<button disabled={files2.length < 1 || files2.some(x => !x.image || x.errors.length > 0) || token.length < 1} onClick={handleUpload2}>Upload{files2.length > 0 ? ` (${files2.length})` : ''}</button>
 						</div>
 					</>
 				}
