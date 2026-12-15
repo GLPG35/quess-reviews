@@ -12,7 +12,7 @@ const Menu = ({ children }: PropsWithChildren) => {
 			</div>
 			<AnimatePresence>
 				{show &&
-					<motion.nav initial={{ x: '-110%' }} animate={{ x: 0 }} exit={{ x: '-110%' }} transition={{ ease: [0.65, 0.05, 0.36, 1], duration: 0.3 }}>
+					<motion.nav initial={{ x: '110%' }} animate={{ x: 0 }} exit={{ x: '110%' }} transition={{ ease: [0.65, 0.05, 0.36, 1], duration: 0.3 }}>
 						<button onClick={() => setShow(false)}>
 							<X />
 						</button>

@@ -73,46 +73,6 @@ header {
 		}
 	}
 
-	@media (width < 750px) {
-		.menu {
-			display: none;
-		}
-
-		.submenu {
-			display: flex;
-		}
-		
-		.icon {
-			margin-block: 0.7em;
-		}
-		
-		nav {
-			position: fixed;
-			flex-direction: column;
-			top: 0;
-			left: 0;
-			background-color: var(--nord0);
-			height: 100lh;
-			padding: 1em;
-			min-width: 12em;
-
-			button {
-				display: flex;
-				cursor: pointer;
-
-				:root.light & {
-					color: var(--nord5);
-				}
-			}
-
-			a {
-				&:first-of-type {
-					display: initial;
-				}
-			}
-		}
-	}
-
 	.themeSwitcher {
 		margin-left: auto;
 		min-height: 0;
@@ -133,6 +93,59 @@ header {
 			:root.light & {
 				color: var(--nord5);
 			}
+		}
+	}
+
+	@media (width < 750px) {
+		position: fixed;
+		top: initial;
+		bottom: 0;
+		flex-direction: row-reverse;
+		
+		.menu {
+			display: none;
+		}
+
+		.submenu {
+			display: flex;
+		}
+		
+		.icon {
+			margin-block: 0.7em;
+		}
+		
+		nav {
+			position: fixed;
+			flex-direction: column-reverse;
+			bottom: 0;
+			right: 0;
+			background-color: var(--nord0);
+			height: 100lh;
+			padding: 1em;
+			min-width: 12em;
+			justify-content: flex-start;
+
+			button {
+				display: flex;
+				cursor: pointer;
+				margin-top: 1em;
+				margin-bottom: 0.2em;
+
+				:root.light & {
+					color: var(--nord5);
+				}
+			}
+
+			a {
+				&:first-of-type {
+					display: initial;
+				}
+			}
+		}
+
+		.themeSwitcher {
+			margin-left: initial;
+			margin-right: auto;
 		}
 	}
 }

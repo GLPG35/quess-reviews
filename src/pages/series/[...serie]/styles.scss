@@ -56,6 +56,7 @@
 			padding: 0.5em;
 			border-radius: 3px;
 			position-try-fallbacks: flip-inline;
+			z-index: 10;
 			
 			ul {
 				list-style: none;
@@ -90,6 +91,43 @@
 				}
 			}
 		}
+	}
+}
+
+.seriesContent {
+	display: flow-root;
+
+	ul {
+		overflow: hidden;
+	}
+
+	> *:not(.cover) {
+		margin-block: 0;
+	}
+
+	> *:not(.cover) + * {
+		margin-top: 2rem;
+	}
+}
+
+.cover {
+	float: left;
+	width: 100%;
+	max-width: 20em;
+	height: auto;
+	margin-right: 2em;
+	margin-bottom: 2em;
+
+	@media (width < 750px) {
+		max-width: 100%;
+		float: none;
+	}
+
+	img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		border-radius: 3px;
 	}
 }
 
@@ -138,6 +176,14 @@
 				height: 100%;
 				object-fit: cover;
 				border-radius: 3px;
+			}
+
+			@media (width < 450px) {
+				aspect-ratio: 4 / 3;
+
+				img {
+					object-position: top;
+				}
 			}
 		}
 

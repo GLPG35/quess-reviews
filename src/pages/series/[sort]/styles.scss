@@ -48,6 +48,7 @@
 			padding: 0.5em;
 			border-radius: 3px;
 			position-try-fallbacks: flip-inline;
+			z-index: 10;
 			
 			ul {
 				list-style: none;
@@ -130,6 +131,14 @@
 				height: 100%;
 				object-fit: cover;
 				border-radius: 3px;
+			}
+
+			@media (width < 450px) {
+				aspect-ratio: 4 / 3;
+
+				img {
+					object-position: top;
+				}
 			}
 		}
 

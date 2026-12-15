@@ -81,6 +81,10 @@ body {
 		z-index: 50;
 		pointer-events: none;
 	}
+
+	@media (width < 750px) {
+		padding-bottom: 6em;
+	}
 }
 
 input, button, textarea {
