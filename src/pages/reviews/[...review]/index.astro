@@ -109,7 +109,7 @@ const tableKeys = {
 					<picture>
 						<source srcset={`${review.data.cover}-400.avif 400w, ${review.data.cover}-800.avif 800w`} sizes="(max-width: 600px) 100vw, (max-width: 950px) 50vw, 240px" type="image/avif" />
 						<source srcset={`${review.data.cover}-400.webp 400w, ${review.data.cover}-800.webp 800w`} sizes="(max-width: 600px) 100vw, (max-width: 950px) 50vw, 240px" type="image/webp" />
-						<img src={`${review.data.cover}-800.webp`} alt="" decoding="async" />
+						<img src={`${review.data.cover}-800.webp`} alt="" decoding="async" transition:name={review.id} />
 					</picture>
 				</div>
 				<Content />

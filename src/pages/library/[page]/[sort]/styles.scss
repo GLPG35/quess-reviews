@@ -131,6 +131,14 @@
 				object-fit: cover;
 				border-radius: 3px;
 			}
+
+			@media (width < 450px) {
+				aspect-ratio: 4 / 3;
+
+				img {
+					object-position: top;
+				}
+			}
 		}
 
 		.info {
@@ -178,6 +186,14 @@
 	justify-content: center;
 	gap: 0.5em;
 
+	@media (width < 550px) {
+		font-size: 0.8em;
+	}
+
+	@media (width < 300px) {
+		font-size: 0.7em;
+	}
+
 	a, span {
 		aspect-ratio: 1 / 1;
 		padding: 0.5em;
@@ -196,12 +212,6 @@
 		&.active {
 			background-color: var(--nord7);
 			color: var(--nord1);
-		}
-
-		@media (width < 550px) {
-			&:not(.active, .prev, .next) {
-				display: none;
-			}
 		}
 	}
 
