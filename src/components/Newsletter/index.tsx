@@ -4,11 +4,13 @@ const Newsletter = () => {
 	const [sent, setSent] = useState(false)
 	const [error, setError] = useState<string | null>(null)
 	const [email, setEmail] = useState('')
+	const [loading, setLoading] = useState(false)
 	
 	const handleSubmit = (e: SubmitEvent<HTMLFormElement>) => {
 		e.preventDefault()
 
 		setError(null)
+		setLoading(true)
 
 		fetch('/api/subscribe', {
 			method: 'POST',
@@ -24,9 +26,11 @@ const Newsletter = () => {
 			res.json().then(() => {
 				setSent(true)
 				setEmail('')
+				setLoading(false)
 			})
 		}).catch(err => {
 			setError(err.message)
+			setLoading(false)
 		})
 	}
 
@@ -42,10 +46,10 @@ const Newsletter = () => {
 		<>
 			{error && <span className="error">{error}</span>}
 			{sent && <span className="success">Thank you for joining!</span>}
-			<form onSubmit={handleSubmit}>
-				<fieldset>
+			<form onSubmit={handleSubmit} method="POST" action='/api/subscribe'>
+				<fieldset disabled={loading}>
 					<input type="email" placeholder="someone@somewhere.com" name="email" id="email" required value={email} onChange={e => setEmail(e.currentTarget.value)} />
-					<button>Join!</button>
+					<button type="submit" disabled={loading}>Join!</button>
 				</fieldset>
 			</form>
 		</>
