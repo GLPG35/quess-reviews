@@ -13,7 +13,7 @@ tags:
 origin: RIG
 id: LIB_REV_ZAR_001
 cover: [[LIB_REV_ZAR_001_001.jpg]]
-language: JP
+language: JPN
 author: NisiOisiN
 rating: 4.0
 date_started: 2026-07-18

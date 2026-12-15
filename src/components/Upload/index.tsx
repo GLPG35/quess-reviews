@@ -20,7 +20,7 @@ const NoImage = ({ file, handleImage, i }: { file: { file: File, image: File|nul
 				}
 				<span>{file.imageName ? 'Upload cover image' : 'No linked image'}</span>
 			</div>
-			{file.imageName && <input type="file" hidden ref={inputRef} accept={`.${file.imageName.split('.').pop()}`} onChange={e => handleImage(e, i)} />}
+			{file.imageName && <input type="file" hidden ref={inputRef} accept={`.jpg,.jpeg,.png,.webp,.avif`} onChange={e => handleImage(e, i)} />}
 		</div>
 	)
 }
@@ -158,6 +158,27 @@ const Upload = ({ series }: { series: CollectionEntry<'series'>[] }) => {
 		}
 	}
 
+	const handleImage2 = (e: ChangeEvent<HTMLInputElement>, index: number) => {
+		if (e.currentTarget.files) {
+			const [ currentFile ] = e.currentTarget.files
+
+			const parseFiles = files2.map((file, i) => {
+				if (i !== index) return file
+				if (!file.imageName) throw new Error('Image reference not found!')
+
+				return {
+					file: file.file,
+					image: new File([currentFile], file.imageName, { type: currentFile.type }),
+					imageName: file.imageName,
+					errors: file.errors
+				}
+			})
+
+			setFiles2(parseFiles)
+			e.currentTarget.value = ""
+		}
+	}
+
 	const handleDelete = (index: number) => () => {
 		setFiles(prev => prev.filter((_, i) => i !== index))
 	}
@@ -172,12 +193,6 @@ const Upload = ({ series }: { series: CollectionEntry<'series'>[] }) => {
 
 	const handleDeleteImage2 = (index: number) => () => {
 		setFiles(prev => prev.map((x, i) => i === index ? { ...x, image: null } : x))
-	}
-
-	const handleSeriesField = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>, type: 'id'|'name'|'author'|'description', index: number) => {
-		const { value } = e.currentTarget
-
-		setFiles2(prev => prev.with(index, { ...prev[index], [type]: value }))
 	}
 
 	const gitReq = async (endpoint: string, method = 'GET', body: {}|null = null) => {
@@ -428,7 +443,7 @@ const Upload = ({ series }: { series: CollectionEntry<'series'>[] }) => {
 							<span>Drag & Drop</span>
 							<span>or click to browse</span>
 						</div>
-						<input type="file" multiple accept='.jpg,.jpeg,.png,.avif,.webp' hidden onChange={handleFiles2} ref={inputRef} />
+						<input type="file" multiple accept='.md,.jpg,.jpeg,.png,.avif,.webp' hidden onChange={handleFiles2} ref={inputRef} />
 						<div className="fileList">
 							{files2 && files2.map((file, i) => {
 								return (
@@ -438,7 +453,7 @@ const Upload = ({ series }: { series: CollectionEntry<'series'>[] }) => {
 												{file.image ?
 													<img src={URL.createObjectURL(file.image)} />
 												:
-													<NoImage {...{file, handleImage, i}} />
+													<NoImage {...{file, handleImage: handleImage2, i}} />
 												}
 											</div>
 											<div className="info">
