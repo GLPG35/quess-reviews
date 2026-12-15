@@ -228,7 +228,7 @@ const Upload = ({ series }: { series: CollectionEntry<'series'>[] }) => {
 	}
 
 	const handleUpload = async () => {
-		if (!files.length || files.some(x => !x.image) || !token.length) return
+		if (!files.length || files.some(x => !x.image || x.errors.length > 0) || !token.length) return
 
 		setLoading(true)
 		setErrors([])
@@ -300,7 +300,7 @@ const Upload = ({ series }: { series: CollectionEntry<'series'>[] }) => {
 	}
 
 	const handleUpload2 = async () => {
-		if (!files2.length || files2.some(x => !x.image) || !token.length) return
+		if (!files2.length || files2.some(x => !x.image || x.errors.length > 0) || !token.length) return
 
 		setLoading(true)
 		setErrors([])
