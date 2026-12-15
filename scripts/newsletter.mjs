@@ -47,9 +47,7 @@ const subjects = [
 	}
 ]
 
-const getSubject = rating => subjects.find(({ match: [min, max] }) => rating >= min && (max === 11 ? rating <= max : rating < max)).text
-
-
+const getSubject = rating => subjects.find(({ match: [min, max] }) => rating >= min && (max === 11 ? rating <= max : rating < max))?.text ?? "A New Review Graces The World!"
 const toId = text => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '')
 
 for (const filePath of newFiles) {
@@ -61,9 +59,10 @@ for (const filePath of newFiles) {
 	const h1 = match[2].match(/^#\s+(.+)$/m)?.[1] ?? filePath
 	const id = toId(h1)
 	const reviewUrl = `https://pseudosophical.space/reviews/${id}`
-	const cover = data.cover.replace(/^\[\[|\]\]$/g, '').split('/').pop().replace(/\.[^.]+$/, '')
+	const rawCover = Array.isArray(data.cover) ? String(data.cover.flat(Infinity)[0] ?? '') : String(data.cover ?? '')
+	const cover = rawCover.replace(/^\[\[|\]\]$/g, '').split('/').pop().replace(/\.[^.]+$/, '')
 	const coverURL = `https://pseudosophical.space/covers/${cover}-800.webp`
-	const parseComment = data.comment.split(/(\[\[[^\]]+\]\])/g).filter(Boolean).map(segment => {
+	const parseComment = String(data.comment ?? '').split(/(\[\[[^\]]+\]\])/g).filter(Boolean).map(segment => {
 		const match = segment.match(/^\[\[([^|\]]+)(?:\|([^\]]+))?\]\]$/)
 		if (!match) return { type: 'text', value: segment }
 
