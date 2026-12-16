@@ -19,7 +19,7 @@ rating: 9.3
 date_started: 2026-12-14
 date_finished: 2026-12-14
 series: MON
-series_n: 014
+series_n: 015
 length_p: 230
 isbn: 978-1-947194-47-2
 comment: "I am in awe that I enjoyed this so much. Freed from the bounds of debauchery, NISIOISIN flies."
