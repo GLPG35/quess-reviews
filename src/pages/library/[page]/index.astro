@@ -13,7 +13,7 @@ export const getStaticPaths = (async ({ paginate }) => {
 	return paginate(sortedReviews, {
 		pageSize: 20
 	})
-}) satisfies GetStaticPaths;
+}) satisfies GetStaticPaths
 
 const { page } = Astro.props
 

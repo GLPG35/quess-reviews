@@ -6,10 +6,11 @@ import { getCollection } from 'astro:content'
 import { Picture } from 'astro:assets'
 import icon from '../assets/icon.png'
 import iconDark from '../assets/icon_dark.png'
-import { X } from '@lucide/astro'
+import { X, Search } from '@lucide/astro'
 import Menu from '../components/Menu'
 import ThemeSwitcher from 'src/components/ThemeSwitcher'
 import Newsletter from 'src/components/Newsletter'
+import SearchBar from 'src/components/SearchBar'
 
 const reviews = await getCollection('reviews')
 const selectReviews = Object.fromEntries(
@@ -46,6 +47,7 @@ const selectReviews = Object.fromEntries(
 			<a href="/contact">Contact Me</a>
 		</nav>
 	</div>
+	<SearchBar client:only='react' />
 	<ThemeSwitcher client:only='react' />
 </header>
 <div class="main">
@@ -53,6 +55,11 @@ const selectReviews = Object.fromEntries(
 		<slot />
 	</main>
 	<div class="sidebar">
+		<form action="/library/search/1" class="search">
+			<Search />
+			<input transition:persist type="search" name="q" id="q" placeholder="Search review..." />
+			<input type="hidden" name="tags" id="tags" value="" />
+		</form>
 		<h3>Reviews by date</h3>
 		<div class="list">
 			{Object.entries(selectReviews).map(([year, months]) => {
@@ -85,5 +92,21 @@ const selectReviews = Object.fromEntries(
 		<p>Website made by <a href="https://x.com/Gisa27_35" target="_blank">Gian Luca</a></p>
 	</div>
 </footer>
+<script>
+	document.addEventListener('astro:page-load', () => {
+		const form = document.querySelector('form.search') as HTMLFormElement
+		const input = form.querySelector('input[name=q]') as HTMLInputElement
+		const tagsInput = form.querySelector('input[name=tags]') as HTMLInputElement
+
+		if (!form || !input) return
+
+		const params = new URLSearchParams(window.location.search)
+		const query = params.get('q') ?? ''
+		const tags = params.getAll('tags') ?? ''
+		
+		if (input.value !== query) input.value = query
+		if (tags.length) tagsInput.value = tags.join(',')
+	})
+</script>
 
 <ClientRouter />

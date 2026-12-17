@@ -50,18 +50,18 @@ const tableKeys = {
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<meta name="generator" content={Astro.generator} />
 	<title>{review.filePath?.split('/').pop()?.split('.').shift() ?? 'Review'}</title>
-	<meta name="description" content={`“${review.data.comment.map(part => part.type === 'link' ? part.label : part.value)}”`} />
+	<meta name="description" content={`“${comment.map(part => part.type === 'link' ? part.label : part.value)}”`} />
 	<meta property="og:type" content="website" />
 	<meta property="og:title" content={`Pseudo-Sophical Reviews - ${review.filePath?.split('/').pop()?.split('.').shift() ?? 'Review'}`} />
 	<meta property="og:site_name" content="Pseudo-Sophical Reviews" />
-	<meta property="og:description" content={`“${review.data.comment.map(part => part.type === 'link' ? part.label : part.value)}”`} />
+	<meta property="og:description" content={`“${comment.map(part => part.type === 'link' ? part.label : part.value)}”`} />
 	<meta property="og:url" content="https://pseudosophical.space" />
-	<meta property="og:image" content={`${review.data.cover}-400.webp`} />
+	<meta property="og:image" content={`${cover}-400.webp`} />
 	<meta property="twitter:url" content="https://pseudosophical.space" />
 	<meta property="twitter:title" content={`Pseudo-Sophical Reviews - ${review.filePath?.split('/').pop()?.split('.').shift() ?? 'Review'}`} />
-	<meta property="twitter:description" content={`“${review.data.comment.map(part => part.type === 'link' ? part.label : part.value)}”`} />
+	<meta property="twitter:description" content={`“${comment.map(part => part.type === 'link' ? part.label : part.value)}”`} />
 	<meta property="twitter:card" content="summary" />
-	<meta property="twitter:image" content={`${review.data.cover}-400.webp`} />
+	<meta property="twitter:image" content={`${cover}-400.webp`} />
 	<script is:inline>
 		const getTheme = () => {
 			const stored = localStorage.getItem('theme')
@@ -107,15 +107,15 @@ const tableKeys = {
 			<div class="reviewContent">
 				<div class="cover">
 					<picture>
-						<source srcset={`${review.data.cover}-400.avif 400w, ${review.data.cover}-800.avif 800w`} sizes="(max-width: 600px) 100vw, (max-width: 950px) 50vw, 240px" type="image/avif" />
-						<source srcset={`${review.data.cover}-400.webp 400w, ${review.data.cover}-800.webp 800w`} sizes="(max-width: 600px) 100vw, (max-width: 950px) 50vw, 240px" type="image/webp" />
-						<img src={`${review.data.cover}-800.webp`} alt="" decoding="async" transition:name={review.id} />
+						<source srcset={`${cover}-400.avif 400w, ${cover}-800.avif 800w`} sizes="(max-width: 600px) 100vw, (max-width: 950px) 50vw, 240px" type="image/avif" />
+						<source srcset={`${cover}-400.webp 400w, ${cover}-800.webp 800w`} sizes="(max-width: 600px) 100vw, (max-width: 950px) 50vw, 240px" type="image/webp" />
+						<img src={`${cover}-800.webp`} alt="" decoding="async" transition:name={review.id} />
 					</picture>
 				</div>
 				<Content />
 			</div>
 			<div class="tags">
-				{tags.map(tag => <div class="tag"><Tag /> {tag}</div>)}
+				{tags.map(tag => <a class="tag" href={`/library/search/1?tags=${tag}`}><Tag /> {tag.replaceAll('_', ' ')}</a>)}
 			</div>
 			<div class="table">
 				{table.map(([key, value]) => {
