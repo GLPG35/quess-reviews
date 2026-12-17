@@ -234,7 +234,27 @@ const mediaTypes = {
 					</>
 				:
 					<div class="noResults">
-						No results match these criteria.
+						<div class="picture">
+							<picture class="darkImage">
+								<source srcset="/no-results-400.avif 400w, /no-results-800.avif 800w, /no-results-1000.avif 1000vw" sizes="(max-width: 1100px) min(80vw, 320px), 60vh" type="image/avif" />
+								<source srcset="/no-results-400.webp 400w, /no-results-800.webp 800w, /no-results-1000.webp 1000vw" sizes="(max-width: 1100px) min(80vw, 320px), 60vh" type="image/webp" />
+								<img src="/no-results-1000.webp" alt="" decoding="async" fetchpriority="high" />
+							</picture>
+							<picture class="lightImage">
+								<source srcset="/no-results-bright-400.avif 400w, /no-results-bright-800.avif 800w, /no-results-bright-1000.avif 1000vw" sizes="(max-width: 1100px) min(80vw, 320px), 60vh" type="image/avif" />
+								<source srcset="/no-results-bright-400.webp 400w, /no-results-bright-800.webp 800w, /no-results-bright-1000.webp 1000vw" sizes="(max-width: 1100px) min(80vw, 320px), 60vh" type="image/webp" />
+								<img src="/no-results-bright-1000.webp" alt="" decoding="async" fetchpriority="high" />
+							</picture>
+						</div>
+						<picture class="nothingThere">
+							<source srcset="/nothing-there-400.avif 400w, /nothing-there-800.avif 800w, /nothing-there-1000.avif 1000vw" sizes="(max-width: 1100px) min(80vw, 320px), 60vh" type="image/avif" />
+							<source srcset="/nothing-there-400.webp 400w, /nothing-there-800.webp 800w, /nothing-there-1000.webp 1000vw" sizes="(max-width: 1100px) min(80vw, 320px), 60vh" type="image/webp" />
+							<img src="/nothing-there-1000.webp" alt="" decoding="async" fetchpriority="high" />
+						</picture>
+						<div class="text">
+							<h1>You searched</h1>
+							<p>but there was Nothing There.</p>
+						</div>
 					</div>
 				}
 			</div>
