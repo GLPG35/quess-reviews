@@ -12,6 +12,7 @@ import Tags from 'src/components/Tags'
 const { page: pageNumber, sort } = Astro.params
 const query = Astro.url.searchParams.get('q') ?? ''
 const tags = Astro.url.searchParams.getAll('tags').flatMap(tag => tag.split(',')) ?? ''
+const exTags = Astro.url.searchParams.getAll('exTags').flatMap(tag => tag.split(',')) ?? ''
 
 if (!pageNumber || isNaN(+pageNumber)) return Astro.redirect('/library', 302)
 
@@ -19,6 +20,7 @@ const normalize = (string: string) => string.toLowerCase().normalize('NFD').repl
 
 const queryTokens = normalize(query).split(' ').filter(Boolean)
 const normalizedTags = tags.map(normalize).filter(Boolean)
+const normalizedExTags = exTags.map(normalize).filter(Boolean)
 
 const reviews = await getCollection('reviews')
 const series = await getCollection('series')
@@ -29,8 +31,10 @@ const foundReviews = reviews.filter(review => {
 	const reviewSeries = findSeries?.id ?? ''
 
 	const matchesTags = normalizedTags.length === 0 || normalizedTags.every(tag => reviewTags.map(normalize).includes(tag))
+	const excludesTags = normalizedExTags.length === 0 || normalizedExTags.every(tag => !reviewTags.map(normalize).includes(tag))
 
 	if (!matchesTags) return false
+	if (!excludesTags) return false
 	if (!queryTokens.length) return true
 	
 	const searchableText = normalize([name, reviewSeries, ...reviewTags].join(' '))
@@ -193,7 +197,7 @@ const mediaTypes = {
 							</li>)}
 						</ul>
 					</Sort>
-					<Tags client:idle tags={allTags} activeTags={tags} actionLink={`/library/search/${page.currentPage}/${sort}`} searchParams={query} />
+					<Tags client:idle tags={allTags} activeTags={tags} excludeTags={exTags} actionLink={`/library/search/${page.currentPage}/${sort}`} searchParams={query} />
 				</div>
 				{page.data.length > 0 ?
 					<>

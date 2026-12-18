@@ -163,6 +163,10 @@
 						background-color: var(--nord7);
 						color: var(--nord0);
 					}
+
+					&.exclude {
+						background-color: var(--nord11);
+					}
 				}
 
 				a {
@@ -184,6 +188,15 @@
 						color: var(--nord0);
 					}
 				}
+			}
+		}
+
+		.message {
+			font-size: 0.8em;
+			font-style: italic;
+
+			&.hidden {
+				display: none;
 			}
 		}
 	}

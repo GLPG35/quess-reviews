@@ -59,6 +59,7 @@ const selectReviews = Object.fromEntries(
 			<Search />
 			<input transition:persist type="search" name="q" id="q" placeholder="Search review..." />
 			<input type="hidden" name="tags" id="tags" value="" />
+			<input type="hidden" name="exTags" id="exTags" value="" />
 		</form>
 		<h3>Reviews by date</h3>
 		<div class="list">
@@ -97,15 +98,18 @@ const selectReviews = Object.fromEntries(
 		const form = document.querySelector('form.search') as HTMLFormElement
 		const input = form.querySelector('input[name=q]') as HTMLInputElement
 		const tagsInput = form.querySelector('input[name=tags]') as HTMLInputElement
+		const exTagsInput = form.querySelector('input[name=exTags]') as HTMLInputElement
 
 		if (!form || !input) return
 
 		const params = new URLSearchParams(window.location.search)
 		const query = params.get('q') ?? ''
-		const tags = params.getAll('tags') ?? ''
+		const tags = params.getAll('tags').flatMap(tag => tag.split(',')) ?? ''
+		const exTags = params.getAll('exTags').flatMap(tag => tag.split(',')) ?? ''
 		
 		if (input.value !== query) input.value = query
 		if (tags.length) tagsInput.value = tags.join(',')
+		if (exTags.length) exTagsInput.value = exTags.join(',')
 	})
 </script>
 
