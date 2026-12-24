@@ -1,0 +1,93 @@
+---
+class: review
+tags:
+  - review
+  - book
+  - fiction
+  - light_novel
+  - japanese
+  - supernatural
+  - mystery
+  - psychological
+origin: COZ
+id: LIB_REV_MON_019
+cover: [[LIB_REV_MON_019_001.jpg]]
+author: NISIOISIN
+translator: Ransom, Ko
+rating: 10.1
+date_started: 2026-12-21
+date_finished: 2026-12-21
+series: MON
+series_n: 019
+length_p: 341
+isbn: 978-1-949980-22-6
+comment: "NISIOISIN captures the heart and soul of Monogatari in an epic finale that manages to wrap up most of the loose threads underlying the story thus far."
+---
+
+# Owarimonogatari 3
+
+## Reading Journey
+
+- 2026-12-21: Started
+- 2026-12-21: 341
+- 2026-12-21: Finished
+
+## Review
+
+### Story - 10.13/11
+
+#### Mayoi Hell
+
+To begin, I am going to follow a Sierpiński-esque triangular breakdown of my typical categories, with this first one focusing on the segments of the story in triptych—I want to give this finale the depth of review that it deserves. The beginning of this story is a beautiful tale picking up immediately from [[Koyomimonogatari 2]]'s final story, in which the ill-fated Araragi manages to find himself butchered at the hands of Gaen and stranded in the Buddhist conception of hell; specifically, Avīci, the lowest (and worst) layer. I want to start by looking at the splendid structure of this opening act. NISIOISIN uses the introduction as a chance to wind his way back through the series, calling attention to all of Araragi's misdeads while also giving him a chance to explain, or even consider alternative possibilities. On top of this, the reunion of Araragi with Hachikuji provides a great vessel for plot delivery (as well as some classic dialogues), and it helped give context to where we were in the story as we enter the finale. This chapter was solidly paced through and through, and it helped that it also cleared away any confusion of where we were in the timeline after it's older siblings, [[Owarimonogatari 1]] and [[Owarimonogatari 2|2]].
+
+Now then, for the secondary plot delivery vestibule, that in the form of Teori Tadatsuru, this entire exchange was still well-kempt. I appreciated the reference to the story of *The Spider's Thread*, which I believe was mentioned in either [[Cartagra Rebirth]] or [[Kara no Shoujo - The Shell, Volume 1; Inferno]] (either of which would make sense!). It provided a good sense of urgency to their exchange, and gave a good excuse for NISIOISIN to stay on track despite the characters' frequent conversational excursions. Finally, I liked getting to see the slow revelation of Ogi as the overall progenitor of things around the town. NISIOISIN does a great job, I'll admit, of slowly backpropagating tales of his own works to draw the readers to a conclusion, building tension all the while (see [[Uprooted Radical 1 - The Thirteen Stairs]] for a good example).
+
+#### Hitagi Rendezvous
+
+Now *this* is a date rivalling that of [[Bakemonogatari 3]]. One of my favorite scenes from this series, and arguably one of the ones that led to me staying invested this long, Senjogahara and Araragi's date in *Bakemonogatari 3* was a beautiful piece of writing that firmly established their love for each other. Indeed, here, we see more of her characterization shine through, except, as befitting of the finale, this time, we get some measure of story interspersed with the romance. Ogi once again gives a perfect token appearance that keeps tension high, and, combined with the pressure of the inevitable conflict, it keeps the book moving. I also really appreciated the entire thread with the constellations—I've mentioned *extensively* how NISIOISIN can connect disparate threads together with twining plot threads that, eventually, come to suggest a broader plan from the beginning, but this almost seemed like he had planned it from [[Bakemonogatari 1|book 1]]! The "nameless park," Kissshot's true relationship to this town (which, admittedly, I guessed all the way back in [[Onimonogatari]]), and especially the Kita-Shirahebi Shrine all are drawn together perfectly, with nary a loose end in sight (granted, I'm sure they're there if I dig, but I've heard that's what *Zoku Owarimonogatari* is for).
+
+Once again, I have to appluad the tension at the end of this chapter. There's such a dark feeling to seeing Ogi appear outside of Araragi's house, and it contrasts sharply to the happy date before. Beyond that, it sets the stage for the final confrontation, additionally giving rise to a fear that this *was* Araragi and Hitagi's final date. The hopeless romantic in me, I will admit, also appreciated seeing Senjogahara's "request" of Araragi, which, when combined with her concern for her test grades, made for a sweet picture. And, with her final cry to be saved, something so deeply contradictory to the image of Oshino's niece, we have the stage set for the grand finale.
+
+#### Ogi Dark
+
+And now, the conclusion, or maybe, the end of this tale. Ogi Dark is a tour de force of Monogatari, one that finally ties together all of the unanswered questions, gaps in narration, and general unsolved mysteries of the last 13 books in the series. In Ogi dark, we finally get the full explanation of Araragi's nameless village, one that puts to rest any doubts about who, or, more accurately, what Ogi is, all wrapped up with a neat conflict that fully encapsulates Monogatari's nature of solving battles with wit instead of violence. Much like a certain someone's appearance in [[Uprooted Radical 2 - Overkill Red vs. the Orange Seed]], the true Oshino's return is one of my favorite moments in this series. Seeing Hanekawa succeed at what should have been an impossible mission, breaking through a barricade that even Gaen had to cheat at to break through, immediately settles all possible doubts of who is the "better" compatriot for Araragi.
+
+For the entire "episode," there is this great sense of personal strife and conflict that becomes emergent throughout, one in which Araragi confronts not only the Darkness present in his own heart, but also his image of self that denies his very presence. The threads of self-doubt that have undermined his confidence throughout the series come to the forefront here, and there is a tangible sense of anguish when he has to confront Ogi about who she truly is. As for the [[Twists|twist]], it was odd: I found myself less surprised and more… bittersweet about the whole thing, almost as though I had expected it coming for a long time. I don't claim to be ahead of NISIOISIN all the time, but, in this specific case, I think he did a perfect job of setting up a truth that was obvious, but simply obscured from Araragi's vision *by himself*. This served as an excellent sendoff to the series as a whole, though, admittedly, I still have questions about the future. Perhaps it's better to frame this as a capstone to the Second and Final Seasons.
+
+### Characters - 9.9/11
+
+What an excellent entry in the series for the character arcs. Finally, after books upon books of back-tracking, doubled over stories, we get to see the characters at the terminus of their growth. Let's break this down into three parts: Main Characters, Side Characters, and Araragi himself.
+
+#### Main Characters
+
+For this, I want to look at the main cast, or rather, the so-called "Araragi Harem." I think they were done a great service in this story, with every member having a satisfying conclusion, at least, those who were seen. Senjogahara had a great moment to once again show her devotion to Araragi, but, beyond that, we actually get to see a bit of her *outside of the context of the relationship*. This is such a great step because of how so much of this development has been tied to Araragi, but, as we now get to see, NISIOISIN shows that she hasn't been static in her time away from the spotlight of narration. Her getting her driver's license, even if it is, in part, to appeal to Araragi, is a unique gesture that shows a bit more individuality. Moving on to Hanekawa, meanwhile, we see an eikonic force of nature who is somehow able to get to *Antarctica* in order to deliver unto Araragi the man who would sell the world (to bring balance to it, of course).
+
+Hachikuji also *finally* shows some growth beyond her interactions with Koyomi. In seeing her apotheosis, we additionally get to see her stand upon her own merits as opposed to those brought to her by the man in charge of the narrative. It's a good change, in my mind, especially due to it giving her the opportunity to grow and live without the shadow of the Snail over her. And, of course, how can we forget Shinobu, who is this time given a choice whether or not to return to Araragi's shadow, something that clears up their relationship immensely and gives her agency that she's been sorely lacking.
+
+#### Side Characters
+
+Let's first look at the main cast of sided characters (a bit of an oxymoron, but bear with me). Gaen's initial group from college is finally shown in all of its glory, with every member at least having a chunk of their backstory explained. It will be hard to top Teori's incredible state of being, which reminds me more of [[Death Stranding]] than anything (I wouldn't be surprised if Kojima had read Monogatari!). But, that being said, we now have the full coterie: Meme, who balances any encounter so as to ensure both sides are equally likely to prevail; Gaen, who provides information and knows everything at the cost of lacking foresight, with high costs balancing out her knowledge; Teori, who maintains a balance between the real world and the afterlife; Kaiki, who balances his services with high costs; and Kagenui, who maintains her own balance by destroying immortal aberrations. Perhaps this is a stretch, but I appreciate the thoroughline of balance throughout the entire ORC's roster. Excepting Kaiki, these characters finally get a chance to demonstrate their expertise and show some of their more esoteric sides, be it through directly killing and resurrecting Araragi, saving him at the last moment, fighting polar bears, or providing critical information from beyond the grave. It's really just nice to see some of the non-main characters get some screentime.
+
+#### Araragi
+
+And now, for the man himself. Perhaps this is who I'll be the most critical of, as, in a series entirely focused on him and his adventures (for the most part), you'd expect him to also be the best-developed character. In *Owarimonogatari 3*, Araragi finally gets to resolve some of his long-standing goals, notably his college entrance exams. I do appreciate the sense of motion that has pushed this series along—especially considering how many light novel series tend to ignore the passage of time in favor of an "eternal summer" approach. Furthermore, he shows good reflection upon his past actions, demonstrating a willingness to grow and improve based on the past. It's quite a good sign for the future, as it gives hope to his ability to maintain this change that has overcome him over the past year. Perhaps it would be more obvious upon looking at the start of the series, but there is a minor sense of immense growth that he has benefited from.
+
+Now then, to actually critique him, his dedication is still bizarre. He remains suspended in a state of romantic connection with his girlfriend and an almost flagrant disrespect of their relationship when it comes to other people with childish appearances. I've mentioned before how this is a disgusting trait, and it still remains. I understand that there are cultural differences at play, but I really just can't stand this. You would at least expect his feelings to diminish after getting a serious girlfriend who is highly committed to him. As for his actual senses of justice, diminished, as we learned, since the events told about in *Owarimonogatari 1*, it seems to be back at least in partial swing here, as evidenced by his saving of Ogi. This was great, honestly. She was such a fascinating character and mirror into his self, and I appreciated NISIOISIN using her as a tool to peel apart the layers of Araragi's self-loathing that has built up over the adventures. It's almost as though she *is* the self-critiquing voice that whispers regrets to you in the dark, something that I hope was the author's intent. Their relationship, while definitely (intentionally, I hope!) surreal at times, provided a good whetstone to forge out growth and destroy "what-ifs." Overall, I think this is a *fine* state for Araragi to be in at the end of his Senior Year of High School.
+
+### Monogatari-isms 10.07/11
+
+#### The Humor
+
+Well, let me not defy my own pattern now, of all places! I'll start with my biggest grievance and, possibly, my favorite part. I can't deny that this is *hilarious* at times. I mean, genuinely side-splitting. The sheer 5-page buildup and philosophical considerations of change and growth only to resort to, once again, screaming "HACHIKUJI!!!!!!!!!!!" is diabolical, and perhaps the only good thing to come from that bit. The wordplay is just on-point this entire book (hat off to Ko Ransom!), and the first episode alone was a GOLD MINE of puns and funny moments. There was enough meta humor to be funny, but, as deserving of the finale, not enough to confuse the readers. I mean, genuinely, this is a *hilarious* book.
+
+But. It goes too far. I mean, *way* too far. Seemingly, Araragi's only character trait in terms of humor, at this point, is to lean too heavily on his pædophilic tendencies, and I grow tired of it! There are "aura" moments in the book where he suddenly gains the strength to continue on or perhaps decides to live simply because of his love for children. I don't understand why this has to be a character that has proven hilarious in the past's copout when it comes to humor. Especially when NISIOISIN shows off outstanding wordplay and punnery that makes you, for a time, forget the depths to which he will sink. It almost discourages me from continuing to read! Now, some moments that don't rely on this hit all the harder because of it, especially those that combine humor and tension. Take, for example, when Hanekawa shows up having pulled *ten consecutive all-nighters*, only to then, the next day, act perfectly fine after a single night of recovery. It's absurd! In this, NISIOISIN shines, but then he throws it away with his lustful tendencies!
+
+#### Worldbuilding
+
+In an interesting turn, I want to philosophically focus on the series' worldbuilding for a second, specifically what the aberrations are and how they have come to exist in this tapestry woven by NISIOISIN. Honestly, that's my favorite part of this whole, exorbitantly long tale. The entire conflict being resolved by simply acknowledging Ogi's existence—heck, even the entire focus on the Darkness as an enmity that attacks repression—manages to tie it up with a metaphysical message of the self being, if not dependent, at least influenced by outward perception. Only when not denying thyself can you finally accept who you are, and, by extension, can you change. It reminds me a bit, and I know I'll get attacked for this (!), of the *Persona* game series, which deals extensively with this concept of outward repression balanced by self-image. I've really come to appreciate how this series combines wordplay with mythology, all packaged up in a monstrous bow. It makes for something interesting that doesn't feel too kitschy—I think, at times, that I'm taking something away on a deeper level than simply rote enjoyment. It's something that I've tried to write about before, but this interplay between the stories that are upheld by town members and the eventual manifestation of them feels like a beautiful interpretation of some of what was laid out in books like [[The Summer of the Ubume]], a work that I believe NISIOISIN mentioned as an inspiration at one point. Also, the slow buildup of the international community of experts and their power dynamics made for a fun universe with established rules that were loose enough to get away with breaking.
+
+#### Conclusion
+
+And now, for my final category of this finale. The conclusion to it all! Which is, to say, an analysis of the conclusion. This honestly felt like a great wrap-up to the series. It justified *Owarimonogatari 2*, and, while I won't go so far as to say I *perfectly* understand NISIOISIN's reasoning for saving that finale for so late in the story, it at least makes more sense now. Really, that's my favorite part of this—seeing the two apparently distinct plot threads of the [[Otorimonogatari]]/[[Koimonogatari]] arc and [[Nekomonogatari White]] (as in [[Kabukimonogatari|Kabuki]], *Oni*, and *Owarimonogatari 2*) arcs finally come together into one solid conclusion. In that sense, it did beyond an excellent job. I'd even say that this borders on, or perhaps reaches into, the realm of mastery. It's insane to me to think about how 18 books, almost 6000 pages of content, all was wrapped up with a single bookend. Now, of course, there's still one left to go, but it's still admirable!
+
+There are only a few plot threads left unsnipped (such as how Araragi knew where to find Hanekawa in *Nekomonogatari White*, if he managed to pass his exams or not, if Ogi will continue to live as her own person, etc.), but they all feel easily resolvable. Really, I just want to take a moment to appreciate the series for what it's worth. This has been such a fascinating tale, such a strange journey (redux, one might say), that has given me months of (oftentimes begrudging) enjoyment. I do think that NISIOISIN is a good author, and while I don't know if this quite matches up to my love of [[Zaregoto Series|Zaregoto]], it still ends up being a memorable series that I'll think of for a long time. Additionally, when I consider the tens of thousands of words I've written on this series, on this author alone(!), enough to nearly fill a book, I am struck with an immediate sense of gratitude for the opportunity to pour my thoughts onto the page and improve my writing through the fires of reviewing. I'm almost weary to truly put this series behind me because of how much time I've spent with it, because of how much the characters have grown on me. Even though, in the moment to moment, the execution might have been rough, so much time invested into these people can only result in a beautiful whole that presents itself as a fairly realistic, if a bit roughshod at times, depiction of the year in the life of a misbegotten high school student. As much as I have griped, I must say, I've come to enjoy this series deeply, and I cannot wait to see how it truly concludes.
