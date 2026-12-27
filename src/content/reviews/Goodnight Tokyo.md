@@ -29,7 +29,7 @@ comment: "*Goodnight Tokyo* is a story that feels like it tries to be deeply imp
 - 2026-12-25: 174
 - 2026-12-25: Finished
 
-## Review
+## Review - 5.8/11
 
 ### Story - 6.1/11
 
